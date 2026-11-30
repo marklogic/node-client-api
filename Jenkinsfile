@@ -1,5 +1,35 @@
 @Library('shared-libraries') _
 
+import groovy.transform.Field
+
+@Field final String NODE_INSTALL_ROOT = '/users/ml/builder/nodeJs'
+
+def parseNodeVersions() {
+  def versions = params.NODE_VERSIONS.split(',').collect { it.trim() }.findAll { it }
+  versions.each { v ->
+    if (!(v ==~ /\d+/)) {
+      error("Invalid NODE_VERSIONS entry '${v}'; expected a major version number such as 22")
+    }
+  }
+  if (versions.isEmpty()) {
+    error('NODE_VERSIONS must contain at least one Node.js major version')
+  }
+  return versions
+}
+
+// Uses the newest installed patch release of the given Node.js major version.
+def withNode(String nodeMajor, Closure body) {
+  def nodeHome = sh(label: "resolve-node-${nodeMajor}", returnStdout: true, script: """
+    ls -d ${NODE_INSTALL_ROOT}/node-v${nodeMajor}.*-linux-x64 2>/dev/null | sort -V | tail -n 1
+  """).trim()
+  if (!nodeHome) {
+    error("Node.js ${nodeMajor} is not installed under ${NODE_INSTALL_ROOT}")
+  }
+  withEnv(["NODE_HOME_DIR=${nodeHome}", "NODE_MAJOR=${nodeMajor}"]) {
+    body()
+  }
+}
+
 def runTests(excludeFragileTests) {
   def excludeFlag = excludeFragileTests ? '--exclude "test-basic/documents-data-movement-*.js"' : ''
 
@@ -20,11 +50,11 @@ def runTests(excludeFragileTests) {
 
 		cd ..
 		rm -rf \$WORKSPACE/*.xml || true
-		./node_modules/.bin/mocha --timeout 10000 -R xunit test-basic/ ${excludeFlag} --reporter mocha-junit-reporter --reporter-options mochaFile=\$WORKSPACE/test-basic-reports.xml || true
+		./node_modules/.bin/mocha --timeout 10000 -R xunit test-basic/ ${excludeFlag} --reporter mocha-junit-reporter --reporter-options mochaFile=\$WORKSPACE/test-basic-reports-node\$NODE_MAJOR.xml || true
 		./node_modules/.bin/gulp setupProxyTests || true
-		./node_modules/.bin/mocha --timeout 10000 -R xunit test-basic-proxy/lib/**/*.js --reporter mocha-junit-reporter --reporter-options mochaFile=\$WORKSPACE/test-basic-proxy-reports.xml || true
+		./node_modules/.bin/mocha --timeout 10000 -R xunit test-basic-proxy/lib/**/*.js --reporter mocha-junit-reporter --reporter-options mochaFile=\$WORKSPACE/test-basic-proxy-reports-node\$NODE_MAJOR.xml || true
 	"""
-	junit '**/*.xml'
+	junit "test-basic-reports-node${env.NODE_MAJOR}.xml,test-basic-proxy-reports-node${env.NODE_MAJOR}.xml"
 }
 
 def runDockerCompose(String markLogicDockerImage) {
@@ -84,9 +114,9 @@ def runTypeScriptTests() {
     cd node-client-api
     npm ci
     npm run test:compile
-    ./node_modules/.bin/mocha --timeout 10000 test-typescript/*.js --reporter mocha-junit-reporter --reporter-options mochaFile=$WORKSPACE/test-typescript-reports.xml || true
+    ./node_modules/.bin/mocha --timeout 10000 test-typescript/*.js --reporter mocha-junit-reporter --reporter-options mochaFile=$WORKSPACE/test-typescript-reports-node$NODE_MAJOR.xml || true
 	'''
-  junit '**/*test-typescript-reports.xml'
+  junit "test-typescript-reports-node${env.NODE_MAJOR}.xml"
 }
 
 def runE2ETests(excludeFragileTests) {
@@ -100,7 +130,7 @@ def runE2ETests(excludeFragileTests) {
 		npm ci
 
     echo "Running test-complete tests"
-    ./node_modules/.bin/mocha --no-parallel -R xunit --timeout 60000  test-complete/ ${excludeFlag} --reporter mocha-junit-reporter --reporter-options mochaFile=\$WORKSPACE/test-complete-results.xml  || true
+    ./node_modules/.bin/mocha --no-parallel -R xunit --timeout 60000  test-complete/ ${excludeFlag} --reporter mocha-junit-reporter --reporter-options mochaFile=\$WORKSPACE/test-complete-results-node\$NODE_MAJOR.xml  || true
     echo "Done with test-complete tests"
 
     cd test-complete-proxy
@@ -112,13 +142,13 @@ def runE2ETests(excludeFragileTests) {
 		cp -R ml-modules/ ../test-complete
 		cd ../test-complete
 		../node_modules/.bin/mocha -R xunit --timeout 20000 nodejs-ds-setup-docs.js
-		../node_modules/.bin/mocha -R xunit --timeout 20000 "nodejs-ds-required-params.js"  --reporter mocha-junit-reporter --reporter-options mochaFile=\$WORKSPACE/ds-required-params-results.xml || true
-		../node_modules/.bin/mocha -R xunit --timeout 20000 "nodejs-ds-error-map.js" --reporter mocha-junit-reporter --reporter-options mochaFile=\$WORKSPACE/ds-multipleWorker-results.xml || true
-		../node_modules/.bin/mocha -R xunit --timeout 20000 "nodejs-ds-multipleWorker.js" --reporter mocha-junit-reporter --reporter-options mochaFile=\$WORKSPACE/ds-multipleWorker-results.xml || true
-		../node_modules/.bin/mocha -R xunit --timeout 20000 "nodejs-ds-transactions.js" --reporter mocha-junit-reporter --reporter-options mochaFile=\$WORKSPACE/ds-transactions-results.js.xml || true
-		../node_modules/.bin/mocha -R xunit --timeout 20000 "nodejs-ds-dynamic.js" --reporter mocha-junit-reporter --reporter-options mochaFile=\$WORKSPACE/ds-dynamic-results.xml || true
+		../node_modules/.bin/mocha -R xunit --timeout 20000 "nodejs-ds-required-params.js"  --reporter mocha-junit-reporter --reporter-options mochaFile=\$WORKSPACE/ds-required-params-results-node\$NODE_MAJOR.xml || true
+		../node_modules/.bin/mocha -R xunit --timeout 20000 "nodejs-ds-error-map.js" --reporter mocha-junit-reporter --reporter-options mochaFile=\$WORKSPACE/ds-error-map-results-node\$NODE_MAJOR.xml || true
+		../node_modules/.bin/mocha -R xunit --timeout 20000 "nodejs-ds-multipleWorker.js" --reporter mocha-junit-reporter --reporter-options mochaFile=\$WORKSPACE/ds-multipleWorker-results-node\$NODE_MAJOR.xml || true
+		../node_modules/.bin/mocha -R xunit --timeout 20000 "nodejs-ds-transactions.js" --reporter mocha-junit-reporter --reporter-options mochaFile=\$WORKSPACE/ds-transactions-results-node\$NODE_MAJOR.xml || true
+		../node_modules/.bin/mocha -R xunit --timeout 20000 "nodejs-ds-dynamic.js" --reporter mocha-junit-reporter --reporter-options mochaFile=\$WORKSPACE/ds-dynamic-results-node\$NODE_MAJOR.xml || true
 	"""
-  junit '**/*.xml'
+  junit "test-complete-results-node${env.NODE_MAJOR}.xml,ds-*-results-node${env.NODE_MAJOR}.xml"
 }
 
 pipeline {
@@ -131,6 +161,7 @@ pipeline {
   parameters {
     booleanParam(name: 'regressions', defaultValue: false, description: 'indicator if build is for regressions')
     string(name: 'MARKLOGIC_IMAGE_TAGS', defaultValue: 'marklogic-server-ubi:latest-11,marklogic-server-ubi:latest-12', description: 'Comma-delimited list of MarkLogic image tags including variant (e.g., marklogic-server-ubi:latest-11,marklogic-server-ubi-rootless:11.3.2). The registry/org (ml-docker-db-dev-tierpoint.bed-artifactory.bedford.progress.com/marklogic) path will be prepended automatically.')
+    string(name: 'NODE_VERSIONS', defaultValue: '22,24,26', description: 'Comma-delimited list of Node.js major versions to test against (e.g., 22,24,26). The newest installed patch release of each major under /users/ml/builder/nodeJs is used.')
   }
 
   options {
@@ -139,7 +170,6 @@ pipeline {
   }
 
   environment {
-    NODE_HOME_DIR = "/users/ml/builder/nodeJs/node-v22.20.0-linux-x64"
     DMC_USER = credentials('MLBUILD_USER')
     DMC_PASSWORD = credentials('MLBUILD_PASSWORD')
     GRADLE_DIR = ".gradle"
@@ -150,19 +180,37 @@ pipeline {
 
     stage('pull-request-tests') {
       agent { label 'nodeclientpool' }
-      steps {
-        // npm audit is non-blocking; Harness Artifact Repository does not currently support it so failures are ignored.
-        runAuditReport()
-        runLint()
-        runTypeCheck()
-        runDockerCompose('ml-docker-db-dev-tierpoint.bed-artifactory.bedford.progress.com/marklogic/marklogic-server-ubi:latest-12')
-        runTests(true)
-        runTypeScriptTests()
-        runE2ETests(true)
+      when {
+        anyOf {
+          branch 'develop'
+          changeRequest()
+        }
       }
-      post {
-        always {
-          teardownAfterTests()
+      steps {
+        script {
+          def nodeVersions = parseNodeVersions()
+
+          withNode(nodeVersions[0]) {
+            // npm audit is non-blocking; Harness Artifact Repository does not currently support it so failures are ignored.
+            runAuditReport()
+            runLint()
+            runTypeCheck()
+          }
+
+          nodeVersions.each { nodeMajor ->
+            stage("Node ${nodeMajor}") {
+              withNode(nodeMajor) {
+                try {
+                  runDockerCompose('ml-docker-db-dev-tierpoint.bed-artifactory.bedford.progress.com/marklogic/marklogic-server-ubi:latest-12')
+                  runTests(true)
+                  runTypeScriptTests()
+                  runE2ETests(true)
+                } finally {
+                  teardownAfterTests()
+                }
+              }
+            }
+          }
         }
       }
     }
@@ -179,17 +227,24 @@ pipeline {
         script {
           def imageTags = params.MARKLOGIC_IMAGE_TAGS.split(',')
           def imagePrefix = 'ml-docker-db-dev-tierpoint.bed-artifactory.bedford.progress.com/marklogic/'
+          def nodeVersions = parseNodeVersions()
 
           imageTags.each { tag ->
             def fullImage = imagePrefix + tag.trim()
 
-            try {
-              runDockerCompose(fullImage)
-              runTests(false)
-              runTypeScriptTests()
-              runE2ETests(false)
-            } finally {
-              teardownAfterTests()
+            nodeVersions.each { nodeMajor ->
+              stage("${tag.trim()} / Node ${nodeMajor}") {
+                withNode(nodeMajor) {
+                  try {
+                    runDockerCompose(fullImage)
+                    runTests(false)
+                    runTypeScriptTests()
+                    runE2ETests(false)
+                  } finally {
+                    teardownAfterTests()
+                  }
+                }
+              }
             }
           }
         }
