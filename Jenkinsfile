@@ -7,23 +7,21 @@ import groovy.transform.Field
 def parseNodeVersions() {
   def versions = params.NODE_VERSIONS.split(',').collect { it.trim() }.findAll { it }
   versions.each { v ->
-    if (!(v ==~ /\d+/)) {
-      error("Invalid NODE_VERSIONS entry '${v}'; expected a major version number such as 22")
+    if (!(v ==~ /\d+\.\d+\.\d+/)) {
+      error("Invalid NODE_VERSIONS entry '${v}'; expected a full Node.js version such as 22.20.0")
     }
   }
   if (versions.isEmpty()) {
-    error('NODE_VERSIONS must contain at least one Node.js major version')
+    error('NODE_VERSIONS must contain at least one Node.js version')
   }
   return versions
 }
 
-// Uses the newest installed patch release of the given Node.js major version.
-def withNode(String nodeMajor, Closure body) {
-  def nodeHome = sh(label: "resolve-node-${nodeMajor}", returnStdout: true, script: """
-    ls -d ${NODE_INSTALL_ROOT}/node-v${nodeMajor}.*-linux-x64 2>/dev/null | sort -V | tail -n 1
-  """).trim()
-  if (!nodeHome) {
-    error("Node.js ${nodeMajor} is not installed under ${NODE_INSTALL_ROOT}")
+def withNode(String nodeVersion, Closure body) {
+  def nodeHome = "${NODE_INSTALL_ROOT}/node-v${nodeVersion}-linux-x64"
+  def nodeMajor = nodeVersion.tokenize('.')[0]
+  if (sh(label: "check-node-${nodeVersion}", returnStatus: true, script: "test -x '${nodeHome}/bin/node'") != 0) {
+    error("Node.js ${nodeVersion} is not installed at ${nodeHome}")
   }
   withEnv(["NODE_HOME_DIR=${nodeHome}", "NODE_MAJOR=${nodeMajor}"]) {
     body()
@@ -161,7 +159,7 @@ pipeline {
   parameters {
     booleanParam(name: 'regressions', defaultValue: false, description: 'indicator if build is for regressions')
     string(name: 'MARKLOGIC_IMAGE_TAGS', defaultValue: 'marklogic-server-ubi:latest-11,marklogic-server-ubi:latest-12', description: 'Comma-delimited list of MarkLogic image tags including variant (e.g., marklogic-server-ubi:latest-11,marklogic-server-ubi-rootless:11.3.2). The registry/org (ml-docker-db-dev-tierpoint.bed-artifactory.bedford.progress.com/marklogic) path will be prepended automatically.')
-    string(name: 'NODE_VERSIONS', defaultValue: '22,24,26', description: 'Comma-delimited list of Node.js major versions to test against (e.g., 22,24,26). The newest installed patch release of each major under /users/ml/builder/nodeJs is used.')
+    string(name: 'NODE_VERSIONS', defaultValue: '22.20.0,24.15.0,26.14.0', description: 'Comma-delimited list of full Node.js versions to test against (e.g., 22.20.0,24.15.0,26.14.0). Each must be installed at /users/ml/builder/nodeJs/node-v<version>-linux-x64.')
   }
 
   options {
@@ -197,9 +195,9 @@ pipeline {
             runTypeCheck()
           }
 
-          nodeVersions.each { nodeMajor ->
-            stage("Node ${nodeMajor}") {
-              withNode(nodeMajor) {
+          nodeVersions.each { nodeVersion ->
+            stage("Node ${nodeVersion}") {
+              withNode(nodeVersion) {
                 try {
                   runDockerCompose('ml-docker-db-dev-tierpoint.bed-artifactory.bedford.progress.com/marklogic/marklogic-server-ubi:latest-12')
                   runTests(true)
@@ -232,9 +230,9 @@ pipeline {
           imageTags.each { tag ->
             def fullImage = imagePrefix + tag.trim()
 
-            nodeVersions.each { nodeMajor ->
-              stage("${tag.trim()} / Node ${nodeMajor}") {
-                withNode(nodeMajor) {
+            nodeVersions.each { nodeVersion ->
+              stage("${tag.trim()} / Node ${nodeVersion}") {
+                withNode(nodeVersion) {
                   try {
                     runDockerCompose(fullImage)
                     runTests(false)
