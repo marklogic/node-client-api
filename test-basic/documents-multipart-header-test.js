@@ -134,6 +134,40 @@ describe('documents.write multipart headers', function() {
       ]), /later source failed/);
     });
 
+    it('cancels unfinished streams and handles errors during their shutdown', async function() {
+      const second = new Readable({
+        read() {},
+        destroy(error, callback) {
+          setTimeout(() => callback(new Error('shutdown failed')), 20);
+        }
+      });
+      const closed = new Promise(resolve => second.once('close', resolve));
+      const first = new Readable({
+        read() { this.destroy(new Error('first source failed')); }
+      });
+
+      await assert.rejects(captureWrite([
+        {uri: '/first.txt', contentType: 'text/plain', content: first},
+        {uri: '/second.txt', contentType: 'text/plain', content: second}
+      ]), /first source failed/);
+      await closed;
+      assert.strictEqual(second.destroyed, true);
+      assert.strictEqual(second.listenerCount('error'), 0);
+    });
+
+    it('removes handlers from completed streams that stay open', async function() {
+      const source = new Readable({
+        autoDestroy: false,
+        read() { this.push('stream'); this.push(null); }
+      });
+      await captureWrite([
+        {uri: '/first.txt', contentType: 'text/plain', content: 'plain'},
+        {uri: '/second.txt', contentType: 'text/plain', content: source}
+      ]);
+      assert.strictEqual(source.destroyed, false);
+      assert.strictEqual(source.listenerCount('error'), 0);
+    });
+
     it('reports a stream that closes before ending', async function() {
       const source = new Readable({
         read() { this.destroy(); }
