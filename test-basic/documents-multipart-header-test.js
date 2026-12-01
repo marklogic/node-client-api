@@ -3,6 +3,9 @@
 */
 const http = require('http');
 const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const Readable = require('stream').Readable;
 const should = require('should');
 const marklogic = require('../');
 const op = marklogic.planBuilder;
@@ -14,6 +17,132 @@ describe('documents.write multipart headers', function() {
     user: 'u',
     password: 'p',
     authType: 'basic'
+  });
+
+  describe('documents.write multipart content', function() {
+    async function captureWrite(documents) {
+      let captured;
+      const server = http.createServer(function(request, response) {
+        const chunks = [];
+        request.on('data', chunk => chunks.push(chunk));
+        request.on('end', function() {
+          captured = {
+            body: Buffer.concat(chunks),
+            contentType: request.headers['content-type']
+          };
+          response.writeHead(204);
+          response.end();
+        });
+      });
+
+      await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+      try {
+        const db = marklogic.createDatabaseClient({
+          host: '127.0.0.1',
+          port: server.address().port,
+          user: 'u',
+          password: 'p',
+          authType: 'basic'
+        });
+        await db.documents.write(documents).result();
+        return captured;
+      } finally {
+        await new Promise(resolve => server.close(resolve));
+      }
+    }
+
+    function expectedBody(contentType, parts) {
+      const boundary = /boundary="?([^";]+)"?/i.exec(contentType)[1];
+      const chunks = [];
+      parts.forEach(function(part, index) {
+        chunks.push(Buffer.from((index === 0 ? '--' : '\r\n--') + boundary + '\r\n' +
+          'Content-Type: ' + part.type + '\r\n' +
+          'Content-Disposition: attachment; filename="' + part.uri + '"; category=' + part.category + '\r\n\r\n'));
+        chunks.push(Buffer.isBuffer(part.content) ? part.content : Buffer.from(part.content));
+      });
+      chunks.push(Buffer.from('\r\n--' + boundary + '--'));
+      return Buffer.concat(chunks);
+    }
+
+    it('preserves metadata, binary bytes and order across mixed and multiple streams', async function() {
+      const binary = Buffer.from([0, 255, 13, 10, 128]);
+      const result = await captureWrite([{
+        uri: '/a-plain.json', contentType: 'application/json',
+        collections: ['mixed'], content: '{"key1":"value 1"}'
+      }, {
+        uri: '/b-stream.png', contentType: 'image/png',
+        collections: ['binary'], content: Readable.from([binary.subarray(0, 2), binary.subarray(2)])
+      }, {
+        uri: '/c-after.txt', contentType: 'text/plain', content: 'after'
+      }, {
+        uri: '/d-last.txt', contentType: 'text/plain', content: Readable.from(['last', ' stream'])
+      }]);
+      assert.deepStrictEqual(result.body, expectedBody(result.contentType, [
+        {uri: '/a-plain.json', type: 'application/json', category: 'metadata', content: '{"collections":["mixed"]}'},
+        {uri: '/a-plain.json', type: 'application/json', category: 'content', content: '{"key1":"value 1"}'},
+        {uri: '/b-stream.png', type: 'application/json', category: 'metadata', content: '{"collections":["binary"]}'},
+        {uri: '/b-stream.png', type: 'image/png', category: 'content', content: binary},
+        {uri: '/c-after.txt', type: 'text/plain', category: 'content', content: 'after'},
+        {uri: '/d-last.txt', type: 'text/plain', category: 'content', content: 'last stream'}
+      ]));
+    });
+
+    for (const streamed of [false, true]) {
+      it('preserves ' + (streamed ? 'stream-only' : 'plain-only') + ' batches', async function() {
+        const result = await captureWrite(['/first.txt', '/second.txt'].map(function(uri, index) {
+          const content = index === 0 ? 'first' : 'second';
+          return {uri: uri, contentType: 'text/plain', content: streamed ? Readable.from([content]) : content};
+        }));
+        assert.deepStrictEqual(result.body, expectedBody(result.contentType, [
+          {uri: '/first.txt', type: 'text/plain', category: 'content', content: 'first'},
+          {uri: '/second.txt', type: 'text/plain', category: 'content', content: 'second'}
+        ]));
+      });
+    }
+
+    it('sends a plain JSON document with a file stream', async function() {
+      const binaryPath = path.join(__dirname, 'data/mlfavicon.png');
+      const result = await captureWrite([{
+        uri: '/mixed.json', contentType: 'application/json', content: '{"key1":"value 1"}'
+      }, {
+        uri: '/mixed.png', contentType: 'image/png', content: fs.createReadStream(binaryPath)
+      }]);
+      assert.deepStrictEqual(result.body, expectedBody(result.contentType, [
+        {uri: '/mixed.json', type: 'application/json', category: 'content', content: '{"key1":"value 1"}'},
+        {uri: '/mixed.png', type: 'image/png', category: 'content', content: fs.readFileSync(binaryPath)}
+      ]));
+    });
+
+    it('reports a stream error instead of completing the request', async function() {
+      const source = new Readable({
+        read() { this.destroy(new Error('source failed')); }
+      });
+      await assert.rejects(captureWrite([
+        {uri: '/first.txt', contentType: 'text/plain', content: 'first'},
+        {uri: '/failed.txt', contentType: 'text/plain', content: source}
+      ]), /source failed/);
+    });
+
+    it('reports errors from a stream before its turn', async function() {
+      const second = new Readable({read() {}});
+      const first = new Readable({
+        read() { second.destroy(new Error('later source failed')); }
+      });
+      await assert.rejects(captureWrite([
+        {uri: '/first.txt', contentType: 'text/plain', content: first},
+        {uri: '/second.txt', contentType: 'text/plain', content: second}
+      ]), /later source failed/);
+    });
+
+    it('reports a stream that closes before ending', async function() {
+      const source = new Readable({
+        read() { this.destroy(); }
+      });
+      await assert.rejects(captureWrite([
+        {uri: '/first.txt', contentType: 'text/plain', content: 'first'},
+        {uri: '/second.txt', contentType: 'text/plain', content: source}
+      ]), /stream closed before ending/);
+    });
   });
 
   it('rejects CR, LF, NUL, and double quotes in uri and temporalDocument', function() {
