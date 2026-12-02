@@ -127,6 +127,10 @@ def runE2ETests(excludeFragileTests) {
 		npm --version
 		npm ci
 
+    for proxyFile in test-complete-proxy/*.js; do
+      rm -f "test-complete/\${proxyFile##*/}"
+    done
+
     echo "Running test-complete tests"
     ./node_modules/.bin/mocha --no-parallel -R xunit --timeout 60000  test-complete/ ${excludeFlag} --reporter mocha-junit-reporter --reporter-options mochaFile=\$WORKSPACE/test-complete-results-node\$NODE_MAJOR.xml  || true
     echo "Done with test-complete tests"
