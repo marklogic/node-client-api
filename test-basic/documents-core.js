@@ -1,5 +1,5 @@
 /*
-* Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+* Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
 var should = require('should');
 
@@ -355,6 +355,41 @@ describe('document content', function(){
           console.log(JSON.stringify(error, null, 2));
           done(error);
         });
+      });
+    });
+
+    describe('mixed plain and stream content', function(){
+      it('should write and read both documents and their metadata', function(){
+        this.timeout(10000);
+        var binaryPath = './test-basic/data/mlfavicon.png';
+        var jsonUri = '/test/mixed.json';
+        var binaryUri = '/test/mixed.png';
+
+        return db.documents.write([{
+          uri: jsonUri,
+          contentType: 'application/json',
+          collections: ['test-mixed-json'],
+          content: '{"key1":"value 1"}'
+        }, {
+          uri: binaryUri,
+          contentType: 'image/png',
+          collections: ['test-mixed-binary'],
+          content: fs.createReadStream(binaryPath)
+        }]).result()
+          .then(function() {
+            return Promise.all([
+              db.documents.read({uris: jsonUri, categories: ['metadata', 'content']}).result(),
+              db.documents.read({uris: binaryUri, categories: ['metadata', 'content']}).result()
+            ]);
+          })
+          .then(function(results) {
+            results[0].length.should.equal(1);
+            results[0][0].content.should.eql({key1: 'value 1'});
+            results[0][0].collections.should.containEql('test-mixed-json');
+            results[1].length.should.equal(1);
+            results[1][0].content.should.eql(fs.readFileSync(binaryPath));
+            results[1][0].collections.should.containEql('test-mixed-binary');
+          });
       });
     });
 
