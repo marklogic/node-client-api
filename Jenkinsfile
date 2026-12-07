@@ -120,7 +120,8 @@ def runTypeScriptTests() {
 def runE2ETests(excludeFragileTests) {
   def excludeFlag = excludeFragileTests ? '--exclude "test-complete/nodejs-dmsdk*.js"' : ''
 
-  sh label: 'run-e2e-tests', script: """
+  try {
+    sh label: 'run-e2e-tests', script: """
     export PATH=\${NODE_HOME_DIR}/bin:\$PATH
 		cd node-client-api
 		node --version
@@ -136,10 +137,9 @@ def runE2ETests(excludeFragileTests) {
     echo "Done with test-complete tests"
 
     cd test-complete-proxy
-		npm install gulp-cli
-		gulp loadToModulesDB
-		gulp generateFnClasses
-		gulp copyFnClasses
+		../node_modules/.bin/gulp loadToModulesDB
+		../node_modules/.bin/gulp generateFnClasses
+		../node_modules/.bin/gulp copyFnClasses
 		cp *.js ../test-complete/
 		cp -R ml-modules/ ../test-complete
 		cd ../test-complete
@@ -150,7 +150,9 @@ def runE2ETests(excludeFragileTests) {
 		../node_modules/.bin/mocha -R xunit --timeout 20000 "nodejs-ds-transactions.js" --reporter mocha-junit-reporter --reporter-options mochaFile=\$WORKSPACE/ds-transactions-results-node\$NODE_MAJOR.xml || true
 		../node_modules/.bin/mocha -R xunit --timeout 20000 "nodejs-ds-dynamic.js" --reporter mocha-junit-reporter --reporter-options mochaFile=\$WORKSPACE/ds-dynamic-results-node\$NODE_MAJOR.xml || true
 	"""
-  junit "test-complete-results-node${env.NODE_MAJOR}.xml,ds-*-results-node${env.NODE_MAJOR}.xml"
+  } finally {
+    junit allowEmptyResults: true, testResults: "test-complete-results-node${env.NODE_MAJOR}.xml,ds-*-results-node${env.NODE_MAJOR}.xml"
+  }
 }
 
 pipeline {
@@ -201,14 +203,16 @@ pipeline {
 
           nodeVersions.each { nodeVersion ->
             stage("Node ${nodeVersion}") {
-              withNode(nodeVersion) {
-                try {
-                  runDockerCompose('ml-docker-db-dev-tierpoint.bed-artifactory.bedford.progress.com/marklogic/marklogic-server-ubi:latest-12')
-                  runTests(true)
-                  runTypeScriptTests()
-                  runE2ETests(true)
-                } finally {
-                  teardownAfterTests()
+              catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                withNode(nodeVersion) {
+                  try {
+                    runDockerCompose('ml-docker-db-dev-tierpoint.bed-artifactory.bedford.progress.com/marklogic/marklogic-server-ubi:latest-12')
+                    runTests(true)
+                    runTypeScriptTests()
+                    runE2ETests(true)
+                  } finally {
+                    teardownAfterTests()
+                  }
                 }
               }
             }
@@ -236,14 +240,16 @@ pipeline {
 
             nodeVersions.each { nodeVersion ->
               stage("${tag.trim()} / Node ${nodeVersion}") {
-                withNode(nodeVersion) {
-                  try {
-                    runDockerCompose(fullImage)
-                    runTests(false)
-                    runTypeScriptTests()
-                    runE2ETests(false)
-                  } finally {
-                    teardownAfterTests()
+                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                  withNode(nodeVersion) {
+                    try {
+                      runDockerCompose(fullImage)
+                      runTests(false)
+                      runTypeScriptTests()
+                      runE2ETests(false)
+                    } finally {
+                      teardownAfterTests()
+                    }
                   }
                 }
               }
