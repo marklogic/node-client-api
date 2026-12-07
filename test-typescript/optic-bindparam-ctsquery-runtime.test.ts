@@ -70,7 +70,7 @@ describe('MLE-29889 smoke tests — bindParam/fromSearchDocs/fromSearch/where/co
 
   // ─── Plan#bindParam accepts CtsQuery ─────────────────────────────────
 
-  describe('Plan#bindParam accepts CtsQuery as literal', function() {
+  describe('Plan#bindParam substitutes values on the client', function() {
 
     it('bindParam("q", op.cts.wordQuery("cat")) does not throw', function() {
       should.doesNotThrow(() => {
@@ -78,25 +78,89 @@ describe('MLE-29889 smoke tests — bindParam/fromSearchDocs/fromSearch/where/co
       });
     });
 
-    it('exported bind-param has {ns:"cts", fn:"word-query", args:["cat"]} as literal arg', function() {
-      const plan = op.fromView('s', 'v').bindParam('q', op.cts.wordQuery('cat'));
+    it('substitutes the CtsQuery for the op.param placeholder with no op:bind-param node', function() {
+      const plan = op.fromSearchDocs(op.param('q')).bindParam('q', op.cts.wordQuery('cat'));
       const exported = plan.export();
-      const bindNode = findNode(exported, 'op', 'bind-param');
-      should.exist(bindNode, 'expected bind-param node in exported plan');
-      const lit = bindNode.args[1];
-      lit.ns.should.equal('cts');
-      lit.fn.should.equal('word-query');
-      lit.args[0].should.equal('cat');
+      should.not.exist(findNode(exported, 'op', 'bind-param'));
+      should.not.exist(findNode(exported, 'op', 'param'));
+      exported.$optic.args.should.have.length(1);
+      exported.$optic.args[0].should.deepEqual({
+        ns: 'op', fn: 'from-search-docs',
+        args: [{ ns: 'cts', fn: 'word-query', args: ['cat'] }]
+      });
+    });
+
+    it('substitutes the CtsQuery for the cts.param placeholder with no op:bind-param node', function() {
+      const plan = op.fromSearchDocs(op.cts.param('query')).bindParam('query', op.cts.wordQuery('cat'));
+      const exported = plan.export();
+      should.not.exist(findNode(exported, 'op', 'bind-param'));
+      should.not.exist(findNode(exported, 'cts', 'param'));
+      exported.$optic.args[0].args[0].should.deepEqual({ ns: 'cts', fn: 'word-query', args: ['cat'] });
+    });
+
+    it('substitutes a plain string literal for the placeholder', function() {
+      const plan = op.fromSearchDocs(op.param('searchWord')).bindParam('searchWord', 'cat');
+      const exported = plan.export();
+      should.not.exist(findNode(exported, 'op', 'bind-param'));
+      should.not.exist(findNode(exported, 'op', 'param'));
+      exported.$optic.args[0].should.deepEqual({ ns: 'op', fn: 'from-search-docs', args: ['cat'] });
+    });
+
+    it('accepts the op.param placeholder itself as the parameter name', function() {
+      const plan = op.fromSearchDocs(op.param('q')).bindParam(op.param('q'), op.cts.wordQuery('cat'));
+      plan.export().$optic.args[0].args[0].should.deepEqual({ ns: 'cts', fn: 'word-query', args: ['cat'] });
+    });
+
+    it('accumulates bindings from chained bindParam calls', function() {
+      const plan = op.fromSearchDocs(op.cts.wordQuery(['dog', op.cts.param('w')]))
+        .where(op.param('q'))
+        .select(['uri'])
+        .bindParam('w', 'cat')
+        .bindParam('q', op.cts.wordQuery('fish'));
+      const exported = plan.export();
+      should.not.exist(findNode(exported, 'op', 'bind-param'));
+      should.not.exist(findNode(exported, 'op', 'param'));
+      should.not.exist(findNode(exported, 'cts', 'param'));
+      const opers = exported.$optic.args;
+      opers.map((o: any) => o.fn).should.deepEqual(['from-search-docs', 'where', 'select']);
+      opers[0].args[0].should.deepEqual({ ns: 'cts', fn: 'word-query', args: [['dog', 'cat']] });
+      opers[1].args[0].should.deepEqual({ ns: 'cts', fn: 'word-query', args: ['fish'] });
+    });
+
+    it('uses the last value when the same parameter is bound twice', function() {
+      const plan = op.fromSearchDocs(op.param('q')).bindParam('q', 'cat').bindParam('q', 'dog');
+      plan.export().$optic.args[0].args.should.deepEqual(['dog']);
+    });
+
+    it('does not modify the plan that bindParam was called on', function() {
+      const base = op.fromSearchDocs(op.param('q'));
+      base.bindParam('q', 'cat');
+      base.export().$optic.args[0].args[0].should.deepEqual({ ns: 'op', fn: 'param', args: ['q'] });
+    });
+
+    it('ignores a bound name that matches no placeholder, like the Java client', function() {
+      const plan = op.fromSearchDocs(op.param('q'))
+        .bindParam('q', 'cat')
+        .bindParam('unused', 'dog');
+      const exported = plan.export();
+      should.not.exist(findNode(exported, 'op', 'bind-param'));
+      exported.$optic.args[0].should.deepEqual({ ns: 'op', fn: 'from-search-docs', args: ['cat'] });
+    });
+
+    it('substitutes every placeholder that shares a bound name', function() {
+      const plan = op.fromSearchDocs(op.cts.param('q'))
+        .where(op.param('q'))
+        .bindParam('q', op.cts.wordQuery('cat'));
+      const opers = plan.export().$optic.args;
+      opers[0].args[0].should.deepEqual({ ns: 'cts', fn: 'word-query', args: ['cat'] });
+      opers[1].args[0].should.deepEqual({ ns: 'cts', fn: 'word-query', args: ['cat'] });
     });
 
     it('nested andQuery([wordQuery("a"), wordQuery("b")]) as bindParam literal exports correctly', function() {
-      const plan = op.fromView('s', 'v').bindParam('q',
+      const plan = op.fromSearchDocs(op.param('q')).bindParam('q',
         op.cts.andQuery([op.cts.wordQuery('a'), op.cts.wordQuery('b')])
       );
-      const exported = plan.export();
-      const bindNode = findNode(exported, 'op', 'bind-param');
-      should.exist(bindNode, 'expected bind-param node in exported plan');
-      const lit = bindNode.args[1];
+      const lit = plan.export().$optic.args[0].args[0];
       lit.ns.should.equal('cts');
       lit.fn.should.equal('and-query');
       // and-query wraps its sub-queries in an outer array; args[0] is that array
