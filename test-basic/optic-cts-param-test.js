@@ -510,4 +510,81 @@ describe('cts.param integration tests', function() {
 
   });
 
+  // ──────────────────────────────────────────────────────────────────────────────
+  // Plan#bindParam substitutes the bound value into the plan on the client, so the
+  // server never receives an op:bind-param operator or an unresolved param placeholder.
+  // ──────────────────────────────────────────────────────────────────────────────
+
+  describe('Plan#bindParam with client-side substitution', function() {
+
+    it('fromSearchDocs(op.param("q")).bindParam("q", wordQuery) returns trumpet musicians', function() {
+      const plan = op
+        .fromSearchDocs(op.param('q'))
+        .select(['uri', 'doc'])
+        .bindParam('q', op.cts.wordQuery('trumpet'));
+
+      return db.rows.query(plan).then(assertTrumpetMusiciansRows);
+    });
+
+    it('fromSearchDocs(op.cts.param("query")).bindParam("query", wordQuery) returns trumpet musicians', function() {
+      const plan = op
+        .fromSearchDocs(op.cts.param('query'))
+        .select(['uri', 'doc'])
+        .bindParam('query', op.cts.wordQuery('trumpet'));
+
+      return db.rows.query(plan).then(assertTrumpetMusiciansRows);
+    });
+
+    it('fromSearchDocs(op.param("searchWord")).bindParam("searchWord", "trumpet") returns trumpet musicians', function() {
+      const plan = op
+        .fromSearchDocs(op.param('searchWord'))
+        .select(['uri', 'doc'])
+        .bindParam('searchWord', 'trumpet');
+
+      return db.rows.query(plan).then(assertTrumpetMusiciansRows);
+    });
+
+    it('fromSearchDocs(op.cts.param("searchWord")).bindParam("searchWord", "trumpet") returns trumpet musicians', function() {
+      const plan = op
+        .fromSearchDocs(op.cts.param('searchWord'))
+        .select(['uri', 'doc'])
+        .bindParam('searchWord', 'trumpet');
+
+      return db.rows.query(plan).then(assertTrumpetMusiciansRows);
+    });
+
+    it('where(op.param("q")).bindParam("q", wordQuery) returns trumpet musicians', function() {
+      const plan = op
+        .fromSearchDocs(op.cts.wordQuery(['saxophone', 'trumpet']))
+        .where(op.param('q'))
+        .select(['uri', 'doc'])
+        .bindParam('q', op.cts.wordQuery('trumpet'));
+
+      return db.rows.query(plan).then(assertTrumpetMusiciansRows);
+    });
+
+    it('chained bindParam calls with string and CtsQuery literals both substitute', function() {
+      const plan = op
+        .fromSearchDocs(op.cts.wordQuery(['saxophone', op.cts.param('searchWord')]))
+        .where(op.cts.param('query'))
+        .select(['uri', 'doc'])
+        .bindParam('searchWord', 'trumpet')
+        .bindParam('query', op.cts.wordQuery('trumpet'));
+
+      return db.rows.query(plan).then(assertTrumpetMusiciansRows);
+    });
+
+    it('bindParam composes with a runtime binding passed via bindingArg', function() {
+      const plan = op
+        .fromSearchDocs(op.cts.wordQuery(['saxophone', op.cts.param('searchWord')]))
+        .where(op.param('q'))
+        .select(['uri', 'doc'])
+        .bindParam('searchWord', 'trumpet');
+
+      return db.rows.query(plan, null, { q: op.cts.wordQuery('trumpet') })
+        .then(assertTrumpetMusiciansRows);
+    });
+
+  });
+
 });
