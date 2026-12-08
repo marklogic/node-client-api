@@ -549,6 +549,7 @@ declare module 'marklogic' {
     /**
      * Releases the client and destroys the agent.
      * Call this method when you're done with the client to free up resources.
+     * Repeated calls have no effect; the client cannot be used after release.
      * @since 3.0.0
      */
     release(): void;
@@ -578,6 +579,7 @@ declare module 'marklogic' {
   /**
    * Releases a client and destroys its agent.
    * This is a standalone function equivalent to calling client.release().
+   * Repeated calls have no effect; the client cannot be used after release.
    * @since 3.0.0
    * @param client - The DatabaseClient to release
    */
