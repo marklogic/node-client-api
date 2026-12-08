@@ -3,6 +3,7 @@
 */
 const http = require('http');
 const assert = require('assert');
+const EventEmitter = require('events');
 const fs = require('fs');
 const path = require('path');
 const Readable = require('stream').Readable;
@@ -36,8 +37,9 @@ describe('documents.write multipart headers', function() {
       });
 
       await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+      let db;
       try {
-        const db = marklogic.createDatabaseClient({
+        db = marklogic.createDatabaseClient({
           host: '127.0.0.1',
           port: server.address().port,
           user: 'u',
@@ -47,6 +49,9 @@ describe('documents.write multipart headers', function() {
         await db.documents.write(documents).result();
         return captured;
       } finally {
+        if (db) {
+          db.release();
+        }
         await new Promise(resolve => server.close(resolve));
       }
     }
@@ -166,6 +171,36 @@ describe('documents.write multipart headers', function() {
       ]);
       assert.strictEqual(source.destroyed, false);
       assert.strictEqual(source.listenerCount('error'), 0);
+    });
+
+    it('removes handlers from streams that were already closed', async function() {
+      const source = new Readable({read() {}});
+      source.destroy();
+      await new Promise(resolve => source.once('close', resolve));
+
+      await assert.rejects(captureWrite([
+        {uri: '/first.txt', contentType: 'text/plain', content: 'first'},
+        {uri: '/closed.txt', contentType: 'text/plain', content: source}
+      ]), /already consumed or destroyed/);
+      assert.strictEqual(source.listenerCount('end'), 0);
+      assert.strictEqual(source.listenerCount('error'), 0);
+      assert.strictEqual(source.listenerCount('close'), 0);
+    });
+
+    it('removes handlers from streams without a destroy method after request failure', async function() {
+      const source = new EventEmitter();
+      source.pipe = function() {};
+      const first = new Readable({
+        read() { this.destroy(new Error('first source failed')); }
+      });
+
+      await assert.rejects(captureWrite([
+        {uri: '/first.txt', contentType: 'text/plain', content: first},
+        {uri: '/undestroyable.txt', contentType: 'text/plain', content: source}
+      ]), /first source failed/);
+      assert.strictEqual(source.listenerCount('end'), 0);
+      assert.strictEqual(source.listenerCount('error'), 0);
+      assert.strictEqual(source.listenerCount('close'), 0);
     });
 
     it('reports a stream that closes before ending', async function() {
