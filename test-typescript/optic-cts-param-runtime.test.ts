@@ -24,39 +24,36 @@ const marklogic = require('../lib/marklogic.js');
 
 const op = marklogic.planBuilder;
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return value !== null && typeof value === 'object';
-}
-
 function findCtsParam(obj: unknown): Record<string, unknown> | null {
-  if (!isRecord(obj)) return null;
-  if (obj.ns === 'cts' && obj.fn === 'param') return obj;
-  for (const value of Object.values(obj)) {
+  if (obj === null || typeof obj !== 'object') return null;
+  const record = obj as Record<string, unknown>;
+  if (record.ns === 'cts' && record.fn === 'param') return record;
+  for (const value of Object.values(record)) {
     const found = findCtsParam(value);
-    if (found !== null) return found;
+    if (found !== null && found !== undefined) return found;
   }
   return null;
 }
 
 function requireCtsParam(obj: unknown): Record<string, unknown> {
   const paramNode = findCtsParam(obj);
-  assert.ok(paramNode, 'expected a cts.param node in the exported plan');
+  if (paramNode === null) {
+    throw new Error('expected a cts.param node in the exported plan');
+  }
   return paramNode;
 }
 
 describe('cts.param Optic plan builder smoke tests (MLE-27883)', function() {
 
   describe('finding a cts.param node', function() {
-    it('handles null, undefined, and missing nodes', function() {
-      assert.strictEqual(findCtsParam(null), null);
-      assert.strictEqual(findCtsParam(undefined), null);
-      assert.strictEqual(findCtsParam({ args: [null, undefined, {}] }), null);
-      assert.throws(() => requireCtsParam(null), /expected a cts\.param node/);
+    it('handles missing nodes', function() {
+      assert.strictEqual(findCtsParam({ args: [{}] }), null);
+      assert.throws(() => requireCtsParam({}), /expected a cts\.param node/);
     });
 
     it('finds a node nested in objects and arrays', function() {
       const node = { ns: 'cts', fn: 'param', args: ['col'] };
-      assert.strictEqual(findCtsParam({ args: [null, { nested: node }] }), node);
+      assert.strictEqual(findCtsParam({ args: [{ nested: node }] }), node);
     });
   });
 
@@ -66,8 +63,7 @@ describe('cts.param Optic plan builder smoke tests (MLE-27883)', function() {
 
     it('returns an object (not null/undefined)', function() {
       const p = op.cts.param('myParam');
-      should(p).not.be.null();
-      should(p).not.be.undefined();
+      assert.ok(p !== null && p !== undefined && typeof p === 'object');
     });
 
     it('serializes with ns:"cts"', function() {

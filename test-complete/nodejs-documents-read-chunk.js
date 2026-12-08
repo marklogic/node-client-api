@@ -1,5 +1,5 @@
 /*
-* Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+* Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
 const should = require('should');
 
@@ -26,11 +26,13 @@ describe('Binary documents test', function () {
 
     before(async function () {
         binaryValue = await new Promise((resolve, reject) => {
-            fs.createReadStream(binaryPath)
-                .pipe(concatStream({ encoding: 'buffer' }, function (value) {
-                    resolve(value);
-                }))
-                .on('error', reject);
+            const readStream = fs.createReadStream(binaryPath);
+            const collector = concatStream({ encoding: 'buffer' }, function (value) {
+                resolve(value);
+            });
+            readStream.on('error', reject);
+            collector.on('error', reject);
+            readStream.pipe(collector);
         });
     });
 
@@ -46,12 +48,19 @@ describe('Binary documents test', function () {
                 content: readableBinary
             }).result();
 
+            if (response === null || response === undefined || !Array.isArray(response.documents)) {
+                throw new Error('document write returned no document results');
+            }
             should.exist(response);
             response.should.have.property('documents');
 
         const streamData = await new Promise((resolve, reject) => {
             const chunks = [];
             const readStream = dbReader.documents.read(uri).stream('chunked');
+            if (readStream === null || readStream === undefined) {
+                reject(new Error('document read returned no stream'));
+                return;
+            }
 
             readStream.on('data', function (data) {
                 chunks.push(data);
