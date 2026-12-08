@@ -48,7 +48,8 @@ describe('Digest stale nonce retry (MLE-32359 / MLE-29778)', function() {
   }
 
   function isAuthError(error) {
-    return error.statusCode === 401 && error.body === 'authentication denied';
+    return error !== null && error !== undefined &&
+      error.statusCode === 401 && error.body === 'authentication denied';
   }
 
   beforeEach(async function() {
@@ -85,8 +86,16 @@ describe('Digest stale nonce retry (MLE-32359 / MLE-29778)', function() {
 
   // Performs the initial handshake so the client caches the 'old' nonce.
   async function prime() {
-    assert.strictEqual((await client.documents.probe('/test.json').result()).exists, true);
-    assert.strictEqual(requests.length, 2);
+    const result = await client.documents.probe('/test.json').result();
+    if (result === null || result === undefined) {
+      throw new Error('probe returned no result');
+    }
+    assert.strictEqual(result.exists, true);
+    if (requests.length !== 2 ||
+        requests[0] === null || requests[0] === undefined ||
+        requests[1] === null || requests[1] === undefined) {
+      throw new Error('probe did not produce the expected authentication requests');
+    }
     assert.strictEqual(requests[0].authorization, undefined);
     verifyDigest(requests[1], 'old');
     requests.length = 0;
