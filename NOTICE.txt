@@ -1,5 +1,5 @@
-
- Progress MarkLogic Node Client API 4.2.0                                                              Updated August 2026
+﻿
+ Progress MarkLogic Java Client API 8.2.1                                                              Updated December 2026
 
  ----------------------------------------------------------------------------------------------------------------------------
  NOTICES REPORT
@@ -28,8 +28,8 @@
   GENERATIVE ARTIFICIAL INTELLIGENCE INTEGRATION
   If the Software documentation specifies integration with some form of generative artificial intelligence (AI), then the
   Software will include a configuration to connect to AI. You acknowledge that a separate license or subscription access
-  to AI governed by the terms and conditions of a license agreement from AI licensor will be required for use and access of
-  AI capabilities integrated with the Software. You will be responsible to comply with the terms of such license agreement
+  to AI governed by the terms and conditions of a license agreement from AI licensor will be required for use and access
+  of AI capabilities integrated with the Software. You will be responsible to comply with the terms of such license agreement
   for a valid use of AI. You acknowledge and accept that Progress is not a party to the license agreement between You
   and AI licensor for AI use, and as a result Progress does not have any control over AI and its availability, and Progress
   disclaims any and all liabilities for any output, error, damages, loss, etc., or any other result of Your use of AI
@@ -42,730 +42,156 @@
 
  ----------------------------------------------------------------------------------------------------------------------------
 
+ PUBLISH SOURCE REQUIREMENTS
+ The Product contains the following third-party technologies licensed to PSC for which User is subject to the terms of a third-
+ party license, a copy of which is included herein. PSC will, at Licensee's request, provide a copy of the source code for
+ these third-party technologies, including modifications, if any, made by PSC. PSC may charge reasonable shipping and
+ handling charges for such distribution. Licensee may also obtain the source code for these third-party technologies through
+ http://iue.progress.com/3dpartysoftwares/Pages/default.aspx by following the instructions set forth therein.
+
+  Jakarta Mail | 2.0.2
+  Logback | 1.5.37
+
+ ----------------------------------------------------------------------------------------------------------------------------
+
 Components: 
 
 | -------------------------------------- | ------------------------------------- | ---------------------------------------- |
 |               Component                |                Origin                 |                 License                  |
 | -------------------------------------- | ------------------------------------- | ---------------------------------------- |
-| Acorn 8.16.0                           | https://github.com/ternjs/Acorn       | MIT License                              |
-| Acorn-JSX 5.3.2                        | https://github.com/RReverser/Acorn-JS | MIT License                              |
-|                                        |   X                                   |                                          |
-| ajv 6.15.0                             | https://github.com/ajv-validator/ajv. | MIT License                              |
-|                                        |   git                                 |                                          |
-| ajv 8.20.0                             | https://github.com/ajv-validator/ajv. | MIT License                              |
-|                                        |   git                                 |                                          |
-| ansi-colors 1.1.0                      | https://github.com/doowb/ansi-colors  | MIT License                              |
-| ansi-colors 4.1.3                      | https://github.com/doowb/ansi-colors  | MIT License                              |
-| ansi-regex 5.0.1                       | https://github.com/sindresorhus/ansi- | MIT License                              |
-|                                        |   regex                               |                                          |
-| ansi-styles v4.3.0                     | https://github.com/sindresorhus/ansi- | MIT License                              |
-|                                        |   styles                              |                                          |
-| ansi-wrap 0.1.0                        | https://github.com/jonschlinkert/ansi | MIT License                              |
-|                                        |   -wrap                               |                                          |
-| anymatch 3.1.3                         | https://github.com/es128/anymatch     | ISC License                              |
-| any-promise 1.3.0                      | http://github.com/kevinbeaty/any-prom | MIT License                              |
-|                                        |   ise                                 |                                          |
-| astring 1.9.0                          | https://github.com/davidbonnet/astrin | MIT License                              |
-|                                        |   g#readme                            |                                          |
-| ast-types 0.14.2                       | https://github.com/benjamn/ast-types  | MIT License                              |
-| async-done 2.0.0                       | https://github.com/phated/async-done  | MIT License                              |
-| asynckit 0.4.0                         | https://github.com/alexindigo/asyncki | MIT License                              |
+| Angus Activation Registries 2.0.3      | https://github.com/eclipse-ee4j/angus | Eclipse Distribution License - v 1.0     |
+|                                        |   -activation/angus-activation        |                                          |
+| Apache Commons Collections 4.5.0       | http://commons.apache.org/proper/comm | Apache License 2.0                       |
+|                                        |   ons-collections/                    |                                          |
+| Apache Commons Lang 3.20.0             | https://github.com/apache/commons-lan | Apache License 2.0                       |
+|                                        |   g                                   |                                          |
+| Apache Commons Text 1.13.1             | https://github.com/apache/commons-tex | Apache License 2.0                       |
 |                                        |   t                                   |                                          |
-| async-settle 2.0.0                     | https://github.com/phated/async-settl | MIT License                              |
-|                                        |   e                                   |                                          |
-| b4a 1.8.1                              | https://github.com/hypercore-skunkwor | Apache License 2.0                       |
-|                                        |   ks/b4a#readme                       |                                          |
-| @babel/helper-string-parser 7.29.7     | https://babel.dev/docs/en/next/babel- | MIT License                              |
-|                                        |   helper-string-parser                |                                          |
-| @babel/helper-validator-identifier     | https://github.com/babel/babel#readme | MIT License                              |
-|   7.29.7                               |                                       |                                          |
-| @babel/parser 7.29.7                   | https://babeljs.io/                   | MIT License                              |
-| @babel/types 7.29.7                    | https://babeljs.io/                   | MIT License                              |
-| bach 2.0.1                             | https://github.com/phated/bach        | MIT License                              |
-| balanced-match 4.0.4                   | https://github.com/juliangruber/balan | MIT License                              |
-|                                        |   ced-match                           |                                          |
-| bare-events 2.9.1                      | https://github.com/holepunchto/bare-e | Apache License 2.0                       |
-|                                        |   vents#readme                        |                                          |
-| base64-js 1.5.1                        | https://www.npmjs.com/package/base64- | MIT License                              |
-|                                        |   js                                  |                                          |
-| BigInteger.js 1.6.52                   | https://github.com/peterolson/BigInte | Public Domain                            |
-|                                        |   ger.js                              |                                          |
-| binary-extensions 2.3.0                | https://github.com/sindresorhus/binar | MIT License                              |
-|                                        |   y-extensions                        |                                          |
-| bl 4.1.0                               | https://github.com/rvagg/bl           | MIT License                              |
-| bl 5.1.0                               | https://github.com/rvagg/bl           | MIT License                              |
-| Bluebird JS 3.7.2                      | http://bluebirdjs.com                 | MIT License                              |
-| brace-expansion 5.0.9                  | https://github.com/juliangruber/brace | MIT License                              |
-|                                        |   -expansion                          |                                          |
-| browserify/resolve 1.22.12             | https://github.com/browserify/resolve | MIT License                              |
-| browser-stdout 1.3.1                   | https://github.com/kumavis/browser-st | ISC License                              |
-|                                        |   dout                                |                                          |
-| buffer-from 1.1.2                      | https://github.com/linusu/buffer-from | MIT License                              |
-|                                        |   #readme                             |                                          |
-| call-bind-apply-helpers 1.0.2          | https://github.com/ljharb/call-bind-a | MIT License                              |
-|                                        |   pply-helpers#readme                 |                                          |
-| call-bound 1.0.4                       | https://github.com/hamzahamru/call-bo | MIT License                              |
-|                                        |   und#readme                          |                                          |
-| callsites 3.1.0                        | https://github.com/sindresorhus/calls | MIT License                              |
-|                                        |   ites                                |                                          |
-| camelcase 6.3.0                        | https://github.com/sindresorhus/camel | MIT License                              |
-|                                        |   case                                |                                          |
-| Chai 6.2.0                             | http://chaijs.com/                    | MIT License                              |
-| Chalk 4.1.2                            | https://github.com/sindresorhus/chalk | MIT License                              |
-| charenc 0.0.2                          | https://github.com/pvorb/node-charenc | BSD 3-clause "New" or "Revised" License  |
-|                                        |   #readme                             |                                          |
-| chokidar 3.6.0                         | https://github.com/paulmillr/chokidar | MIT License                              |
-| chokidar 4.0.3                         | https://github.com/paulmillr/chokidar | MIT License                              |
-| chownr 1.1.4                           | https://github.com/isaacs/chownr      | ISC License                              |
-| cliui 8.0.1                            | https://github.com/yargs/cliui        | ISC License                              |
-| cliui v7.0.4                           | https://github.com/yargs/cliui        | ISC License                              |
-| Clone 2.1.2                            | https://github.com/pvorb/node-clone   | MIT License                              |
-| color-name 2.0.0                       | https://github.com/colorjs/color-name | MIT License                              |
-| color-support 1.1.3                    | https://github.com/isaacs/color-suppo | ISC License                              |
-|                                        |   rt#readme                           |                                          |
-| combined-stream 1.0.8                  | https://github.com/felixge/node-combi | MIT License                              |
-|                                        |   ned-stream                          |                                          |
-| concat-stream 2.0.0                    | https://github.com/maxogden/concat-st | MIT License                              |
-|                                        |   ream                                |                                          |
-| convert-source-map 2.0.0               | https://github.com/thlorenz/convert-s | MIT License                              |
-|                                        |   ource-map                           |                                          |
-| copy-props 4.0.0                       | https://github.com/sttk/copy-props#re | MIT License                              |
-|                                        |   adme                                |                                          |
-| core-util-is 1.0.3                     | https://github.com/isaacs/core-util-i | MIT License                              |
-|                                        |   s#readme                            |                                          |
-| crypt 0.0.2                            | https://github.com/pvorb/node-crypt#r | BSD 3-clause "New" or "Revised" License  |
-|                                        |   eadme                               |                                          |
-| dargs 8.1.0                            | http://sindresorhus.com               | MIT License                              |
-| dayjs 1.11.21                          | https://github.com/xx45/dayjs#readme  | MIT License                              |
-| debug-js/debug 4.3.6                   | https://github.com/debug-js/debug     | MIT License                              |
-| Decamelize 4.0.0                       | https://github.com/sindresorhus/decam | MIT License                              |
-|                                        |   elize                               |                                          |
-| decompress-response 6.0.0              | https://github.com/sindresorhus/decom | MIT License                              |
-|                                        |   press-response                      |                                          |
-| deep-extend 0.6.0                      | https://github.com/unclechu/node-deep | MIT License                              |
-|                                        |   -extend                             |                                          |
-| deep-is 0.1.4                          | https://github.com/thlorenz/deep-is   | MIT License                              |
-| deepmerge 4.3.1                        | https://github.com/TehShrike/deepmerg | MIT License                              |
-|                                        |   e                                   |                                          |
-| delayed-stream 1.0.0                   | https://github.com/felixge/node-delay | MIT License                              |
-|                                        |   ed-stream                           |                                          |
-| detect-file 1.0.0                      | https://github.com/doowb/detect-file  | MIT License                              |
-| detect-libc 2.1.2                      | https://github.com/lovell/detect-libc | Apache License 2.0                       |
-|                                        |   #readme                             |                                          |
-| domelementtype 3.0.0                   | https://github.com/FB55/domelementtyp | BSD 2-clause "Simplified" License        |
-|                                        |   e                                   |                                          |
-| DomHandler 6.0.1                       | https://github.com/fb55/DomHandler    | BSD 2-clause "Simplified" License        |
-| dominictarr/rc 1.2.8                   | https://github.com/dominictarr/rc     | Apache License 2.0                       |
-| dom-serializer 3.1.1                   | https://github.com/cheeriojs/dom-rend | MIT License                              |
-|                                        |   erer                                |                                          |
-| domutils 4.0.2                         | https://github.com/FB55/domutils      | BSD 2-clause "Simplified" License        |
-| dtrace-provider 0.8.8                  | https://github.com/chrisa/node-dtrace | BSD 2-clause "Simplified" License        |
-|                                        |   -provider#readme                    |                                          |
-| dunder-proto 1.0.1                     | https://github.com/es-shims/dunder-pr | MIT License                              |
-|                                        |   oto#readme                          |                                          |
-| duplexify 4.1.3                        | https://github.com/mafintosh/duplexif | MIT License                              |
-|                                        |   y                                   |                                          |
-| dylang/node-xml 1.0.1                  | http://github.com/dylang/node-xml     | MIT License                              |
-| each-props 3.0.0                       | https://github.com/sttk/each-props#re | MIT License                              |
-|                                        |   adme                                |                                          |
-| easy-transform-stream 1.0.1            | https://github.com/sindresorhus/easy- | MIT License                              |
-|                                        |   transform-stream#readme             |                                          |
-| emoji-regex v8.0.0                     | https://github.com/mathiasbynens/emoj | MIT License                              |
-|                                        |   i-regex                             |                                          |
-| end-of-stream 1.4.5                    | https://github.com/mafintosh/end-of-s | MIT License                              |
-|                                        |   tream                               |                                          |
-| escalade 3.2.0                         | https://github.com/lukeed/escalade#re | MIT License                              |
-|                                        |   adme                                |                                          |
-| escape-string-regexp v2.0.0            | https://github.com/sindresorhus/escap | MIT License                              |
-|                                        |   e-string-regexp                     |                                          |
-| escape-string-regexp v4.0.0            | https://github.com/sindresorhus/escap | MIT License                              |
-|                                        |   e-string-regexp                     |                                          |
-| es-define-property 1.0.1               | https://github.com/ljharb/es-define-p | MIT License                              |
-|                                        |   roperty#readme                      |                                          |
-| es-errors 1.3.0                        | https://github.com/ljharb/es-errors#r | MIT License                              |
-|                                        |   eadme                               |                                          |
-| ESLint 9.38.0                          | http://eslint.org/                    | MIT License                              |
-| @eslint-community/eslint-utils 4.9.1   | https://github.com/eslint-community/e | MIT License                              |
-|                                        |   slint-utils#readme                  |                                          |
-| @eslint-community/regexpp 4.12.2       | https://github.com/eslint-community/r | MIT License                              |
-|                                        |   egexpp#readme                       |                                          |
-| @eslint/config-array 0.21.2            | https://github.com/eslint/rewrite#rea | Apache License 2.0                       |
-|                                        |   dme                                 |                                          |
-| @eslint/config-helpers 0.4.2           | https://github.com/eslint/rewrite/tre | Apache License 2.0                       |
-|                                        |   e/main/packages/config-helpers#read |                                          |
-|                                        |   me                                  |                                          |
-| @eslint/core 0.16.0                    | https://github.com/eslint/rewrite#rea | Apache License 2.0                       |
-|                                        |   dme                                 |                                          |
-| @eslint/core 0.17.0                    | https://github.com/eslint/rewrite#rea | Apache License 2.0                       |
-|                                        |   dme                                 |                                          |
-| @eslint/eslintrc 3.3.5                 | https://github.com/eslint/eslintrc#re | MIT License                              |
-|                                        |   adme                                |                                          |
-| @eslint/js 9.38.0                      | https://eslint.org                    | MIT License                              |
-| @eslint/object-schema 2.1.7            | https://github.com/eslint/rewrite#rea | Apache License 2.0                       |
-|                                        |   dme                                 |                                          |
-| @eslint/plugin-kit 0.4.1               | https://github.com/eslint/rewrite#rea | Apache License 2.0                       |
-|                                        |   dme                                 |                                          |
-| eslint-scope 8.4.0                     | https://github.com/eslint/eslint-scop | BSD 2-clause "Simplified" License        |
-|                                        |   e                                   |                                          |
-| eslint-visitor-keys 3.4.3              | https://github.com/eslint/eslint-visi | Apache License 2.0                       |
-|                                        |   tor-keys#readme                     |                                          |
-| eslint-visitor-keys 4.2.1              | https://github.com/eslint/eslint-visi | Apache License 2.0                       |
-|                                        |   tor-keys#readme                     |                                          |
-| es-object-atoms 1.1.2                  | https://github.com/ljharb/es-object-a | MIT License                              |
-|                                        |   toms#readme                         |                                          |
-| espree 10.4.0                          | https://github.com/eslint/espree      | BSD 2-clause "Simplified" License        |
-| esquery 1.7.0                          | https://github.com/jrfeenst/esquery   | BSD 3-clause "New" or "Revised" License  |
-| esrecurse v4.3.0                       | https://github.com/estools/esrecurse  | BSD 2-clause "Simplified" License        |
-| es-set-tostringtag 2.1.0               | https://github.com/es-shims/es-set-to | MIT License                              |
-|                                        |   stringtag#readme                    |                                          |
-| estraverse 5.3.0                       | https://github.com/Constellation/estr | BSD 2-clause "Simplified" License        |
-|                                        |   averse                              |                                          |
-| esutils 2.0.3                          | https://github.com/Constellation/esut | BSD 2-clause "Simplified" License        |
-|                                        |   ils                                 |                                          |
-| events-universal 1.0.1                 | https://github.com/holepunchto/events | Apache License 2.0                       |
-|                                        |   -universal#readme                   |                                          |
-| execa 8.0.1                            | https://github.com/sindresorhus/execa | MIT License                              |
-| expand-template 2.0.3                  | https://github.com/ralphtheninja/expa | MIT License                              |
-|                                        |   nd-template                         |                                          |
-| expand-tilde 2.0.2                     | https://github.com/jonschlinkert/expa | MIT License                              |
-|                                        |   nd-tilde                            |                                          |
-| extend 3.0.2                           | https://github.com/justmoon/node-exte | MIT License                              |
-|                                        |   nd                                  |                                          |
-| fancy-log 2.0.0                        | https://github.com/js-cli/fancy-log   | MIT License                              |
-| fast-deep-equal v3.1.3                 | https://github.com/epoberezkin/fast-d | MIT License                              |
-|                                        |   eep-equal                           |                                          |
-| fastest-levenshtein 1.0.16             | https://github.com/ka-weihe/fastest-l | MIT License                              |
-|                                        |   evenshtein#README                   |                                          |
-| fast-fifo 1.3.2                        | https://github.com/mafintosh/fast-fif | MIT License                              |
-|                                        |   o                                   |                                          |
-| fastify/busboy 3.2.0                   | https://github.com/fastify/busboy#rea | MIT License                              |
-|                                        |   dme                                 |                                          |
-| fast-json-stable-stringify 2.1.0       | https://github.com/epoberezkin/fast-j | MIT License                              |
-|                                        |   son-stable-stringify                |                                          |
-| fast-levenshtein 2.0.6                 | https://github.com/hiddentao/fast-lev | MIT License                              |
-|                                        |   enshtein                            |                                          |
-| fast-levenshtein 3.0.0                 | https://github.com/hiddentao/fast-lev | MIT License                              |
-|                                        |   enshtein                            |                                          |
-| fastq 1.20.1                           | https://github.com/mcollina/fastqueue | ISC License                              |
-|                                        |   #readme                             |                                          |
-| fast-uri 3.1.5                         | https://github.com/fastify/fast-uri   | BSD 3-clause "New" or "Revised" License  |
-| feross/buffer 6.0.3                    | https://github.com/feross/native-buff | MIT License                              |
-|                                        |   er-browserif                        |                                          |
-| feross/buffer v5.7.1                   | https://github.com/feross/native-buff | MIT License                              |
-|                                        |   er-browserif                        |                                          |
-| file-entry-cache 8.0.0                 | https://github.com/royriojas/file-ent | MIT License                              |
-|                                        |   ry-cache                            |                                          |
-| fill-range 7.1.1                       | https://github.com/jonschlinkert/fill | MIT License                              |
-|                                        |   -range                              |                                          |
-| find-up v5.0.0                         | https://github.com/sindresorhus/find- | MIT License                              |
-|                                        |   up                                  |                                          |
-| fined 2.0.0                            | https://github.com/js-cli/fined#readm | MIT License                              |
-|                                        |   e                                   |                                          |
-| flagged-respawn 2.0.0                  | https://github.com/tkellen/node-flagg | MIT License                              |
-|                                        |   ed-respawn                          |                                          |
-| flat-cache 4.0.1                       | https://github.com/royriojas/flat-cac | MIT License                              |
-|                                        |   he                                  |                                          |
-| flatted 3.4.2                          | https://github.com/WebReflection/flat | ISC License                              |
-|                                        |   ted#readme                          |                                          |
-| foreground-child 3.3.1                 | https://github.com/isaacs/foreground- | ISC License                              |
-|                                        |   child                               |                                          |
-| for-in 1.0.2                           | https://github.com/jonschlinkert/for- | MIT License                              |
-|                                        |   in                                  |                                          |
-| fork-stream 0.0.4                      | https://github.com/deoxxa/fork-stream | BSD 3-clause "New" or "Revised" License  |
-| form-data 4.0.6                        | https://github.com/felixge/node-form- | MIT License                              |
-|                                        |   data                                |                                          |
-| for-own 1.0.0                          | https://github.com/jonschlinkert/for- | MIT License                              |
-|                                        |   own                                 |                                          |
-| fs-constants 1.0.0                     | https://github.com/mafintosh/fs-const | MIT License                              |
-|                                        |   ants                                |                                          |
-| fsevents 2.3.3                         | https://github.com/fsevents/fsevents  | MIT License                              |
-| fs-mkdirp-stream 2.0.1                 | https://github.com/gulpjs/fs-mkdirp-s | MIT License                              |
-|                                        |   tream#readme                        |                                          |
-| function-bind 1.1.2                    | https://github.com/Raynos/function-bi | MIT License                              |
-|                                        |   nd                                  |                                          |
-| get-caller-file 2.0.5                  | https://github.com/stefanpenner/get-c | ISC License                              |
-|                                        |   aller-file                          |                                          |
-| get-intrinsic 1.3.0                    | https://github.com/ljharb/get-intrins | MIT License                              |
-|                                        |   ic#readme                           |                                          |
-| get-proto 1.0.1                        | https://github.com/ljharb/get-proto#r | MIT License                              |
-|                                        |   eadme                               |                                          |
-| get-stream 8.0.1                       | https://github.com/sindresorhus/get-s | MIT License                              |
-|                                        |   tream                               |                                          |
-| github-from-package 0.0.0              |                                       | MIT License                              |
-| global-modules 1.0.0                   | https://github.com/jonschlinkert/glob | MIT License                              |
-|                                        |   al-modules                          |                                          |
-| global-prefix 1.0.2                    | https://github.com/jonschlinkert/glob | MIT License                              |
-|                                        |   al-prefix                           |                                          |
-| glob-parent 6.0.2                      | https://github.com/es128/glob-parent  | ISC License                              |
-| glob-stream 8.0.3                      | https://github.com/wearefractal/glob- | MIT License                              |
-|                                        |   stream                              |                                          |
-| glob-watcher 6.0.0                     | https://github.com/wearefractal/glob- | MIT License                              |
-|                                        |   watcher                             |                                          |
-| glogg 2.2.0                            | https://github.com/phated/glogg       | MIT License                              |
-| gopd 1.2.0                             | https://github.com/ljharb/gopd#readme | MIT License                              |
-| gulp 5.0.1                             | http://gulpjs.com/                    | MIT License                              |
-| gulp-cli 3.1.0                         | https://github.com/gulpjs/gulp-cli    | MIT License                              |
-| gulp-eslint-new 2.6.2                  | https://github.com/fasttime/gulp-esli | MIT License                              |
-|                                        |   nt-new#readme                       |                                          |
-| @gulpjs/messages 1.1.0                 | https://github.com/gulpjs/messages#re | MIT License                              |
-|                                        |   adme                                |                                          |
-| @gulpjs/to-absolute-glob 4.0.0         | https://github.com/gulpjs/to-absolute | MIT License                              |
-|                                        |   -glob#readme                        |                                          |
-| gulplog 2.2.0                          | https://github.com/gulpjs/gulplog#rea | MIT License                              |
-|                                        |   dme                                 |                                          |
-| gulp-mocha 10.0.1                      | https://github.com/sindresorhus/gulp- | MIT License                              |
-|                                        |   mocha                               |                                          |
-| gulp-plugin-extras 0.3.0               | https://github.com/sindresorhus/gulp- | MIT License                              |
-|                                        |   plugin-extras#readme                |                                          |
-| has-flag 4.0.0                         | https://github.com/sindresorhus/has-f | MIT License                              |
-|                                        |   lag#readme                          |                                          |
-| hasown 2.0.4                           | https://github.com/inspect-js/hasOwn# | MIT License                              |
-|                                        |   readme                              |                                          |
-| has-symbols 1.1.0                      | https://github.com/ljharb/has-symbols | MIT License                              |
-|                                        |   #readme                             |                                          |
-| has-tostringtag 1.0.2                  | https://github.com/inspect-js/has-tos | MIT License                              |
-|                                        |   tringtag#readme                     |                                          |
-| hegemonic/catharsis 0.9.0              | https://github.com/hegemonic/catharsi | MIT License                              |
-|                                        |   s                                   |                                          |
-| homedir-polyfill 1.0.3                 | https://github.com/doowb/homedir-poly | MIT License                              |
-|                                        |   fill                                |                                          |
-| htmlparser2 12.0.0                     | https://github.com/fb55/htmlparser2   | MIT License                              |
-| hughsk/flat 5.0.2                      | https://github.com/hughsk/flat        | BSD 3-clause "New" or "Revised" License  |
-| @humanfs/core 0.19.2                   | https://github.com/humanwhocodes/huma | Apache License 2.0                       |
-|                                        |   nfs#readme                          |                                          |
-| @humanfs/node 0.16.8                   | https://github.com/humanwhocodes/huma | Apache License 2.0                       |
-|                                        |   nfs#readme                          |                                          |
-| @humanfs/types 0.15.0                  | https://github.com/humanwhocodes/huma | Apache License 2.0                       |
-|                                        |   nfs#readme                          |                                          |
-| human-signals 5.0.0                    | https://git.io/JeluP                  | Apache License 2.0                       |
-| @humanwhocodes/module-importer 1.0.1   | https://github.com/humanwhocodes/modu | Apache License 2.0                       |
-|                                        |   le-importer#readme                  |                                          |
-| @humanwhocodes/retry 0.4.3             | https://github.com/humanwhocodes/retr | Apache License 2.0                       |
-|                                        |   ier#readme                          |                                          |
-| iconv-lite 0.6.3                       | https://github.com/ashtuchkin/iconv-l | MIT License                              |
-|                                        |   ite                                 |                                          |
-| ieee754 v1.2.1                         | https://github.com/feross/ieee754     | BSD 3-clause "New" or "Revised" License  |
-| import-fresh 3.3.1                     | https://github.com/sindresorhus/impor | MIT License                              |
-|                                        |   t-fresh                             |                                          |
-| imurmurhash 0.1.4                      | https://github.com/jensyt/imurmurhash | MIT License                              |
-|                                        |   -js                                 |                                          |
-| inherits v2.0.4                        | https://github.com/isaacs/inherits    | ISC License                              |
-| intercept-stdout 0.1.2                 | https://github.com/sfarthin/intercept | MIT License                              |
-|                                        |   -stdout                             |                                          |
-| interpret 3.1.1                        | https://github.com/tkellen/node-inter | MIT License                              |
-|                                        |   pret                                |                                          |
-| @isaacs/cliui 9.0.0                    | https://github.com/yargs/cliui#readme | Blue Oak Model License 1.0.0             |
-| isaacs/once 1.4.0                      | https://github.com/isaacs/once        | ISC License                              |
-| is-absolute 1.0.0                      | https://github.com/jonschlinkert/is-a | MIT License                              |
-|                                        |   bsolute                             |                                          |
-| is-binary-path v2.1.0                  | https://github.com/sindresorhus/is-bi | MIT License                              |
-|                                        |   nary-path                           |                                          |
-| is-buffer 1.1.6                        | https://github.com/feross/is-buffer   | MIT License                              |
-| is-core-module 2.16.2                  | https://github.com/meandavejustice/is | MIT License                              |
-|                                        |   -core-module                        |                                          |
-| isexe 2.0.0                            | https://github.com/isaacs/isexe#readm | ISC License                              |
-|                                        |   e                                   |                                          |
-| is-extglob 2.1.1                       | https://github.com/jonschlinkert/is-e | MIT License                              |
-|                                        |   xtglob                              |                                          |
-| is-fullwidth-code-point 3.0.0          | https://github.com/sindresorhus/is-fu | MIT License                              |
-|                                        |   llwidth-code-point                  |                                          |
-| is-glob 4.0.3                          | https://www.npmjs.com/package/is-glob | MIT License                              |
-| is-negated-glob 1.0.0                  | https://github.com/jonschlinkert/is-n | MIT License                              |
-|                                        |   egated-glob                         |                                          |
-| is-number 7.0.0                        | https://github.com/jonschlinkert/is-n | MIT License                              |
-|                                        |   umber                               |                                          |
-| isobject 3.0.1                         | https://github.com/jonschlinkert/isob | MIT License                              |
-|                                        |   ject                                |                                          |
-| is-path-inside 3.0.3                   | https://github.com/sindresorhus/is-pa | MIT License                              |
-|                                        |   th-inside                           |                                          |
-| is-plain-obj 2.1.0                     | https://github.com/sindresorhus/is-pl | MIT License                              |
-|                                        |   ain-obj#readme                      |                                          |
-| is-plain-object v5.0.0                 | https://github.com/jonschlinkert/is-p | MIT License                              |
-|                                        |   lain-object                         |                                          |
-| is-relative 1.0.0                      | https://github.com/jonschlinkert/is-r | MIT License                              |
-|                                        |   elative                             |                                          |
-| is-stream 1.1.0                        | https://github.com/sindresorhus/is-st | MIT License                              |
-|                                        |   ream                                |                                          |
-| is-stream 3.0.0                        | https://github.com/sindresorhus/is-st | MIT License                              |
-|                                        |   ream                                |                                          |
-| is-unc-path 1.0.0                      | https://github.com/jonschlinkert/is-u | MIT License                              |
-|                                        |   nc-path                             |                                          |
-| is-unicode-supported 0.1.0             | https://github.com/sindresorhus/is-un | MIT License                              |
-|                                        |   icode-supported#readme              |                                          |
-| is-valid-glob 1.0.0                    | https://github.com/jonschlinkert/is-v | MIT License                              |
-|                                        |   alid-glob                           |                                          |
-| is-windows 1.0.2                       | https://github.com/jonschlinkert/is-w | MIT License                              |
-|                                        |   indows                              |                                          |
-| jackspeak 4.2.3                        | https://github.com/isaacs/jackspeak   | Blue Oak Model License 1.0.0             |
-| jonschlinkert/array-each 1.0.1         | https://github.com/jonschlinkert/arra | MIT License                              |
-|                                        |   y-each                              |                                          |
-| jonschlinkert/array-slice 1.1.0        | https://github.com/jonschlinkert/arra | MIT License                              |
-|                                        |   y-slice                             |                                          |
-| js2xmlparser 4.0.2                     | http://www.kourlas.net                | Apache License 2.0                       |
-| jsdiff 9.0.0                           | https://github.com/kpdecker/jsdiff    | BSD 3-clause "New" or "Revised" License  |
-| JSDoc 3 4.0.5                          | https://github.com/jsdoc3/jsdoc       | Apache License 2.0                       |
-| @jsdoc/salty 0.2.9                     | https://jsdoc.app/                    | Apache License 2.0                       |
-| jshttp/mime-types 2.1.35               | https://github.com/jshttp/mime-types  | MIT License                              |
-| json-buffer 3.0.1                      | https://github.com/dominictarr/json-b | MIT License                              |
-|                                        |   uffer                               |                                          |
-| json-schema-traverse 0.4.1             | https://github.com/epoberezkin/json-s | MIT License                              |
-|                                        |   chema-traverse                      |                                          |
-| json-schema-traverse 1.0.0             | https://github.com/epoberezkin/json-s | MIT License                              |
-|                                        |   chema-traverse                      |                                          |
-| json-text-sequence 4.0.2               | https://github.com/hildjj/json-text-s | MIT License                              |
-|                                        |   equence                             |                                          |
-| js-yaml 4.3.1                          | https://github.com/nodeca/js-yaml     | MIT License                              |
-| keyv 4.5.4                             | https://github.com/lukechilds/keyv    | MIT License                              |
-| klaw 3.0.0                             | https://github.com/jprichardson/node- | MIT License                              |
-|                                        |   klaw#readme                         |                                          |
-| last-run 2.0.0                         | https://github.com/phated/last-run    | MIT License                              |
-| launder 1.7.1                          | https://github.com/punkave/launder    | MIT License                              |
-| lead 4.0.0                             | https://github.com/k2wanko/lead       | MIT License                              |
-| levn 0.4.1                             | https://github.com/gkz/levn           | MIT License                              |
-| Liftoff 5.0.1                          | https://github.com/tkellen/node-lifto | MIT License                              |
-|                                        |   ff                                  |                                          |
-| linkify-it 5.0.2                       | https://github.com/markdown-it/linkif | MIT License                              |
-|                                        |   y-it                                |                                          |
-| locate-path 6.0.0                      | https://github.com/sindresorhus/locat | MIT License                              |
-|                                        |   e-path                              |                                          |
-| Lodash 4.18.1                          | https://lodash.com/                   | MIT License                              |
-| lodash._arraycopy 3.0.0                | https://lodash.com/                   | MIT License                              |
-| lodash._basevalues 3.0.0               | https://lodash.com/                   | MIT License                              |
-| lodash._getnative 3.9.1                | https://lodash.com/                   | MIT License                              |
-| lodash.isarguments 3.1.0               | https://lodash.com/                   | MIT License                              |
-| lodash.isarray 3.0.4                   | https://lodash.com/                   | MIT License                              |
-| lodash.keys 3.1.2                      | https://lodash.com/                   | MIT License                              |
-| lodash.merge 4.6.2                     | https://lodash.com/                   | MIT License                              |
-| lodash.toarray 3.0.2                   | https://lodash.com/                   | MIT License                              |
-| log-symbols 4.1.0                      | https://github.com/sindresorhus/log-s | MIT License                              |
-|                                        |   ymbols                              |                                          |
-| mafintosh/pump 3.0.4                   | https://github.com/mafintosh/pump     | MIT License                              |
-| map-cache 0.2.2                        | https://github.com/jonschlinkert/map- | MIT License                              |
-|                                        |   cache                               |                                          |
-| markdown-it 14.3.0                     | https://github.com/markdown-it/markdo | MIT License                              |
-|                                        |   wn-it                               |                                          |
-| markdown-it-anchor 8.6.7               | https://github.com/valeriangalliat/ma | The Unlicense                            |
-|                                        |   rkdown-it-anchor                    |                                          |
-| markedjs 4.3.0                         | https://marked.js.org                 | MIT License                              |
-| marklogic 4.1.0                        | http://github.com/marklogic/node-clie | Apache License 2.0                       |
-|                                        |   nt-api                              |                                          |
-| mathiasbynens/he 1.2.0                 | https://github.com/mathiasbynens/he   | MIT License                              |
-| math-intrinsics 1.1.0                  | https://github.com/es-shims/math-intr | MIT License                              |
-|                                        |   insics#readme                       |                                          |
-| md5 2.3.0                              | https://github.com/pvorb/node-md5#rea | BSD 3-clause "New" or "Revised" License  |
-|                                        |   dme                                 |                                          |
-| mdurl 2.0.0                            | https://github.com/markdown-it/mdurl  | MIT License                              |
-| Merge-Stream 2.0.0                     | https://github.com/grncdr/merge-strea | MIT License                              |
-|                                        |   m                                   |                                          |
-| micromatch 4.0.8                       | https://github.com/jonschlinkert/micr | MIT License                              |
-|                                        |   omatch                              |                                          |
-| micromatch/braces 3.0.3                | https://github.com/micromatch/braces  | MIT License                              |
-| Microsofttslib 2.8.1                   | http://github.com/Microsoft/tslib/    | BSD Zero Clause License                  |
-| mime-db 1.52.0                         | https://github.com/jshttp/mime-db     | MIT License                              |
-| mimic-fn 4.0.0                         | https://github.com/sindresorhus/mimic | MIT License                              |
-|                                        |   -fn#readme                          |                                          |
-| mimic-response 3.1.0                   | https://github.com/sindresorhus/mimic | MIT License                              |
-|                                        |   -response#readme                    |                                          |
-| minimatch 10.2.4                       | https://github.com/isaacs/minimatch   | Blue Oak Model License 1.0.0             |
-| minimist 1.2.8                         | https://github.com/minimistjs/minimis | MIT License                              |
-|                                        |   t                                   |                                          |
-| minipass 7.1.3                         | https://github.com/isaacs/minipass    | Blue Oak Model License 1.0.0             |
-| mkdirp-classic 0.5.3                   | https://github.com/mafintosh/mkdirp-c | MIT License                              |
-|                                        |   lassic                              |                                          |
-| Mocha (JavaScript Testing Framework)   | http://mochajs.org                    | MIT License                              |
-|   10.8.2                               |                                       |                                          |
-| Mocha (JavaScript Testing Framework)   | http://mochajs.org                    | MIT License                              |
-|   11.7.5                               |                                       |                                          |
-| mocha-junit-reporter 2.2.1             | https://github.com/michaelleeallen/mo | MIT License                              |
-|                                        |   cha-junit-reporter                  |                                          |
-| moment/moment 2.30.1                   | http://momentjs.com                   | MIT License                              |
-| moxystudio/node-cross-spawn 7.0.6      | https://github.com/moxystudio/node-cr | MIT License                              |
-|                                        |   oss-spawn                           |                                          |
-| ms.js 2.1.2                            | https://github.com/guille/ms.js       | MIT License                              |
-| ms.js 2.1.3                            | https://github.com/guille/ms.js       | MIT License                              |
-| multipart-stream 2.0.1                 | https://github.com/hendrikcech/multip | MIT License                              |
-|                                        |   art-stream                          |                                          |
-| mute-stdout 2.0.0                      | https://github.com/phated/mute-stdout | MIT License                              |
-|                                        |   #readme                             |                                          |
-| nan 2.27.0                             | https://github.com/rvagg/nan          | Expat License                            |
-| nanoid 3.3.17                          | https://github.com/ai/nanoid#readme   | MIT License                              |
-| napi-build-utils 2.0.0                 | https://github.com/inspiredware/napi- | MIT License                              |
-|                                        |   build-utils#readme                  |                                          |
-| natural-compare 1.4.0                  | https://github.com/litejs/natural-com | MIT License                              |
-|                                        |   pare                                |                                          |
-| ncp 2.0.0                              | https://github.com/AvianFlu/ncp       | MIT License                              |
-| node-abi 3.92.0                        | https://github.com/lgeiger/node-abi#r | MIT License                              |
-|                                        |   eadme                               |                                          |
-| node-addon-api 6.1.0                   | https://github.com/nodejs/node-addon- | MIT License                              |
-|                                        |   api                                 |                                          |
-| node-bunyan 1.8.15                     | https://github.com/trentm/node-bunyan | MIT License                              |
-| nodeca-argparse 2.0.1                  | https://github.com/nodeca/argparse    | Python Software Foundation License 2.0   |
-| node-entities 4.5.0                    | https://github.com/FB55/node-entities | BSD 2-clause "Simplified" License        |
-| node-entities 8.0.0                    | https://github.com/FB55/node-entities | BSD 2-clause "Simplified" License        |
-| node-findup-sync 5.0.0                 | https://github.com/cowboy/node-findup | MIT License                              |
-|                                        |   -sync                               |                                          |
-| node-glob 12.0.0                       | http://github.com/isaacs/node-glob    | Blue Oak Model License 1.0.0             |
-| node-graceful-fs 4.2.11                | https://github.com/isaacs/node-gracef | ISC License                              |
-|                                        |   ul-fs                               |                                          |
-| node-ignore 5.3.2                      | https://github.com/kaelzhang/node-ign | MIT License                              |
+| dom4j  flexible XML framework for      | http://dom4j.github.io/               | BSD 3-clause "New" or "Revised" License  |
+|   Java 2.2.0                           |                                       |                                          |
+| error-prone annotations 2.41.0         | https://github.com/google/error-prone | Apache License 2.0                       |
+|                                        |   /tree/master/annotations            |                                          |
+| googlegson 2.13.2                      | https://github.com/google/gson        | Apache License 2.0                       |
+| HtmlCleaner 2.29                       | http://sourceforge.net/projects/htmlc | BSD 3-clause "New" or "Revised" License  |
+|                                        |   leaner                              |                                          |
+| Internet Time Utility 1.7.0            |                                       | Apache License 2.0                       |
+| istack common utility code runtime     | http://java.net/istack-commons/istack | Eclipse Distribution License - v 1.0     |
+|   4.1.2                                |   -commons-runtime/                   |                                          |
+| jackson-annotations 2.22               | https://github.com/FasterXML/jackson- | Apache License 2.0                       |
+|                                        |   annotations                         |                                          |
+| jackson-bom 2.22.4                     | https://github.com/FasterXML/jackson- | Apache License 2.0                       |
+|                                        |   bom                                 |                                          |
+| jackson-core 2.22.4                    | https://github.com/FasterXML/jackson- | Apache License 2.0                       |
+|                                        |   core                                |                                          |
+| jackson-databind 2.22.4                | https://github.com/FasterXML/jackson- | Apache License 2.0                       |
+|                                        |   databind                            |                                          |
+| jackson-dataformat-csv 2.22.4          | http://wiki.fasterxml.com/JacksonExte | Apache License 2.0                       |
+|                                        |   nsionCSV                            |                                          |
+| jackson-dataformat-yaml 2.22.4         | https://github.com/FasterXML/jackson- | Apache License 2.0                       |
+|                                        |   dataformat-yaml                     |                                          |
+| jackson-module-kotlin 2.22.4           | https://github.com/FasterXML/jackson- | Apache License 2.0                       |
+|                                        |   module-kotlin                       |                                          |
+| Jakarta Activation 2.0.1               | https://eclipse-ee4j.github.io/jaf/   | BSD 3-clause "New" or "Revised" License  |
+| Jakarta Activation API 2.1.4           | https://eclipse-ee4j.github.io/jaf/   | Eclipse Distribution License - v 1.0     |
+| Jakarta Annotations API 2.1.1          | https://projects.eclipse.org/projects | Eclipse Public License 2.0               |
+|                                        |   /ee4j.ca                            |                                          |
+| Jakarta Mail 2.0.2                     | https://javaee.github.io/javamail/    | Eclipse Public License 2.0               |
+| jakarta.xml.bind jakarta.xml.bind-api  | https://github.com/jakartaee/jaxb-api | Eclipse Distribution License - v 1.0     |
+|   4.0.5                                |                                       |                                          |
+| java-json-canonicalization 1.1         | https://github.com/erdtman/java-json- | Apache License 2.0                       |
+|                                        |   canonicalization                    |                                          |
+| Java Servlet API 6.0.0                 | http://servlet-spec.java.net          | Eclipse Public License 2.0               |
+| JAXB CORE 4.0.6                        | http://jaxb.java.net/                 | Eclipse Distribution License - v 1.0     |
+| JAXB Runtime 4.0.6                     | https://mvnrepository.com/artifact/or | Eclipse Distribution License - v 1.0     |
+|                                        |   g.glassfish.jaxb/jaxb-runtime       |                                          |
+| JBoss Logging 3 3.6.1.Final            | http://www.jboss.org                  | Apache License 2.0                       |
+| jboss-threads 3.7.0.Final              | http://www.jboss.org                  | Apache License 2.0                       |
+| JDOM 2.0.6.1                           | http://www.jdom.org/                  | Jdom License                             |
+| Jetbrains annotations 13.0             | http://www.jetbrains.org              | Apache License 2.0                       |
+| JsonSchemaValidator 1.0.88             |                                       | Apache License 2.0                       |
+| Kotlin 2.4.20                          | http://kotlin.jetbrains.org           | Apache License 2.0                       |
+| Kotlin Build Tools Api 2.4.0           | https://mvnrepository.com/artifact/or | Apache License 2.0                       |
+|                                        |   g.jetbrains.kotlin/kotlin-build-too |                                          |
+|                                        |   ls-api                              |                                          |
+| Kotlin Build Tools Api 2.4.20          | https://mvnrepository.com/artifact/or | Apache License 2.0                       |
+|                                        |   g.jetbrains.kotlin/kotlin-build-too |                                          |
+|                                        |   ls-api                              |                                          |
+| Kotlin Build Tools Compat 2.4.20       | https://kotlinlang.org/               | Apache License 2.0                       |
+| Kotlin Build Tools Cri Impl 2.4.0      |                                       | Apache License 2.0                       |
+| Kotlin Build Tools Cri Impl 2.4.20     |                                       | Apache License 2.0                       |
+| Kotlin Build Tools Impl 2.4.0          | https://kotlinlang.org/               | Apache License 2.0                       |
+| Kotlin Build Tools Impl 2.4.20         | https://kotlinlang.org/               | Apache License 2.0                       |
+| kotlin-compiler 2.4.0                  | http://kotlin.jetbrains.org/tools/kot | Apache License 2.0                       |
+|                                        |   lin-compiler/                       |                                          |
+| kotlin-compiler 2.4.20                 | http://kotlin.jetbrains.org/tools/kot | Apache License 2.0                       |
+|                                        |   lin-compiler/                       |                                          |
+| kotlin-compiler-runner 2.4.0           | https://mvnrepository.com/artifact/or | Apache License 2.0                       |
+|                                        |   g.jetbrains.kotlin/kotlin-compiler- |                                          |
+|                                        |   runner                              |                                          |
+| kotlin-compiler-runner 2.4.20          | https://mvnrepository.com/artifact/or | Apache License 2.0                       |
+|                                        |   g.jetbrains.kotlin/kotlin-compiler- |                                          |
+|                                        |   runner                              |                                          |
+| kotlin-daemon-client 2.4.0             | http://kotlinlang.org/tools/kotlin-da | Apache License 2.0                       |
+|                                        |   emon-client                         |                                          |
+| kotlin-daemon-client 2.4.20            | http://kotlinlang.org/tools/kotlin-da | Apache License 2.0                       |
+|                                        |   emon-client                         |                                          |
+| kotlin-reflect 1.6.10                  | https://kotlinlang.org/               | Apache License 2.0                       |
+| kotlin-reflect 2.1.21                  | https://kotlinlang.org/               | Apache License 2.0                       |
+| kotlin-script-runtime 2.4.0            | http://kotlinlang.org/kotlin-script-r | Apache License 2.0                       |
+|                                        |   untime/                             |                                          |
+| kotlin-script-runtime 2.4.20           | http://kotlinlang.org/kotlin-script-r | Apache License 2.0                       |
+|                                        |   untime/                             |                                          |
+| Kotlin Tooling Core 2.4.20             | https://mvnrepository.com/artifact/or | Apache License 2.0                       |
+|                                        |   g.jetbrains.kotlin/kotlin-tooling-c |                                          |
 |                                        |   ore                                 |                                          |
-| nodejs/string_decoder 1.3.0            | https://github.com/nodejs/string_deco | MIT License                              |
-|                                        |   der                                 |                                          |
-| node-kerberos 2.2.2                    | https://github.com/christkv/kerberos  | Apache License 2.0                       |
-| node-lru-cache 11.5.1                  | http://github.com/isaacs/node-lru-cac | Blue Oak Model License 1.0.0             |
-|                                        |   he                                  |                                          |
-| node-lru-cache 6.0.0                   | http://github.com/isaacs/node-lru-cac | ISC License                              |
-|                                        |   he                                  |                                          |
-| node-mkdirp 0.5.6                      | https://github.com/substack/node-mkdi | MIT License                              |
-|                                        |   rp                                  |                                          |
-| node-mkdirp 1.0.4                      | https://github.com/substack/node-mkdi | MIT License                              |
-|                                        |   rp                                  |                                          |
-| node-mkdirp 3.0.1                      | https://github.com/substack/node-mkdi | MIT License                              |
-|                                        |   rp                                  |                                          |
-| node-mv 2.1.1                          | https://github.com/superjoe30/node-mv | MIT License                              |
-| node-semver  7.5.3                     | https://github.com/npm/node-semver    | ISC License                              |
-| normalize-path 3.0.0                   | https://github.com/jonschlinkert/norm | MIT License                              |
-|                                        |   alize-path                          |                                          |
-| now-and-later 3.0.0                    | https://github.com/phated/now-and-lat | MIT License                              |
-|                                        |   er                                  |                                          |
-| npm ini 1.3.8                          | https://github.com/npm/ini            | ISC License                              |
-| npm-run-path 5.3.0                     | https://github.com/sindresorhus/npm-r | MIT License                              |
-|                                        |   un-path                             |                                          |
-| object.defaults 1.1.0                  | https://github.com/jonschlinkert/obje | MIT License                              |
-|                                        |   ct.defaults                         |                                          |
-| object-inspect 1.13.4                  | https://github.com/substack/object-in | MIT License                              |
-|                                        |   spect                               |                                          |
-| object.pick 1.3.0                      | https://github.com/jonschlinkert/obje | MIT License                              |
-|                                        |   ct.pick                             |                                          |
-| optionator 0.9.4                       | https://github.com/gkz/optionator     | MIT License                              |
-| package-json-from-dist 1.0.1           | https://github.com/isaacs/package-jso | Blue Oak Model License 1.0.0             |
-|                                        |   n-from-dist#readme                  |                                          |
-| parent-module 1.0.1                    | https://github.com/sindresorhus/paren | MIT License                              |
-|                                        |   t-module                            |                                          |
-| parse-filepath 1.0.2                   | https://github.com/jonschlinkert/pars | MIT License                              |
-|                                        |   e-filepath                          |                                          |
-| parse-passwd 1.0.0                     | https://github.com/doowb/parse-passwd | MIT License                              |
-| parse-srcset 1.0.2                     | https://github.com/albell/parse-srcse | MIT License                              |
-|                                        |   t#readme                            |                                          |
-| path-exists 4.0.0                      | https://github.com/sindresorhus/path- | MIT License                              |
-|                                        |   exists                              |                                          |
-| path-key 3.1.1                         | https://github.com/sindresorhus/path- | MIT License                              |
-|                                        |   key                                 |                                          |
-| path-key 4.0.0                         | https://github.com/sindresorhus/path- | MIT License                              |
-|                                        |   key                                 |                                          |
-| path-parse 1.0.7                       | https://github.com/jbgutierrez/path-p | MIT License                              |
-|                                        |   arse#readme                         |                                          |
-| path-root 0.1.1                        | https://github.com/jonschlinkert/path | MIT License                              |
-|                                        |   -root                               |                                          |
-| path-root-regex 0.1.2                  | https://github.com/regexhq/path-root- | MIT License                              |
-|                                        |   regex                               |                                          |
-| path-scurry 2.0.2                      | https://github.com/isaacs/path-walker | Blue Oak Model License 1.0.0             |
-|                                        |   #readme                             |                                          |
-| picocolors 1.1.1                       | https://github.com/alexeyraspopov/pic | ISC License                              |
-|                                        |   ocolors#readme                      |                                          |
-| picomatch 2.3.2                        | https://github.com/micromatch/picomat | MIT License                              |
-|                                        |   ch                                  |                                          |
-| p-limit 3.1.0                          | https://github.com/sindresorhus/p-lim | MIT License                              |
-|                                        |   it#readme                           |                                          |
-| p-locate v5.0.0                        | https://github.com/sindresorhus/p-loc | MIT License                              |
-|                                        |   ate                                 |                                          |
-| plugin-error 2.0.1                     | https://github.com/jonschlinkert/plug | MIT License                              |
-|                                        |   in-error                            |                                          |
-| PostCSS 8.5.23                         | http://postcss.org/                   | MIT License                              |
-| prebuild-install 7.1.3                 | https://github.com/mafintosh/prebuild | MIT License                              |
-|                                        |   -install                            |                                          |
-| prelude-ls 1.2.1                       | https://github.com/gkz/prelude-ls     | MIT License                              |
-| Punycode.js 2.3.1                      | http://mths.be/punycode               | MIT License                              |
-| Qix-/color-convert 3.1.0               | https://github.com/Qix-/color-convert | MIT License                              |
-| qs -  QS Querystring 6.15.2            | https://github.com/ljharb/qs          | BSD 3-clause "New" or "Revised" License  |
-| readable-stream 3.6.2                  | https://github.com/isaacs/readable-st | MIT License                              |
-|                                        |   ream                                |                                          |
-| readdirp 3.6.0                         | https://github.com/thlorenz/readdirp  | MIT License                              |
-| readdirp 4.1.2                         | https://github.com/thlorenz/readdirp  | MIT License                              |
-| rechoir 0.8.0                          | https://github.com/tkellen/node-recho | MIT License                              |
-|                                        |   ir                                  |                                          |
-| remove-trailing-separator 1.1.0        | https://github.com/darsain/remove-tra | ISC License                              |
-|                                        |   iling-separator#readme              |                                          |
-| replace-ext 2.0.0                      | https://github.com/gulpjs/replace-ext | MIT License                              |
-| replace-homedir 2.0.0                  | https://github.com/gulpjs/replace-hom | MIT License                              |
-|                                        |   edir#readme                         |                                          |
-| require-directory 2.1.1                | https://github.com/troygoode/node-req | MIT License                              |
-|                                        |   uire-directory/                     |                                          |
-| require-from-string 2.0.2              | https://github.com/floatdrop/require- | MIT License                              |
-|                                        |   from-string                         |                                          |
-| requizzle 0.2.4                        | https://github.com/hegemonic/requizzl | MIT License                              |
-|                                        |   e                                   |                                          |
-| resolve-dir 1.0.1                      | https://github.com/jonschlinkert/reso | MIT License                              |
-|                                        |   lve-dir                             |                                          |
-| resolve-from 4.0.0                     | https://github.com/sindresorhus/resol | MIT License                              |
-|                                        |   ve-from                             |                                          |
-| resolve-options 2.0.0                  | https://github.com/gulpjs/resolve-opt | MIT License                              |
-|                                        |   ions#readme                         |                                          |
-| reusify 1.1.0                          | https://github.com/mcollina/reusify#r | MIT License                              |
-|                                        |   eadme                               |                                          |
-| rimraf 2.4.5                           | https://github.com/isaacs/rimraf      | ISC License                              |
-| safe-buffer 5.2.1                      | https://github.com/feross/safe-buffer | MIT License                              |
-| safe-json-stringify 1.2.0              | https://github.com/e-conomic/safe-jso | MIT License                              |
-|                                        |   n-stringify                         |                                          |
-| safer-buffer 2.1.2                     | https://github.com/ChALkeR/safer-buff | MIT License                              |
-|                                        |   er#readme                           |                                          |
-| sandwich-stream 1.0.0                  | https://github.com/connrs/node-sandwi | Apache License 2.0                       |
-|                                        |   ch-stream                           |                                          |
-| sanitize-html 2.17.6                   | https://github.com/punkave/sanitize-h | MIT License                              |
-|                                        |   tml                                 |                                          |
-| semver-greatest-satisfied-range 2.0.0  | https://github.com/phated/semver-grea | MIT License                              |
-|                                        |   test-satisfied-range                |                                          |
-| serialize-javascript 7.0.5             | https://github.com/yahoo/serialize-ja | BSD 3-clause "New" or "Revised" License  |
-|                                        |   vascript                            |                                          |
-| shebang-command 2.0.0                  | https://github.com/kevva/shebang-comm | MIT License                              |
-|                                        |   and#readme                          |                                          |
-| shebang-regex 3.0.0                    | https://github.com/sindresorhus/sheba | MIT License                              |
-|                                        |   ng-regex                            |                                          |
-| should-equal 2.0.0                     | https://github.com/shouldjs/equal     | MIT License                              |
-| should-format 3.0.3                    | https://github.com/shouldjs/format    | MIT License                              |
-| Should-js 13.2.3                       | https://github.com/shouldjs/should.js | MIT License                              |
-| should-type 1.4.0                      | https://github.com/shouldjs/type      | MIT License                              |
-| should-type-adaptors 1.1.0             | https://github.com/shouldjs/type-adap | MIT License                              |
-|                                        |   tors#readme                         |                                          |
-| should-util 1.0.1                      | https://github.com/shouldjs/util#read | MIT License                              |
-|                                        |   me                                  |                                          |
-| side-channel 1.1.0                     | https://github.com/ljharb/side-channe | MIT License                              |
-|                                        |   l#readme                            |                                          |
-| side-channel-list 1.0.1                | https://github.com/ljharb/side-channe | MIT License                              |
-|                                        |   l-list#readme                       |                                          |
-| side-channel-map 1.0.1                 | https://github.com/ljharb/side-channe | MIT License                              |
-|                                        |   l-map#readme                        |                                          |
-| side-channel-weakmap 1.0.2             | https://github.com/ljharb/side-channe | MIT License                              |
-|                                        |   l-weakmap#readme                    |                                          |
-| simple-concat 1.0.1                    | https://github.com/feross/simple-conc | MIT License                              |
-|                                        |   at                                  |                                          |
-| simple-get 4.0.1                       | https://github.com/feross/simple-get  | MIT License                              |
-| sindresorhus/globals 14.0.0            | https://github.com/sindresorhus/globa | MIT License                              |
-|                                        |   ls                                  |                                          |
-| sindresorhus/onetime 6.0.0             | https://github.com/sindresorhus/oneti | MIT License                              |
-|                                        |   me                                  |                                          |
-| sindresorhus/supports-color v7.2.0     | https://github.com/sindresorhus/suppo | MIT License                              |
-|                                        |   rts-color                           |                                          |
-| source-map-js 1.2.1                    | https://github.com/7rulnik/source-map | BSD 3-clause "New" or "Revised" License  |
-| @sovpro/delimited-stream 1.1.0         | https://github.com/sovpro/delimited-s | MIT License                              |
-|                                        |   tream#readme                        |                                          |
-| sparkles 2.1.0                         | https://github.com/phated/sparkles    | MIT License                              |
-| stable-stringify 1.0.1                 | https://github.com/samn/json-stable-s | MIT License                              |
-|                                        |   tringify                            |                                          |
-| stream-composer 1.0.2                  | https://github.com/mafintosh/stream-c | MIT License                              |
-|                                        |   omposer                             |                                          |
-| stream-exhaust 1.0.2                   | https://github.com/chrisdickinson/str | MIT License                              |
-|                                        |   eam-exhaust                         |                                          |
-| stream-shift 1.0.3                     | https://github.com/mafintosh/stream-s | MIT License                              |
-|                                        |   hift                                |                                          |
-| stream-to-array 2.3.0                  | https://github.com/stream-utils/strea | MIT License                              |
-|                                        |   m-to-array                          |                                          |
-| streamx 2.26.0                         | https://github.com/JacksonTian/stream | MIT License                              |
-|                                        |   x                                   |                                          |
-| string-width 4.2.3                     | https://github.com/sindresorhus/strin | MIT License                              |
-|                                        |   g-width                             |                                          |
-| Strip ANSI 6.0.0                       | https://github.com/chalk/strip-ansi   | MIT License                              |
-| strip-final-newline 3.0.0              | https://github.com/sindresorhus/strip | MIT License                              |
-|                                        |   -final-newline#readme               |                                          |
-| strip-json-comments 2.0.1              | https://github.com/sindresorhus/strip | MIT License                              |
-|                                        |   -json-comments                      |                                          |
-| strip-json-comments 3.1.1              | https://github.com/sindresorhus/strip | MIT License                              |
-|                                        |   -json-comments                      |                                          |
-| supports-preserve-symlinks-flag 1.0.0  | https://github.com/inspect-js/node-su | MIT License                              |
-|                                        |   pports-preserve-symlinks-flag#readm |                                          |
-|                                        |   e                                   |                                          |
-| sver 1.8.4                             | https://github.com/guybedford/sver    | MIT License                              |
-| tapjs/signal-exit 4.1.0                | https://github.com/tapjs/signal-exit  | ISC License                              |
-| tar-fs 2.1.4                           | https://github.com/mafintosh/tar-fs   | MIT License                              |
-| tar-stream 2.2.0                       | https://github.com/mafintosh/tar-stre | MIT License                              |
-|                                        |   am                                  |                                          |
-| teex 1.0.1                             | https://github.com/mafintosh/teex     | MIT License                              |
-| ternary-stream 3.0.0                   | https://github.com/robrich/ternary-st | MIT License                              |
-|                                        |   ream                                |                                          |
-| text-decoder 1.2.7                     | https://github.com/holepunchto/text-d | Apache License 2.0                       |
-|                                        |   ecoder#readme                       |                                          |
-| through2 v3.0.2                        | https://github.com/rvagg/through2     | MIT License                              |
-| through2 v4.0.2                        | https://github.com/rvagg/through2     | MIT License                              |
-| to-regex-range 5.0.1                   | https://github.com/jonschlinkert/to-r | MIT License                              |
-|                                        |   egex-range                          |                                          |
-| to-through 3.0.0                       | https://github.com/gulpjs/to-through# | MIT License                              |
-|                                        |   readme                              |                                          |
-| tunnel-agent 0.6.0                     | https://github.com/mikeal/tunnel-agen | Apache License 2.0                       |
-|                                        |   t                                   |                                          |
-| type-check 0.4.0                       | https://github.com/gkz/type-check     | MIT License                              |
-| TypedArray 0.0.6                       | https://github.com/substack/TypedArra | MIT License                              |
-|                                        |   y                                   |                                          |
-| TypeScript 5.7.2                       | http://www.typescriptlang.org/        | Apache License 2.0                       |
-| @types/estree 1.0.9                    | https://github.com/DefinitelyTyped/De | MIT License                              |
-|                                        |   finitelyTyped/tree/master/types/est |                                          |
-|                                        |   ree                                 |                                          |
-| @types/expect 1.20.4                   |                                       | MIT License                              |
-| @types/json-schema 7.0.15              | https://github.com/DefinitelyTyped/De | MIT License                              |
-|                                        |   finitelyTyped/tree/master/types/jso |                                          |
-|                                        |   n-schema                            |                                          |
-| @types/linkify-it 5.0.0                | https://github.com/DefinitelyTyped/De | MIT License                              |
-|                                        |   finitelyTyped/tree/master/types/lin |                                          |
-|                                        |   kify-it                             |                                          |
-| @types/markdown-it 14.1.2              | https://github.com/DefinitelyTyped/De | MIT License                              |
-|                                        |   finitelyTyped/tree/master/types/mar |                                          |
-|                                        |   kdown-it                            |                                          |
-| @types/mdurl 2.0.0                     | https://github.com/DefinitelyTyped/De | MIT License                              |
-|                                        |   finitelyTyped/tree/master/types/mdu |                                          |
-|                                        |   rl                                  |                                          |
-| @types/mocha 10.0.10                   | https://github.com/DefinitelyTyped/De | MIT License                              |
-|                                        |   finitelyTyped/tree/master/types/moc |                                          |
-|                                        |   ha                                  |                                          |
-| @types/node 22.10.1                    | https://github.com/DefinitelyTyped/De | MIT License                              |
-|                                        |   finitelyTyped/tree/master/types/nod |                                          |
-|                                        |   e                                   |                                          |
-| @types/vinyl 2.0.12                    | https://github.com/DefinitelyTyped/De | MIT License                              |
-|                                        |   finitelyTyped/tree/master/types/vin |                                          |
-|                                        |   yl                                  |                                          |
-| uc.micro 2.1.0                         | https://github.com/markdown-it/uc.mic | MIT License                              |
-|                                        |   ro                                  |                                          |
-| unc-path-regex 0.1.2                   | https://www.npmjs.com/package/unc-pat | MIT License                              |
-|                                        |   h-regex                             |                                          |
-| Underscore.js 1.13.8                   | http://underscorejs.org/              | MIT License                              |
-| undertaker 2.0.0                       | https://github.com/phated/undertaker  | MIT License                              |
-| undertaker-registry 2.0.0              | https://github.com/phated/undertaker- | MIT License                              |
-|                                        |   registry                            |                                          |
-| undici-types 6.20.0                    | https://undici.nodejs.org             | MIT License                              |
-| uri-js 4.4.1                           | https://github.com/garycourt/uri-js   | BSD 2-clause "Simplified" License        |
-| util-deprecate 1.0.2                   | https://github.com/TooTallNate/util-d | MIT License                              |
-|                                        |   eprecate                            |                                          |
-| v8flags 4.0.1                          | https://github.com/tkellen/node-v8fla | MIT License                              |
-|                                        |   gs                                  |                                          |
-| value-or-function 4.0.0                | https://github.com/gulpjs/value-or-fu | MIT License                              |
-|                                        |   nction#readme                       |                                          |
-| vinyl-contents 2.0.0                   | https://github.com/gulpjs/vinyl-conte | MIT License                              |
-|                                        |   nts#readme                          |                                          |
-| vinyl-fs 4.0.2                         | https://github.com/wearefractal/vinyl | MIT License                              |
-|                                        |   -fs                                 |                                          |
-| vinyl-sourcemap 2.0.0                  | https://github.com/gulpjs/vinyl-sourc | MIT License                              |
-|                                        |   emap#readme                         |                                          |
-| vinyl - virtual file format 3.0.1      | http://github.com/wearefractal/vinyl  | MIT License                              |
-| which 1.3.1                            | https://github.com/isaacs/node-which  | ISC License                              |
-| which 2.0.2                            | https://github.com/isaacs/node-which  | ISC License                              |
-| word-wrap 1.2.5                        | https://github.com/jonschlinkert      | MIT License                              |
-| workerpool 6.5.1                       | https://github.com/josdejong/workerpo | Apache License 2.0                       |
-|                                        |   ol                                  |                                          |
-| workerpool 9.3.4                       | https://github.com/josdejong/workerpo | Apache License 2.0                       |
-|                                        |   ol                                  |                                          |
-| wrap-ansi v6.2.0                       | https://github.com/chalk/wrap-ansi    | MIT License                              |
-| wrappy 1.0.2                           | https://github.com/npm/wrappy         | ISC License                              |
-| xmlcreate 2.0.4                        | https://github.com/michaelkourlas/nod | Apache License 2.0                       |
-|                                        |   e-xmlcreate#readme                  |                                          |
-| y18n 5.0.8                             | https://github.com/yargs/y18n         | ISC License                              |
-| yallist 4.0.0                          | https://github.com/isaacs/yallist#rea | ISC License                              |
-|                                        |   dme                                 |                                          |
-| yargs 16.2.0                           | https://github.com/yargs/yargs        | MIT License                              |
-| yargs 17.7.2                           | https://github.com/yargs/yargs        | MIT License                              |
-| yargs-parser 20.2.9                    | https://github.com/yargs/yargs-parser | ISC License                              |
-| yargs-parser 21.1.1                    | https://github.com/yargs/yargs-parser | ISC License                              |
-| yargs-unparser 2.0.0                   | https://github.com/moxystudio/yargs-u | MIT License                              |
-|                                        |   nparser                             |                                          |
-| yocto-queue 0.1.0                      | https://github.com/sindresorhus/yocto | MIT License                              |
-|                                        |   -queue#readme                       |                                          |
+| kotlinxcoroutines 1.8.0                | https://github.com/Kotlin/kotlinx.cor | Apache License 2.0                       |
+|                                        |   outines                             |                                          |
+| Logback 1.5.37                         | http://logback.qos.ch/                | Eclipse Public License 2.0               |
+| marklogic/java-client-api 8.2.0        |                                       | Apache License 2.0                       |
+| OkHttp 5.5.1                           | https://github.com/square/okhttp      | Apache License 2.0                       |
+| okhttp-digest 3.1.1                    |                                       | Apache License 2.0                       |
+| OkIO 3.18.1                            | https://github.com/square/OkIO        | Apache License 2.0                       |
+| opencsv 5.12.0                         | http://opencsv.sourceforge.net/       | Apache License 2.0                       |
+| org.jetbrains.kotlin                   | https://kotlinlang.org/               | Apache License 2.0                       |
+|   kotlin-daemon-embeddable 2.4.0       |                                       |                                          |
+| org.jetbrains.kotlin                   | https://kotlinlang.org/               | Apache License 2.0                       |
+|   kotlin-daemon-embeddable 2.4.20      |                                       |                                          |
+| org.jetbrains.kotlin                   | https://kotlinlang.org/               | Apache License 2.0                       |
+|   kotlin-klib-commonizer-embeddable    |                                       |                                          |
+|   2.4.20                               |                                       |                                          |
+| org.jetbrains.kotlin                   | https://kotlinlang.org/               | Apache License 2.0                       |
+|   kotlin-scripting-common 2.4.20       |                                       |                                          |
+| org.jetbrains.kotlin                   | https://kotlinlang.org/               | Apache License 2.0                       |
+|   kotlin-scripting-compiler-embeddable |                                       |                                          |
+|   2.4.20                               |                                       |                                          |
+| org.jetbrains.kotlin                   | https://kotlinlang.org/               | Apache License 2.0                       |
+|   kotlin-scripting-compiler-impl-embed |                                       |                                          |
+|   dable 2.4.20                         |                                       |                                          |
+| org.jetbrains.kotlin                   | https://kotlinlang.org/               | Apache License 2.0                       |
+|   kotlin-scripting-jvm 2.4.20          |                                       |                                          |
+| SLF4J API Module 2.0.17                | http://www.slf4j.org                  | MIT License                              |
+| SLF4J API Module 2.0.9                 | http://www.slf4j.org                  | MIT License                              |
+| SmallRye Common  Annotations 2.6.0     |                                       | Apache License 2.0                       |
+| SmallRye Common  Constraints 2.6.0     |                                       | Apache License 2.0                       |
+| SmallRye Common  CPU 2.6.0             |                                       | Apache License 2.0                       |
+| SmallRye Common  Expressions 2.4.0     |                                       | Apache License 2.0                       |
+| SmallRye Common  Functions 2.6.0       |                                       | Apache License 2.0                       |
+| SmallRye Common  Net 2.4.0             |                                       | Apache License 2.0                       |
+| SmallRye Common  OS 2.4.0              |                                       | Apache License 2.0                       |
+| SmallRye Common  References 2.4.0      |                                       | Apache License 2.0                       |
+| SnakeYAML 2.5                          | http://code.google.com/p/snakeyaml/   | Apache License 2.0                       |
+| TXW2 Runtime 4.0.6                     | https://mvnrepository.com/artifact/or | Eclipse Distribution License - v 1.0     |
+|                                        |   g.glassfish.jaxb/txw2               |                                          |
+| undertow 2.3.24                        | https://github.com/undertow-io/undert | Apache License 2.0                       |
+|                                        |   ow                                  |                                          |
+| Undertow Servlet 2.3.24.Final          | http://www.jboss.org/undertow-parent/ | Apache License 2.0                       |
+|                                        |   undertow-servlet                    |                                          |
+| WildFly Client Configuration           |                                       | Apache License 2.0                       |
+|   1.0.1.Final                          |                                       |                                          |
+| wildfly-common 1.5.4.Final             |                                       | Apache License 2.0                       |
+| wildfly-common 2.0.0                   |                                       | Apache License 2.0                       |
+| xnio 3.8.16.Final                      | http://www.jboss.org/xnio             | Apache License 2.0                       |
+| Zero-allocation Hashing 2026.0         |                                       | Apache License 2.0                       |
 | -------------------------------------- | ------------------------------------- | ---------------------------------------- |
 
 -------------------------------------------------------------------------------------------------------------------------
@@ -773,7 +199,7 @@ License Data and Text:
 -------------------------------------------------------------------------------------------------------------------------
 
 Apache License 2.0
-(@eslint/config-array 0.21.2, @eslint/config-helpers 0.4.2, @eslint/core 0.16.0, @eslint/core 0.17.0, @eslint/object-schema 2.1.7, @eslint/plugin-kit 0.4.1, @humanfs/core 0.19.2, @humanfs/node 0.16.8, @humanfs/types 0.15.0, @humanwhocodes/module-importer 1.0.1, @humanwhocodes/retry 0.4.3, @jsdoc/salty 0.2.9, b4a 1.8.1, bare-events 2.9.1, detect-libc 2.1.2, dominictarr/rc 1.2.8, eslint-visitor-keys 3.4.3, eslint-visitor-keys 4.2.1, events-universal 1.0.1, human-signals 5.0.0, js2xmlparser 4.0.2, JSDoc 3 4.0.5, marklogic 4.1.0, node-kerberos 2.2.2, sandwich-stream 1.0.0, text-decoder 1.2.7, tunnel-agent 0.6.0, TypeScript 5.7.2, workerpool 6.5.1, workerpool 9.3.4, xmlcreate 2.0.4)
+(Apache Commons Collections 4.5.0, Apache Commons Lang 3.20.0, Apache Commons Text 1.13.1, error-prone annotations 2.41.0, googlegson 2.13.2, Internet Time Utility 1.7.0, jackson-annotations 2.22, jackson-bom 2.22.4, jackson-core 2.22.4, jackson-databind 2.22.4, jackson-dataformat-csv 2.22.4, jackson-dataformat-yaml 2.22.4, jackson-module-kotlin 2.22.4, java-json-canonicalization 1.1, JBoss Logging 3 3.6.1.Final, jboss-threads 3.7.0.Final, Jetbrains annotations 13.0, JsonSchemaValidator 1.0.88, Kotlin 2.4.20, Kotlin Build Tools Api 2.4.0, Kotlin Build Tools Api 2.4.20, Kotlin Build Tools Compat 2.4.20, Kotlin Build Tools Cri Impl 2.4.0, Kotlin Build Tools Cri Impl 2.4.20, Kotlin Build Tools Impl 2.4.0, Kotlin Build Tools Impl 2.4.20, Kotlin Tooling Core 2.4.20, kotlin-compiler 2.4.0, kotlin-compiler 2.4.20, kotlin-compiler-runner 2.4.0, kotlin-compiler-runner 2.4.20, kotlin-daemon-client 2.4.0, kotlin-daemon-client 2.4.20, kotlin-reflect 1.6.10, kotlin-reflect 2.1.21, kotlin-script-runtime 2.4.0, kotlin-script-runtime 2.4.20, kotlinxcoroutines 1.8.0, marklogic/java-client-api 8.2.0, OkHttp 5.5.1, okhttp-digest 3.1.1, OkIO 3.18.1, opencsv 5.12.0, org.jetbrains.kotlin:kotlin-daemon-embeddable 2.4.0, org.jetbrains.kotlin:kotlin-daemon-embeddable 2.4.20, org.jetbrains.kotlin:kotlin-klib-commonizer-embeddable 2.4.20, org.jetbrains.kotlin:kotlin-scripting-common 2.4.20, org.jetbrains.kotlin:kotlin-scripting-compiler-embeddable 2.4.20, org.jetbrains.kotlin:kotlin-scripting-compiler-impl-embeddable 2.4.20, org.jetbrains.kotlin:kotlin-scripting-jvm 2.4.20, SmallRye Common: Annotations 2.6.0, SmallRye Common: Constraints 2.6.0, SmallRye Common: CPU 2.6.0, SmallRye Common: Expressions 2.4.0, SmallRye Common: Functions 2.6.0, SmallRye Common: Net 2.4.0, SmallRye Common: OS 2.4.0, SmallRye Common: References 2.4.0, SnakeYAML 2.5, undertow 2.3.24, Undertow Servlet 2.3.24.Final, WildFly Client Configuration 1.0.1.Final, wildfly-common 1.5.4.Final, wildfly-common 2.0.0, xnio 3.8.16.Final, Zero-allocation Hashing 2026.0)
 
 Apache License
 Version 2.0, January 2004
@@ -958,34 +384,8 @@ third-party archives.
 
 ---
 
-BSD 2-clause "Simplified" License
-(domelementtype 3.0.0, DomHandler 6.0.1, domutils 4.0.2, dtrace-provider 0.8.8, eslint-scope 8.4.0, espree 10.4.0, esrecurse v4.3.0, estraverse 5.3.0, esutils 2.0.3, node-entities 4.5.0, node-entities 8.0.0, uri-js 4.4.1)
-
-BSD Two Clause License
-======================
-
-Redistribution and use in source and binary forms, with or without modification,
-are permitted provided that the following conditions are met:
-
-  1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
-
-  2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
-
-THIS SOFTWARE IS PROVIDED BY THE AUTHOR "AS IS" AND ANY EXPRESS OR IMPLIED
-WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT
-SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
-EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT
-OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
-STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
-OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
-DAMAGE.
-
----
-
 BSD 3-clause "New" or "Revised" License
-(charenc 0.0.2, crypt 0.0.2, esquery 1.7.0, fast-uri 3.1.5, fork-stream 0.0.4, hughsk/flat 5.0.2, ieee754 v1.2.1, jsdiff 9.0.0, md5 2.3.0, qs -  QS Querystring 6.15.2, serialize-javascript 7.0.5, source-map-js 1.2.1)
+(dom4j: flexible XML framework for Java 2.2.0, HtmlCleaner 2.29, Jakarta Activation 2.0.1)
 
 [Copyright notice for each component version subject to this license can be located via the origin url provided in the Component Summary above]
 
@@ -1016,347 +416,358 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ---
 
-BSD Zero Clause License
-(Microsofttslib 2.8.1)
+Eclipse Distribution License - v 1.0
+(Angus Activation Registries 2.0.3, istack common utility code runtime 4.1.2, Jakarta Activation API 2.1.4, jakarta.xml.bind:jakarta.xml.bind-api 4.0.5, JAXB CORE 4.0.6, JAXB Runtime 4.0.6, TXW2 Runtime 4.0.6)
 
-BSD Zero Clause License
-=======================
+Eclipse Distribution License - v 1.0
+====================================
 
-Copyright (C) 2006 by Rob Landley <rob@landley.net>
+Copyright (c) 2007, Eclipse Foundation, Inc. and its licensors.
 
-Permission to use, copy, modify, and/or distribute this software for any purpose
-with or without fee is hereby granted.
+All rights reserved.
 
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
-REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
-FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
-INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
-OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
-TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
-THIS SOFTWARE.
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+  * Redistributions of source code must retain the above copyright notice, this
+    list of conditions and the following disclaimer.
+
+  * Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+
+  * Neither the name of the Eclipse Foundation, Inc. nor the names of its
+    contributors may be used to endorse or promote products derived from this
+    software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS
+OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
+IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ---
 
-Blue Oak Model License 1.0.0
-(@isaacs/cliui 9.0.0, jackspeak 4.2.3, minimatch 10.2.4, minipass 7.1.3, node-glob 12.0.0, node-lru-cache 11.5.1, package-json-from-dist 1.0.1, path-scurry 2.0.2)
+Eclipse Public License 2.0
+(Jakarta Annotations API 2.1.1, Jakarta Mail 2.0.2, Java Servlet API 6.0.0, Logback 1.5.37)
 
-Blue Oak Model License
-======================
+Eclipse Public License - v 2.0
+==============================
 
-Version 1.0.0
+THE ACCOMPANYING PROGRAM IS PROVIDED UNDER THE TERMS OF THIS ECLIPSE PUBLIC
+LICENSE (“AGREEMENT”). ANY USE, REPRODUCTION OR DISTRIBUTION OF THE PROGRAM
+CONSTITUTES RECIPIENT'S ACCEPTANCE OF THIS AGREEMENT.
 
-Purpose
--------
+1. DEFINITIONS
+--------------
 
-This license gives everyone as much permission to work with this software as
-possible, while protecting contributors from liability.
+“Contribution” means:
 
-Acceptance
+  a) in the case of the initial Contributor, the initial content Distributed
+  under this Agreement, and
+  b) in the case of each subsequent Contributor:
+
+    i) changes to the Program, and
+    ii) additions to the Program;
+
+  where such changes and/or additions to the Program originate from and are
+  Distributed by that particular Contributor. A Contribution “originates” from a
+  Contributor if it was added to the Program by such Contributor itself or anyone
+  acting on such Contributor's behalf. Contributions do not include changes or
+  additions to the Program that are not Modified Works.
+
+“Contributor” means any person or entity that Distributes the Program.
+
+“Licensed Patents” mean patent claims licensable by a Contributor which are
+necessarily infringed by the use or sale of its Contribution alone or when
+combined with the Program.
+
+“Program” means the Contributions Distributed in accordance with this Agreement.
+
+“Recipient” means anyone who receives the Program under this Agreement or any
+Secondary License (as applicable), including Contributors.
+
+“Derivative Works” shall mean any work, whether in Source Code or other form,
+that is based on (or derived from) the Program and for which the editorial
+revisions, annotations, elaborations, or other modifications represent, as a
+whole, an original work of authorship.
+
+“Modified Works” shall mean any work in Source Code or other form that results
+from an addition to, deletion from, or modification of the contents of the
+Program, including, for purposes of clarity any new file in Source Code form that
+contains any contents of the Program. Modified Works shall not include works that
+contain only declarations, interfaces, types, classes, structures, or files of
+the Program solely in each case in order to link to, bind by name, or subclass
+the Program or Modified Works thereof.
+
+“Distribute” means the acts of a) distributing or b) making available in any
+manner that enables the transfer of a copy.
+
+“Source Code” means the form of a Program preferred for making modifications,
+including but not limited to software source code, documentation source, and
+configuration files.
+
+“Secondary License” means either the GNU General Public License, Version 2.0, or
+any later versions of that license, including any exceptions or additional
+permissions as identified by the initial Contributor.
+
+2. GRANT OF RIGHTS
+------------------
+
+  a) Subject to the terms of this Agreement, each Contributor hereby grants
+  Recipient a non-exclusive, worldwide, royalty-free copyright license to
+  reproduce, prepare Derivative Works of, publicly display, publicly perform,
+  Distribute and sublicense the Contribution of such Contributor, if any, and
+  such Derivative Works.
+  b) Subject to the terms of this Agreement, each Contributor hereby grants
+  Recipient a non-exclusive, worldwide, royalty-free patent license under
+  Licensed Patents to make, use, sell, offer to sell, import and otherwise
+  transfer the Contribution of such Contributor, if any, in Source Code or other
+  form. This patent license shall apply to the combination of the Contribution
+  and the Program if, at the time the Contribution is added by the Contributor,
+  such addition of the Contribution causes such combination to be covered by the
+  Licensed Patents. The patent license shall not apply to any other combinations
+  which include the Contribution. No hardware per se is licensed hereunder.
+  c) Recipient understands that although each Contributor grants the licenses to
+  its Contributions set forth herein, no assurances are provided by any
+  Contributor that the Program does not infringe the patent or other intellectual
+  property rights of any other entity. Each Contributor disclaims any liability
+  to Recipient for claims brought by any other entity based on infringement of
+  intellectual property rights or otherwise. As a condition to exercising the
+  rights and licenses granted hereunder, each Recipient hereby assumes sole
+  responsibility to secure any other intellectual property rights needed, if any.
+  For example, if a third party patent license is required to allow Recipient to
+  Distribute the Program, it is Recipient's responsibility to acquire that
+  license before distributing the Program.
+  d) Each Contributor represents that to its knowledge it has sufficient
+  copyright rights in its Contribution, if any, to grant the copyright license
+  set forth in this Agreement.
+  e) Notwithstanding the terms of any Secondary License, no Contributor makes
+  additional grants to any Recipient (other than those set forth in this
+  Agreement) as a result of such Recipient's receipt of the Program under the
+  terms of a Secondary License (if permitted under the terms of Section 3).
+
+3. REQUIREMENTS
+---------------
+
+3.1 If a Contributor Distributes the Program in any form, then:
+
+  a) the Program must also be made available as Source Code, in accordance with
+  section 3.2, and the Contributor must accompany the Program with a statement
+  that the Source Code for the Program is available under this Agreement, and
+  informs Recipients how to obtain it in a reasonable manner on or through a
+  medium customarily used for software exchange; and
+  b) the Contributor may Distribute the Program under a license different than
+  this Agreement, provided that such license:
+
+    i) effectively disclaims on behalf of all other Contributors all warranties
+    and conditions, express and implied, including warranties or conditions of
+    title and non-infringement, and implied warranties or conditions of
+    merchantability and fitness for a particular purpose;
+    ii) effectively excludes on behalf of all other Contributors all liability
+    for damages, including direct, indirect, special, incidental and
+    consequential damages, such as lost profits;
+    iii) does not attempt to limit or alter the recipients' rights in the Source
+    Code under section 3.2; and
+    iv) requires any subsequent distribution of the Program by any party to be
+    under a license that satisfies the requirements of this section 3.
+
+3.2 When the Program is Distributed as Source Code:
+
+  a) it must be made available under this Agreement, or if the Program
+
+    (i) is combined with other material in a separate file or files made
+    available under a Secondary License, and
+    (ii) the initial Contributor attached to the Source Code the notice described
+    in Exhibit A of this Agreement, then the Program may be made available under
+    the terms of such Secondary Licenses, and
+
+  b) a copy of this Agreement must be included with each copy of the Program.
+
+3.3 Contributors may not remove or alter any copyright, patent, trademark,
+attribution notices, disclaimers of warranty, or limitations of liability
+(‘notices’) contained within the Program from any copy of the Program which they
+Distribute, provided that Contributors may add their own appropriate notices.
+
+4. COMMERCIAL DISTRIBUTION
+--------------------------
+
+Commercial distributors of software may accept certain responsibilities with
+respect to end users, business partners and the like. While this license is
+intended to facilitate the commercial use of the Program, the Contributor who
+includes the Program in a commercial product offering should do so in a manner
+which does not create potential liability for other Contributors. Therefore, if a
+Contributor includes the Program in a commercial product offering, such
+Contributor (“Commercial Contributor”) hereby agrees to defend and indemnify
+every other Contributor (“Indemnified Contributor”) against any losses, damages
+and costs (collectively “Losses”) arising from claims, lawsuits and other legal
+actions brought by a third party against the Indemnified Contributor to the
+extent caused by the acts or omissions of such Commercial Contributor in
+connection with its distribution of the Program in a commercial product offering.
+The obligations in this section do not apply to any claims or Losses relating to
+any actual or alleged intellectual property infringement. In order to qualify, an
+Indemnified Contributor must: a) promptly notify the Commercial Contributor in
+writing of such claim, and b) allow the Commercial Contributor to control, and
+cooperate with the Commercial Contributor in, the defense and any related
+settlement negotiations. The Indemnified Contributor may participate in any such
+claim at its own expense.
+
+For example, a Contributor might include the Program in a commercial product
+offering, Product X. That Contributor is then a Commercial Contributor. If that
+Commercial Contributor then makes performance claims, or offers warranties
+related to Product X, those performance claims and warranties are such Commercial
+Contributor's responsibility alone. Under this section, the Commercial
+Contributor would have to defend claims against the other Contributors related to
+those performance claims and warranties, and if a court requires any other
+Contributor to pay any damages as a result, the Commercial Contributor must pay
+those damages.
+
+5. NO WARRANTY
+--------------
+
+EXCEPT AS EXPRESSLY SET FORTH IN THIS AGREEMENT, AND TO THE EXTENT PERMITTED BY
+APPLICABLE LAW, THE PROGRAM IS PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES
+OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED INCLUDING, WITHOUT
+LIMITATION, ANY WARRANTIES OR CONDITIONS OF TITLE, NON-INFRINGEMENT,
+MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. Each Recipient is solely
+responsible for determining the appropriateness of using and distributing the
+Program and assumes all risks associated with its exercise of rights under this
+Agreement, including but not limited to the risks and costs of program errors,
+compliance with applicable laws, damage to or loss of data, programs or
+equipment, and unavailability or interruption of operations.
+
+6. DISCLAIMER OF LIABILITY
+--------------------------
+
+EXCEPT AS EXPRESSLY SET FORTH IN THIS AGREEMENT, AND TO THE EXTENT PERMITTED BY
+APPLICABLE LAW, NEITHER RECIPIENT NOR ANY CONTRIBUTORS SHALL HAVE ANY LIABILITY
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING WITHOUT LIMITATION LOST PROFITS), HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OR DISTRIBUTION OF THE
+PROGRAM OR THE EXERCISE OF ANY RIGHTS GRANTED HEREUNDER, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGES.
+
+7. GENERAL
 ----------
 
-In order to receive this license, you must agree to its rules. The rules of this
-license are both obligations under that agreement and conditions to your license.
-You must not do anything with this software that triggers a rule that you cannot
-or will not follow.
+If any provision of this Agreement is invalid or unenforceable under applicable
+law, it shall not affect the validity or enforceability of the remainder of the
+terms of this Agreement, and without further action by the parties hereto, such
+provision shall be reformed to the minimum extent necessary to make such
+provision valid and enforceable.
 
-Copyright
----------
+If Recipient institutes patent litigation against any entity (including a
+cross-claim or counterclaim in a lawsuit) alleging that the Program itself
+(excluding combinations of the Program with other software or hardware) infringes
+such Recipient's patent(s), then such Recipient's rights granted under Section
+2(b) shall terminate as of the date such litigation is filed.
 
-Each contributor licenses you to do everything with this software that would
-otherwise infringe that contributor's copyright in it.
+All Recipient's rights under this Agreement shall terminate if it fails to comply
+with any of the material terms or conditions of this Agreement and does not cure
+such failure in a reasonable period of time after becoming aware of such
+noncompliance. If all Recipient's rights under this Agreement terminate,
+Recipient agrees to cease use and distribution of the Program as soon as
+reasonably practicable. However, Recipient's obligations under this Agreement and
+any licenses granted by Recipient relating to the Program shall continue and
+survive.
 
-Notices
--------
+Everyone is permitted to copy and distribute copies of this Agreement, but in
+order to avoid inconsistency the Agreement is copyrighted and may only be
+modified in the following manner. The Agreement Steward reserves the right to
+publish new versions (including revisions) of this Agreement from time to time.
+No one other than the Agreement Steward has the right to modify this Agreement.
+The Eclipse Foundation is the initial Agreement Steward. The Eclipse Foundation
+may assign the responsibility to serve as the Agreement Steward to a suitable
+separate entity. Each new version of the Agreement will be given a distinguishing
+version number. The Program (including Contributions) may always be Distributed
+subject to the version of the Agreement under which it was received. In addition,
+after a new version of the Agreement is published, Contributor may elect to
+Distribute the Program (including its Contributions) under the new version.
 
-You must ensure that everyone who gets a copy of any part of this software from
-you, with or without changes, also gets the text of this license or a link to
-https://blueoakcouncil.org/license/1.0.0.
+Except as expressly stated in Sections 2(a) and 2(b) above, Recipient receives no
+rights or licenses to the intellectual property of any Contributor under this
+Agreement, whether expressly, by implication, estoppel or otherwise. All rights
+in the Program not expressly granted under this Agreement are reserved. Nothing
+in this Agreement is intended to be enforceable by any entity that is not a
+Contributor or Recipient. No third-party beneficiary rights are created under
+this Agreement.
 
-Excuse
-------
+Exhibit A – Form of Secondary Licenses Notice
+---------------------------------------------
 
-If anyone notifies you in writing that you have not complied with Notices, you
-can keep your license by taking all practical steps to comply within 30 days
-after the notice. If you do not do so, your license ends immediately.
+“This Source Code may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License, v. 2.0 are satisfied: {name license(s), version(s), and
+exceptions or additional permissions here}.”
 
-Patent
-------
+  Simply including a copy of this Agreement, including this Exhibit A is not
+  sufficient to license the Source Code under Secondary Licenses.
 
-Each contributor licenses you to do everything with this software that would
-otherwise infringe any patent claims they can license or become able to license.
+  If it is not possible or desirable to put the notice in a particular file,
+  then You may include the notice in a location (such as a LICENSE file in a
+  relevant directory) where a recipient would be likely to look for such a
+  notice.
 
-Reliability
------------
-
-No contributor can revoke this license.
-
-No Liability
-------------
-
-As far as the law allows, this software comes as is, without any warranty or
-condition, and no contributor will be liable to anyone for any damages related to
-this software or this license, under any kind of legal claim.
-
----
-
-Expat License
-(nan 2.27.0)
-
-Expat License
-=============
-
-Copyright (c) 1998, 1999, 2000 Thai Open Source Software Center Ltd
-                               and Clark Cooper
-Copyright (c) 2001, 2002, 2003, 2004, 2005, 2006 Expat maintainers.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of
-this software and associated documentation files (the "Software"), to deal in the
-Software without restriction, including without limitation the rights to use,
-copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the
-Software, and to permit persons to whom the Software is furnished to do so,
-subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
-FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
-COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
-AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
-WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+  You may add additional accurate notices of copyright ownership.
 
 ---
 
-ISC License
-(isaacs/once 1.4.0)
+Jdom License
+(JDOM 2.0.6.1)
 
-License: ISC
- The ISC License
- .
+jdom License
+============
 
-Permission to use, copy, modify, and/or distribute this software for any
- purpose with or without fee is hereby granted, provided that the above
- copyright notice and this permission notice appear in all copies.
- .
- THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
- WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
- MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
- ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
- WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
- ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
- IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE
+Copyright (C) 2000-2004 Jason Hunter & Brett McLaughlin.
+All rights reserved.
 
----
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
 
-ISC License
-(chownr 1.1.4, color-support 1.1.3, isexe 2.0.0, node-lru-cache 6.0.0, npm ini 1.3.8, rimraf 2.4.5, which 1.3.1, which 2.0.2, yallist 4.0.0)
+  1. Redistributions of source code must retain the above copyright notice, this
+    list of conditions, and the following disclaimer.
 
-The ISC License
+  2. Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions, and the disclaimer that follows these conditions in
+    the documentation and/or other materials provided with the distribution.
 
-Copyright (c) Isaac Z. Schlueter and Contributors
+  3. The name "JDOM" must not be used to endorse or promote products derived from
+    this software without prior written permission. For written permission,
+    please contact {request_AT_jdom_DOT_org}.
 
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
+  4.  Products derived from this software may not be called "JDOM", nor may
+    "JDOM" appear in their name, without prior written permission from the JDOM
+    Project Management {request_AT_jdom_DOT_org}.
 
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
-IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE
+In addition, we request (but do not require) that you include in the end-user
+documentation provided with the redistribution and/or in the software itself an
+acknowledgement equivalent to the following:
+      "This product includes software developed by the JDOM Project
+(http://www.jdom.org/)."
+Alternatively, the acknowledgment may be graphical using the logos available at
+http://www.jdom.org/images/logos.
 
----
-
-ISC License
-(anymatch 3.1.3, cliui 8.0.1, fastq 1.20.1, flatted 3.4.2, foreground-child 3.3.1, node-graceful-fs 4.2.11, node-semver  7.5.3, picocolors 1.1.1, tapjs/signal-exit 4.1.0, yargs-parser 21.1.1)
-
-ISC License (ISCL)
-==================
-
-Copyright (c) 4-digit year, Company or Person's Name
-
-Permission to use, copy, modify, and/or distribute this software for any purpose
-with or without fee is hereby granted, provided that the above copyright notice
-and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
-REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
-FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
-INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
-OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
-TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
-THIS SOFTWARE.
-
----
-
-ISC License
-(yargs-parser 20.2.9)
-
-Copyright (c) 2016, Contributors
-
-Permission to use, copy, modify, and/or distribute this software
-for any purpose with or without fee is hereby granted, provided
-that the above copyright notice and this permission notice
-appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES
-OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE
-LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES
-OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
-WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
-ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE
-
----
-
-ISC License
-(glob-parent 6.0.2)
-
-The ISC License
-
-Copyright (c) 2015, 2019 Elan Shanker, 2021 Blaine Bublitz <blaine.bublitz@gmail.com>, Eric Schoffstall <yo@contra.io> and other contributors
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
-IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE
-
----
-
-ISC License
-(remove-trailing-separator 1.1.0)
-
-Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE
-
----
-
-ISC License
-(browser-stdout 1.3.1)
-
-Copyright 2018 kumavis
-
-Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE
-
----
-
-ISC License
-(get-caller-file 2.0.5)
-
-ISC License (ISC)
-Copyright 2018 Stefan Penner
-
-Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE
-
----
-
-ISC License
-(cliui v7.0.4)
-
-Copyright (c) 2015, Contributors
-
-Permission to use, copy, modify, and/or distribute this software
-for any purpose with or without fee is hereby granted, provided
-that the above copyright notice and this permission notice
-appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES
-OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE
-LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES
-OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
-WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
-ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE
-
----
-
-ISC License
-(y18n 5.0.8)
-
-Copyright (c) 2015, Contributors
-
-Permission to use, copy, modify, and/or distribute this software for any purpose
-with or without fee is hereby granted, provided that the above copyright notice
-and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
-REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
-FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
-INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
-OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
-TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
-THIS SOFTWARE
-
----
-
-ISC License
-(inherits v2.0.4)
-
-The ISC License
-
-Copyright (c) Isaac Z. Schlueter
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
-REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
-FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
-INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
-LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
-OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
-PERFORMANCE OF THIS SOFTWARE
-
----
-
-ISC License
-(wrappy 1.0.2)
-
-Upstream-Contact: https://github.com/npm/wrappy/issues
-Source: https://github.com/npm/wrappy
-
-Files: *
-Copyright: 2015 Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
-License: ISC
-
-Files: debian/*
-Copyright: 2015 Thorsten Alteholz <debian@alteholz.de>
-License: ISC
-
-License: ISC
-
-Permission to use, copy, modify, and/or distribute this software for any
- purpose with or without fee is hereby granted, provided that the above
- copyright notice and this permission notice appear in all copies.
- .
- THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
- WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
- MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
- ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
- WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
- ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
- OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE
+THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESSED OR IMPLIED WARRANTIES,
+INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE JDOM
+AUTHORS OR THE PROJECT CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
+THE POSSIBILITY OF SUCH DAMAGE.
 
 ---
 
 MIT License
-(@babel/helper-string-parser 7.29.7, @babel/helper-validator-identifier 7.29.7, @babel/parser 7.29.7, @babel/types 7.29.7, @eslint-community/eslint-utils 4.9.1, @eslint-community/regexpp 4.12.2, @eslint/eslintrc 3.3.5, @eslint/js 9.38.0, @gulpjs/messages 1.1.0, @gulpjs/to-absolute-glob 4.0.0, @sovpro/delimited-stream 1.1.0, @types/estree 1.0.9, @types/expect 1.20.4, @types/json-schema 7.0.15, @types/linkify-it 5.0.0, @types/markdown-it 14.1.2, @types/mdurl 2.0.0, @types/mocha 10.0.10, @types/node 22.10.1, @types/vinyl 2.0.12, Acorn 8.16.0, Acorn-JSX 5.3.2, ajv 6.15.0, ajv 8.20.0, ansi-colors 1.1.0, ansi-colors 4.1.3, ansi-regex 5.0.1, ansi-styles v4.3.0, ansi-wrap 0.1.0, any-promise 1.3.0, ast-types 0.14.2, astring 1.9.0, async-done 2.0.0, async-settle 2.0.0, asynckit 0.4.0, bach 2.0.1, balanced-match 4.0.4, base64-js 1.5.1, binary-extensions 2.3.0, bl 4.1.0, bl 5.1.0, Bluebird JS 3.7.2, brace-expansion 5.0.9, browserify/resolve 1.22.12, buffer-from 1.1.2, call-bind-apply-helpers 1.0.2, call-bound 1.0.4, callsites 3.1.0, camelcase 6.3.0, Chai 6.2.0, Chalk 4.1.2, chokidar 3.6.0, chokidar 4.0.3, Clone 2.1.2, color-name 2.0.0, combined-stream 1.0.8, concat-stream 2.0.0, convert-source-map 2.0.0, copy-props 4.0.0, core-util-is 1.0.3, dargs 8.1.0, dayjs 1.11.21, debug-js/debug 4.3.6, Decamelize 4.0.0, decompress-response 6.0.0, deep-extend 0.6.0, deep-is 0.1.4, deepmerge 4.3.1, delayed-stream 1.0.0, detect-file 1.0.0, dom-serializer 3.1.1, dunder-proto 1.0.1, duplexify 4.1.3, dylang/node-xml 1.0.1, each-props 3.0.0, easy-transform-stream 1.0.1, emoji-regex v8.0.0, end-of-stream 1.4.5, es-define-property 1.0.1, es-errors 1.3.0, es-object-atoms 1.1.2, es-set-tostringtag 2.1.0, escalade 3.2.0, escape-string-regexp v2.0.0, escape-string-regexp v4.0.0, ESLint 9.38.0, execa 8.0.1, expand-template 2.0.3, expand-tilde 2.0.2, extend 3.0.2, fancy-log 2.0.0, fast-deep-equal v3.1.3, fast-fifo 1.3.2, fast-json-stable-stringify 2.1.0, fast-levenshtein 2.0.6, fast-levenshtein 3.0.0, fastest-levenshtein 1.0.16, fastify/busboy 3.2.0, feross/buffer 6.0.3, feross/buffer v5.7.1, file-entry-cache 8.0.0, fill-range 7.1.1, find-up v5.0.0, fined 2.0.0, flagged-respawn 2.0.0, flat-cache 4.0.1, for-in 1.0.2, for-own 1.0.0, form-data 4.0.6, fs-constants 1.0.0, fs-mkdirp-stream 2.0.1, fsevents 2.3.3, function-bind 1.1.2, get-intrinsic 1.3.0, get-proto 1.0.1, get-stream 8.0.1, github-from-package 0.0.0, glob-stream 8.0.3, glob-watcher 6.0.0, global-modules 1.0.0, global-prefix 1.0.2, glogg 2.2.0, gopd 1.2.0, gulp 5.0.1, gulp-cli 3.1.0, gulp-eslint-new 2.6.2, gulp-mocha 10.0.1, gulp-plugin-extras 0.3.0, gulplog 2.2.0, has-flag 4.0.0, has-symbols 1.1.0, has-tostringtag 1.0.2, hasown 2.0.4, hegemonic/catharsis 0.9.0, homedir-polyfill 1.0.3, htmlparser2 12.0.0, iconv-lite 0.6.3, import-fresh 3.3.1, imurmurhash 0.1.4, intercept-stdout 0.1.2, interpret 3.1.1, is-absolute 1.0.0, is-binary-path v2.1.0, is-buffer 1.1.6, is-core-module 2.16.2, is-extglob 2.1.1, is-fullwidth-code-point 3.0.0, is-glob 4.0.3, is-negated-glob 1.0.0, is-number 7.0.0, is-path-inside 3.0.3, is-plain-obj 2.1.0, is-plain-object v5.0.0, is-relative 1.0.0, is-stream 1.1.0, is-stream 3.0.0, is-unc-path 1.0.0, is-unicode-supported 0.1.0, is-valid-glob 1.0.0, is-windows 1.0.2, isobject 3.0.1, jonschlinkert/array-each 1.0.1, jonschlinkert/array-slice 1.1.0, js-yaml 4.3.1, jshttp/mime-types 2.1.35, json-buffer 3.0.1, json-schema-traverse 0.4.1, json-schema-traverse 1.0.0, json-text-sequence 4.0.2, keyv 4.5.4, klaw 3.0.0, last-run 2.0.0, launder 1.7.1, lead 4.0.0, levn 0.4.1, Liftoff 5.0.1, linkify-it 5.0.2, locate-path 6.0.0, Lodash 4.18.1, lodash._arraycopy 3.0.0, lodash._basevalues 3.0.0, lodash._getnative 3.9.1, lodash.isarguments 3.1.0, lodash.isarray 3.0.4, lodash.keys 3.1.2, lodash.merge 4.6.2, lodash.toarray 3.0.2, log-symbols 4.1.0, mafintosh/pump 3.0.4, map-cache 0.2.2, markdown-it 14.3.0, markedjs 4.3.0, math-intrinsics 1.1.0, mathiasbynens/he 1.2.0, mdurl 2.0.0, Merge-Stream 2.0.0, micromatch 4.0.8, micromatch/braces 3.0.3, mime-db 1.52.0, mimic-fn 4.0.0, mimic-response 3.1.0, minimist 1.2.8, mkdirp-classic 0.5.3, Mocha (JavaScript Testing Framework) 10.8.2, Mocha (JavaScript Testing Framework) 11.7.5, mocha-junit-reporter 2.2.1, moment/moment 2.30.1, moxystudio/node-cross-spawn 7.0.6, ms.js 2.1.2, ms.js 2.1.3, multipart-stream 2.0.1, mute-stdout 2.0.0, nanoid 3.3.17, napi-build-utils 2.0.0, natural-compare 1.4.0, ncp 2.0.0, node-abi 3.92.0, node-addon-api 6.1.0, node-bunyan 1.8.15, node-findup-sync 5.0.0, node-ignore 5.3.2, node-mkdirp 0.5.6, node-mkdirp 1.0.4, node-mkdirp 3.0.1, node-mv 2.1.1, nodejs/string_decoder 1.3.0, normalize-path 3.0.0, now-and-later 3.0.0, npm-run-path 5.3.0, object-inspect 1.13.4, object.defaults 1.1.0, object.pick 1.3.0, optionator 0.9.4, p-limit 3.1.0, p-locate v5.0.0, parent-module 1.0.1, parse-filepath 1.0.2, parse-passwd 1.0.0, parse-srcset 1.0.2, path-exists 4.0.0, path-key 3.1.1, path-key 4.0.0, path-parse 1.0.7, path-root 0.1.1, path-root-regex 0.1.2, picomatch 2.3.2, plugin-error 2.0.1, PostCSS 8.5.23, prebuild-install 7.1.3, prelude-ls 1.2.1, Punycode.js 2.3.1, Qix-/color-convert 3.1.0, readable-stream 3.6.2, readdirp 3.6.0, readdirp 4.1.2, rechoir 0.8.0, replace-ext 2.0.0, replace-homedir 2.0.0, require-directory 2.1.1, require-from-string 2.0.2, requizzle 0.2.4, resolve-dir 1.0.1, resolve-from 4.0.0, resolve-options 2.0.0, reusify 1.1.0, safe-buffer 5.2.1, safe-json-stringify 1.2.0, safer-buffer 2.1.2, sanitize-html 2.17.6, semver-greatest-satisfied-range 2.0.0, shebang-command 2.0.0, shebang-regex 3.0.0, should-equal 2.0.0, should-format 3.0.3, Should-js 13.2.3, should-type 1.4.0, should-type-adaptors 1.1.0, should-util 1.0.1, side-channel 1.1.0, side-channel-list 1.0.1, side-channel-map 1.0.1, side-channel-weakmap 1.0.2, simple-concat 1.0.1, simple-get 4.0.1, sindresorhus/globals 14.0.0, sindresorhus/onetime 6.0.0, sindresorhus/supports-color v7.2.0, sparkles 2.1.0, stable-stringify 1.0.1, stream-composer 1.0.2, stream-exhaust 1.0.2, stream-shift 1.0.3, stream-to-array 2.3.0, streamx 2.26.0, string-width 4.2.3, Strip ANSI 6.0.0, strip-final-newline 3.0.0, strip-json-comments 2.0.1, strip-json-comments 3.1.1, supports-preserve-symlinks-flag 1.0.0, sver 1.8.4, tar-fs 2.1.4, tar-stream 2.2.0, teex 1.0.1, ternary-stream 3.0.0, through2 v3.0.2, through2 v4.0.2, to-regex-range 5.0.1, to-through 3.0.0, type-check 0.4.0, TypedArray 0.0.6, uc.micro 2.1.0, unc-path-regex 0.1.2, Underscore.js 1.13.8, undertaker 2.0.0, undertaker-registry 2.0.0, undici-types 6.20.0, util-deprecate 1.0.2, v8flags 4.0.1, value-or-function 4.0.0, vinyl - virtual file format 3.0.1, vinyl-contents 2.0.0, vinyl-fs 4.0.2, vinyl-sourcemap 2.0.0, word-wrap 1.2.5, wrap-ansi v6.2.0, yargs 16.2.0, yargs 17.7.2, yargs-unparser 2.0.0, yocto-queue 0.1.0)
+(SLF4J API Module 2.0.17, SLF4J API Module 2.0.9)
 
 The MIT License
 ===============
@@ -1379,98 +790,5 @@ FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
 AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
----
-
-Public Domain
-(BigInteger.js 1.6.52)
-
-Public domain code is not subject to any license.
-
----
-
-Python Software Foundation License 2.0
-(nodeca-argparse 2.0.1)
-
-This license was approved as the official PSF License Version 2 on October 22,
-2004. The only differences between this and version 1 of the PSF license consist
-of removing Python version numbers (like 2.1.1 or 2.3).
-
-PYTHON SOFTWARE FOUNDATION LICENSE VERSION 2
-============================================
-
---------------------------------------------
-
-  1.  This LICENSE AGREEMENT is between the Python Software Foundation ("PSF"),
-    and the Individual or Organization ("Licensee") accessing and otherwise using
-    this software ("Python") in source or binary form and its associated
-    documentation.
-
-  2.  Subject to the terms and conditions of this License Agreement, PSF hereby
-    grants Licensee a nonexclusive, royalty-free, world-wide license to
-    reproduce, analyze, test, perform and/or display publicly, prepare derivative
-    works, distribute, and otherwise use Python alone or in any derivative
-    version, provided, however, that PSF's License Agreement and PSF's notice of
-    copyright, i.e., "Copyright (c) 2001, 2002, 2003, 2004 Python Software
-    Foundation; All Rights Reserved" are retained in Python alone or in any
-    derivative version prepared by Licensee.
-
-  3. In the event Licensee prepares a derivative work that is based on or
-    incorporates Python or any part thereof, and wants to make the derivative
-    work available to others as provided herein, then Licensee hereby agrees to
-    include in any such work a brief summary of the changes made to Python.
-
-  4.  PSF is making Python available to Licensee on an "AS IS" basis. PSF MAKES
-    NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED. BY WAY OF EXAMPLE, BUT
-    NOT LIMITATION, PSF MAKES NO AND DISCLAIMS ANY REPRESENTATION OR WARRANTY OF
-    MERCHANTABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF
-    PYTHON WILL NOT INFRINGE ANY THIRD PARTY RIGHTS.
-
-  5.  PSF SHALL NOT BE LIABLE TO LICENSEE OR ANY OTHER USERS OF PYTHON FOR ANY
-    INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES OR LOSS AS A RESULT OF
-    MODIFYING, DISTRIBUTING, OR OTHERWISE USING PYTHON, OR ANY DERIVATIVE
-    THEREOF, EVEN IF ADVISED OF THE POSSIBILITY THEREOF.
-
-  6.  This License Agreement will automatically terminate upon a material breach
-    of its terms and conditions.
-
-  7.  Nothing in this License Agreement shall be deemed to create any
-    relationship of agency, partnership, or joint venture between PSF and
-    Licensee. This License Agreement does not grant permission to use PSF
-    trademarks or trade name in a trademark sense to endorse or promote products
-    or services of Licensee, or any third party.
-
-  8.  By copying, installing or otherwise using Python, Licensee agrees to be
-    bound by the terms and conditions of this License Agreement.
-
----
-
-The Unlicense
-(markdown-it-anchor 8.6.7)
-
-The Unlicense
-=============
-
-This is free and unencumbered software released into the public domain.
-
-Anyone is free to copy, modify, publish, use, compile, sell, or distribute this
-software, either in source code form or as a compiled binary, for any purpose,
-commercial or non-commercial, and by any means.
-
-In jurisdictions that recognize copyright laws, the author or authors of this
-software dedicate any and all copyright interest in the software to the public
-domain. We make this dedication for the benefit of the public at large and to the
-detriment of our heirs and successors. We intend this dedication to be an overt
-act of relinquishment in perpetuity of all present and future rights to this
-software under copyright law.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
-FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS BE
-LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
-CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-For more information, please refer to http://unlicense.org/
 
 ---
