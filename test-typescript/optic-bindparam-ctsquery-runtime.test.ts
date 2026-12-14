@@ -7,14 +7,15 @@
 /**
  * Runtime smoke tests for MLE-29889.
  *
- * Covers plan-construction and export-shape cases from the test plan (cases 0a–10).
- * No MarkLogic server connection required — all tests call plan.export() only.
+ * Covers plan construction and exported placeholder shapes.
+ * No MarkLogic server connection required; request tests mock the transport.
  *
  * Run with: npm run test:compile && npx mocha test-typescript/optic-bindparam-ctsquery-runtime.test.js
  */
 
 import should = require('should');
 const marklogic = require('../lib/marklogic.js');
+const requester = require('../lib/requester.js');
 
 const op = marklogic.planBuilder;
 
@@ -36,7 +37,77 @@ function findNode(obj: any, ns: string, fn: string): any {
   return null;
 }
 
-describe('MLE-29889 smoke tests — bindParam/fromSearchDocs/fromSearch/where/composite-CTS (no server)', function() {
+describe('Optic parameter smoke tests (no server)', function() {
+
+  it('does not expose the unsupported bindParam method on plans', function() {
+    const plans = [
+      op.fromView('s', 'v'),
+      op.fromView('s', 'v').where(op.eq(op.col('name'), op.param('name'))),
+      op.fromSearchDocs(op.cts.param('query')).select(['uri'])
+    ];
+    plans.forEach((plan: { bindParam?: unknown; export(): unknown }) => {
+      should(typeof plan.bindParam).equal('undefined');
+      should.not.exist(findNode(plan.export(), 'op', 'bind-param'));
+    });
+  });
+
+  describe('rows.query binding request construction', function() {
+    let originalStartRequest: typeof requester.startRequest;
+    let operation: { options: { path: string }; requestBody: string };
+    const expected = { rows: [{ uri: { value: '/example.json' } }] };
+    const db = marklogic.createDatabaseClient({
+      host: 'localhost', port: 8000, user: 'test-user', password: 'test-password'
+    });
+
+    beforeEach(function() {
+      originalStartRequest = requester.startRequest;
+      requester.startRequest = function(requestOperation: typeof operation) {
+        operation = requestOperation;
+        return { result: () => Promise.resolve(expected) };
+      };
+    });
+
+    afterEach(function() {
+      requester.startRequest = originalStartRequest;
+    });
+
+    after(function() {
+      db.release();
+    });
+
+    it('sends typed scalar values as request parameters', async function() {
+      const plan = op.fromLiterals([{a: 'cat'}, {a: 'dog'}])
+        .where(op.eq(op.col('a'), op.param('animal')));
+      const response = await db.rows.query(plan, {
+        bindings: { animal: { value: 'cat', type: 'string' } }
+      });
+
+      response.should.equal(expected);
+      should(new URL('http://localhost' + operation.options.path).searchParams.get('bind:animal:string')).equal('cat');
+      const exported = JSON.parse(operation.requestBody);
+      findNode(exported, 'op', 'param').args[0].should.equal('animal');
+      should.not.exist(findNode(exported, 'op', 'bind-param'));
+    });
+
+    for (const bindingLocation of ['options', 'third argument']) {
+      it('substitutes a CTS query supplied through the ' + bindingLocation, async function() {
+        const plan = op.fromSearchDocs(op.param('q'));
+        const query = op.cts.wordQuery('trumpet');
+        const response = bindingLocation === 'options'
+          ? await db.rows.query(plan, { bindings: { q: query } })
+          : await db.rows.query(plan, null, { q: query });
+
+        response.should.equal(expected);
+        new URL('http://localhost' + operation.options.path).searchParams.has('bind:q').should.equal(false);
+        const exported = JSON.parse(operation.requestBody);
+        const search = findNode(exported, 'op', 'from-search-docs');
+        search.args[0].should.deepEqual({ ns: 'cts', fn: 'word-query', args: ['trumpet'] });
+        should.not.exist(findNode(exported, 'op', 'param'));
+        should.not.exist(findNode(exported, 'op', 'bind-param'));
+        findNode(plan.export(), 'op', 'param').args[0].should.equal('q');
+      });
+    }
+  });
 
   // ─── cts.param() as direct sub-query of composite CTS functions ───────
 
@@ -63,63 +134,6 @@ describe('MLE-29889 smoke tests — bindParam/fromSearchDocs/fromSearch/where/co
     it('op.cts.andQuery([collectionQuery, cts.param()]) does not throw', function() {
       should.doesNotThrow(() => {
         op.cts.andQuery([op.cts.collectionQuery('/c'), op.cts.param('q')]);
-      });
-    });
-
-  });
-
-  // ─── Plan#bindParam accepts CtsQuery ─────────────────────────────────
-
-  describe('Plan#bindParam accepts CtsQuery as literal', function() {
-
-    it('bindParam("q", op.cts.wordQuery("cat")) does not throw', function() {
-      should.doesNotThrow(() => {
-        op.fromView('s', 'v').bindParam('q', op.cts.wordQuery('cat'));
-      });
-    });
-
-    it('exported bind-param has {ns:"cts", fn:"word-query", args:["cat"]} as literal arg', function() {
-      const plan = op.fromView('s', 'v').bindParam('q', op.cts.wordQuery('cat'));
-      const exported = plan.export();
-      const bindNode = findNode(exported, 'op', 'bind-param');
-      should.exist(bindNode, 'expected bind-param node in exported plan');
-      const lit = bindNode.args[1];
-      lit.ns.should.equal('cts');
-      lit.fn.should.equal('word-query');
-      lit.args[0].should.equal('cat');
-    });
-
-    it('nested andQuery([wordQuery("a"), wordQuery("b")]) as bindParam literal exports correctly', function() {
-      const plan = op.fromView('s', 'v').bindParam('q',
-        op.cts.andQuery([op.cts.wordQuery('a'), op.cts.wordQuery('b')])
-      );
-      const exported = plan.export();
-      const bindNode = findNode(exported, 'op', 'bind-param');
-      should.exist(bindNode, 'expected bind-param node in exported plan');
-      const lit = bindNode.args[1];
-      lit.ns.should.equal('cts');
-      lit.fn.should.equal('and-query');
-      // and-query wraps its sub-queries in an outer array; args[0] is that array
-      lit.args[0].should.be.an.Array().and.have.length(2);
-    });
-
-    it('bindParam("q", op.cts.param("placeholder")) does not throw', function() {
-      should.doesNotThrow(() => {
-        op.fromView('s', 'v').bindParam('q', op.cts.param('placeholder'));
-      });
-    });
-
-    it('negative: bindParam with plain object {invalid:true} still throws', function() {
-      should.throws(() => {
-        op.fromView('s', 'v').bindParam('q', { invalid: true });
-      });
-    });
-
-    it('negative: bindParam with op.param("x") (PlanParam — a plan placeholder, not a value) still throws', function() {
-      // op.param() is a plan-level op placeholder, not a concrete value.
-      // It is distinct from op.cts.param() (a CTS-tree placeholder) which case 4 accepts.
-      should.throws(() => {
-        op.fromView('s', 'v').bindParam('q', op.param('x'));
       });
     });
 

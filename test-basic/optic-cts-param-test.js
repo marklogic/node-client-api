@@ -23,6 +23,21 @@ let serverConfiguration = {};
 const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 const op = marklogic.planBuilder;
 
+describe('scalar bindings remain available without Plan#bindParam', function() {
+  it('returns only matching rows using typed options.bindings', function() {
+    const plan = op.fromLiterals([{a: 'cat'}, {a: 'dog'}])
+      .where(op.eq(op.col('a'), op.param('animal')));
+
+    return db.rows.query(plan, {
+      bindings: { animal: { value: 'cat', type: 'string' } }
+    }).then(function(response) {
+      should.exist(response);
+      response.rows.should.have.length(1);
+      response.rows[0].a.value.should.equal('cat');
+    });
+  });
+});
+
 function assertTrumpetMusiciansRows(response) {
   const rows = response.rows;
   rows.length.should.be.above(0);
@@ -383,7 +398,7 @@ describe('cts.param integration tests', function() {
 
       return db.rows.query(plan, { bindings: { q: op.cts.wordQuery('trumpet') } })
         .then(function(response) {
-          if (response && response.rows) { assertTrumpetMusiciansRows(response); }
+          assertTrumpetMusiciansRows(response);
         });
     });
 
@@ -394,7 +409,7 @@ describe('cts.param integration tests', function() {
 
       return db.rows.query(plan, { bindings: { q: op.cts.wordQuery('trumpet') } })
         .then(function(response) {
-          if (response && response.rows) { assertTrumpetMusiciansRows(response); }
+          assertTrumpetMusiciansRows(response);
         });
     });
 
@@ -446,7 +461,7 @@ describe('cts.param integration tests', function() {
 
       return db.rows.query(plan, null, { q: op.cts.wordQuery('trumpet') })
         .then(function(response) {
-          if (response && response.rows) { assertTrumpetMusiciansRows(response); }
+          assertTrumpetMusiciansRows(response);
         });
     });
 
