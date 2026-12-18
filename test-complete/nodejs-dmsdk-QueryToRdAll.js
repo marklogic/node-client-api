@@ -1,5 +1,5 @@
 /*
-* Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+* Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
 var marklogic = require('../');
 var testconfig = require('../etc/test-config-qa.js');
@@ -22,6 +22,15 @@ var dbWriterUpd = marklogic.createDatabaseClient(testconfig.dmsdkrestWriterConne
 let inputJsonUris = [];
 let inputContents = [];
 
+function requireDocumentContent(document) {
+    if (document === null || document === undefined ||
+        document.content === null || document.content === undefined ||
+        typeof document.content !== 'object') {
+        throw new Error('readAll returned a document without content');
+    }
+    return document.content;
+}
+
 /*
  Based on example from
  https://strongloop.com/strongblog/practical-examples-of-the-new-node-js-streams-api/
@@ -33,6 +42,10 @@ class MLQASnapshotTransform extends stream.Transform {
         this.docId = docId;
     }
     _transform(chunk, encoding, callback) {
+        if (chunk === null || chunk === undefined) {
+            callback(new Error('readAll emitted an empty chunk'));
+            return;
+        }
         if (Buffer.isBuffer(chunk)) {
             chunk = chunk.toString('utf8');
         }
@@ -48,7 +61,7 @@ class MLQASnapshotTransform extends stream.Transform {
         // Filter what we need and push. We will verify only 300.json piped from ReadAll
         if (chunk.uri === this.docId) {
             // Access the value (which should be the same as when Snapshot was set and ReadAll started
-            var currValue = chunk.content.key300;
+            var currValue = requireDocumentContent(chunk).key300;
             // Change the key values here in transform stream so that we can be sure that snaphot ON and ReadAll works as expected
             var retStr = 'Modified Key In Transform:' + '300' + ', Modified Value In Transform:' + currValue;
             this.push(retStr);
@@ -193,7 +206,13 @@ describe('ReadAll with Snapshot and Update doc during read', function () {
                 isUpdateDone = true;
             }
         });
-        readFn.pipe(filteredSnapshot).pipe(mlqawstreamAft); /*Add.pipe(process.stdout) to debug */
+        const filteredStream = readFn.pipe(filteredSnapshot);
+        if (filteredStream === null || filteredStream === undefined ||
+            typeof filteredStream.pipe !== 'function') {
+            done(new Error('readAll pipeline did not return a stream'));
+            return;
+        }
+        filteredStream.pipe(mlqawstreamAft); /*Add.pipe(process.stdout) to debug */
         done();
     });
 
@@ -216,10 +235,19 @@ describe('ReadAll with Snapshot and Update doc during read', function () {
                     content: { 'a': 'b' }
                 })
                     .result(function (response) {
+                        if (response === null || response === undefined ||
+                            !Array.isArray(response.documents) ||
+                            response.documents[0] === null || response.documents[0] === undefined) {
+                            throw new Error('document write returned no document results');
+                        }
                         return dbWriterUpd.documents.read(response.documents[0].uri).result();
                     })
                     .then(function (documents) {
-                        for (let key in documents[0].content) {
+                        if (!Array.isArray(documents) ||
+                            documents[0] === null || documents[0] === undefined) {
+                            throw new Error('document read returned no results');
+                        }
+                        for (let key in requireDocumentContent(documents[0])) {
                             key.valueOf().should.be.equal('a');
                         }
                     })
@@ -234,9 +262,14 @@ describe('ReadAll with Snapshot and Update doc during read', function () {
                         function (err, arr) {
                             if (err) {
                                 done(err);
+                                return;
+                            }
+                            if (!Array.isArray(arr)) {
+                                done(new Error('readAll returned an invalid result list'));
+                                return;
                             }
                             arr.forEach(item => {
-                                for (let key in item.content) {
+                                for (let key in requireDocumentContent(item)) {
                                     key.valueOf().should.be.equal('key1');
                                 }
                             });
@@ -263,7 +296,13 @@ describe('ReadAll with Snapshot and Update doc during read', function () {
                 })
             }));
         readable.on('data', (chunk) => {
-            expect(chunk.content.key1.valueOf()).to.equal('value 1');
+                const content = requireDocumentContent(chunk);
+                if (chunk.uri === null || chunk.uri === undefined ||
+                    chunk.format === null || chunk.format === undefined ||
+                    !Array.isArray(chunk.category)) {
+                    throw new Error('queryToReadAll returned incomplete document metadata');
+                }
+                expect(content.key1).to.equal('value 1');
             expect(chunk.uri.valueOf()).to.equal('/data/dmsdk/upd-readall/1.json');
             expect(chunk.format.valueOf()).to.equal('json');
             expect(chunk.category[0]).to.equal('content');
@@ -293,13 +332,19 @@ describe('ReadAll with Snapshot and Update doc during read', function () {
             throw new Error(err);
         });
         queryToReadAllStream.on('data', function (chunk) {
-            expect(chunk.content.key1.valueOf()).to.equal('value 1');
+            const content = requireDocumentContent(chunk);
+            if (chunk.uri === null || chunk.uri === undefined ||
+                chunk.format === null || chunk.format === undefined ||
+                !Array.isArray(chunk.category)) {
+                throw new Error('queryToReadAll returned incomplete document metadata');
+            }
+            expect(content.key1).to.equal('value 1');
             expect(chunk.uri.valueOf()).to.equal('/data/dmsdk/upd-readall/1.json');
             expect(chunk.format.valueOf()).to.equal('json');
             expect(chunk.category[0]).to.equal('content');
 
             writable.write('uri is ' + chunk.uri + '\n');
-            writable.write('content is ' + chunk.content.key1 + '\n');
+            writable.write('content is ' + content.key1 + '\n');
             writable.write('category is ' + chunk.category[0] + '\n');
         });
         queryToReadAllStream.on('end', function (end) {
