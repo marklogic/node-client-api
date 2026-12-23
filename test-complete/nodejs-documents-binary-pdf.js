@@ -1,5 +1,5 @@
 /*
-* Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+* Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
 const should = require('should');
 
@@ -27,11 +27,13 @@ describe('Binary documents test', function () {
 
     before(async function () {
         binaryValue = await new Promise((resolve, reject) => {
-            fs.createReadStream(binaryPath)
-                .pipe(concatStream({ encoding: 'buffer' }, function (value) {
-                    resolve(value);
-                }))
-                .on('error', reject);
+            const readStream = fs.createReadStream(binaryPath);
+            const collector = concatStream({ encoding: 'buffer' }, function (value) {
+                resolve(value);
+            });
+            readStream.on('error', reject);
+            collector.on('error', reject);
+            readStream.pipe(collector);
         });
     });
 
@@ -46,18 +48,33 @@ describe('Binary documents test', function () {
                 properties: { prop1: 'foo' },
                 content: readableBinary
             }).result();
+            if (writeResponse === null || writeResponse === undefined ||
+                !Array.isArray(writeResponse.documents)) {
+                throw new Error('document write returned no document results');
+            }
             writeResponse.should.have.property('documents');
 
             const docReadResp = await dbReader.documents.read(uri).result();
-            docReadResp[0].contentType.should.equal('application/pdf');
-            docReadResp[0].content.length.should.equal(binaryValue.length);
-            Buffer.compare(binaryValue, docReadResp[0].content).should.equal(0);
+            const readDocument = Array.isArray(docReadResp) ? docReadResp[0] : null;
+            if (readDocument === null || readDocument === undefined ||
+                readDocument.content === null || readDocument.content === undefined ||
+                binaryValue === null) {
+                throw new Error('document read returned no binary content');
+            }
+            readDocument.contentType.should.equal('application/pdf');
+            readDocument.content.length.should.equal(binaryValue.length);
+            Buffer.compare(binaryValue, readDocument.content).should.equal(0);
 
             const docReadRespMeta = await dbReader.documents.read(
                 { uris: uri, categories: ['metadata'] }
             ).result();
-            docReadRespMeta[0].quality.should.equal(25);
-            docReadRespMeta[0].properties.prop1.should.equal('foo');
+            const metadataDocument = Array.isArray(docReadRespMeta) ? docReadRespMeta[0] : null;
+            if (metadataDocument === null || metadataDocument === undefined ||
+                metadataDocument.properties === null || metadataDocument.properties === undefined) {
+                throw new Error('document read returned no metadata');
+            }
+            metadataDocument.quality.should.equal(25);
+            metadataDocument.properties.prop1.should.equal('foo');
 
             // original test deleted all documents. This one just deletes the one we wrote.
             await dbAdmin.documents.remove(uri).result();

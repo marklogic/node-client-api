@@ -333,14 +333,21 @@ describe('document content', function(){
         .catch(done);
       });
       it('should read as a chunked stream', function(done){
-        db.documents.read(uri).stream('chunked').on('error', done).
-          pipe(
-            concatStream({encoding: 'buffer'}, function(value) {
-              valcheck.isUndefined(value).should.equal(false);
-              JSON.stringify(binaryValue).should.equal(JSON.stringify(value));
-              done();
-              }).on('error', done)
-            ).on('error', done);
+        const readStream = db.documents.read(uri).stream('chunked');
+        if (readStream === null || readStream === undefined ||
+            typeof readStream.pipe !== 'function') {
+          done(new Error('document read did not return a stream'));
+          return;
+        }
+
+        const collector = concatStream({encoding: 'buffer'}, function(value) {
+          valcheck.isUndefined(value).should.equal(false);
+          JSON.stringify(binaryValue).should.equal(JSON.stringify(value));
+          done();
+        });
+        readStream.on('error', done);
+        collector.on('error', done);
+        readStream.pipe(collector);
       });
       it('should read a range', function(done){
         db.documents.read({uris:uri, range:[10,15]}).result(function(documents) {
@@ -383,12 +390,20 @@ describe('document content', function(){
             ]);
           })
           .then(function(results) {
-            results[0].length.should.equal(1);
-            results[0][0].content.should.eql({key1: 'value 1'});
-            results[0][0].collections.should.containEql('test-mixed-json');
-            results[1].length.should.equal(1);
-            results[1][0].content.should.eql(fs.readFileSync(binaryPath));
-            results[1][0].collections.should.containEql('test-mixed-binary');
+            const jsonResults = Array.isArray(results) ? results[0] : null;
+            const binaryResults = Array.isArray(results) ? results[1] : null;
+            const jsonDocument = Array.isArray(jsonResults) ? jsonResults[0] : null;
+            const binaryDocument = Array.isArray(binaryResults) ? binaryResults[0] : null;
+            if (jsonDocument === null || jsonDocument === undefined ||
+                binaryDocument === null || binaryDocument === undefined) {
+              throw new Error('document read returned incomplete results');
+            }
+            jsonResults.length.should.equal(1);
+            jsonDocument.content.should.eql({key1: 'value 1'});
+            jsonDocument.collections.should.containEql('test-mixed-json');
+            binaryResults.length.should.equal(1);
+            binaryDocument.content.should.eql(fs.readFileSync(binaryPath));
+            binaryDocument.collections.should.containEql('test-mixed-binary');
           });
       });
     });
