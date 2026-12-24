@@ -3,7 +3,7 @@
   "name": "marklogic",
   "description": "The official MarkLogic Node.js client API.",
   "homepage": "https://github.com/marklogic/node-client-api",
-  "version": "4.3.0",
+  "version": "4.2.1",
   "license": "Apache-2.0",
   "main": "./lib/marklogic.js",
   "types": "marklogic.d.ts",
@@ -14,7 +14,8 @@
     "NOTICE.txt",
     "LICENSE.txt",
     "CHANGELOG.md",
-    "marklogic-*.spdx.json"
+    "marklogic-*.spdx.json",
+    "sbom.spdx.json"
   ],
   "scripts": {
     "doc": "jsdoc -c jsdoc.json lib/*.js README.md",
