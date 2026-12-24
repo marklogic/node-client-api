@@ -99,6 +99,7 @@ describe('Digest stale nonce retry (MLE-32359 / MLE-29778)', function() {
     assert.strictEqual(requests[0].authorization, undefined);
     verifyDigest(requests[1], 'old');
     requests.length = 0;
+    return result;
   }
 
   function staleOnce(status = 200) {
@@ -117,6 +118,12 @@ describe('Digest stale nonce retry (MLE-32359 / MLE-29778)', function() {
         assert.strictEqual(authenticator.stale, expected);
       });
     }
+  });
+
+  it('returns the probe result after priming', async function() {
+    const result = await prime();
+    assert.strictEqual(result.exists, true);
+    assert.strictEqual(requests.length, 0);
   });
 
   it('refreshes a stale nonce, retries once, and reuses the new nonce', async function() {
