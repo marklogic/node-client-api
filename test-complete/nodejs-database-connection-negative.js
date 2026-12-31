@@ -114,7 +114,7 @@ describe('Database connection negative test', function() {
         )).result(function(response) {
         done();
       }, function(err) {
-	  console.log(JSON.stringify(response, null, 4));
+	  console.log(JSON.stringify(err, null, 4));
 	  done();
 	  });
       done();

@@ -253,8 +253,8 @@ describe('document patch test', function() {
   it('should read the patch from xml doc', function(done) {
     db.documents.read('/test/patch/xmlDoc1.xml').
       result(function(response) {
-        var document = response[0];
-        strResult = JSON.stringify(document, null, 2);
+        const document = response[0];
+        const strResult = JSON.stringify(document, null, 2);
         strResult.should.containEql('<job>engineer</job>');
         done();
       }, done);

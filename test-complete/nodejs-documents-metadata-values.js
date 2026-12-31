@@ -214,15 +214,15 @@ describe('Document Metadata values test', function() {
         uri: '/test/metadata/values/doc1.json',
         categories: ['metadataValues'],
         operations: [
-          p.metadataValues.add(negativeMeta, 'invValues')
+          p.metadataValues.add(1001, 'invValues')
         ]
       })
         .should.equal('SHOULD HAVE FAILED');
       done();
     } catch (error) {
       //console.log(error.toString());
-      var strErr = error.toString();
-      strErr.should.equal('ReferenceError: negativeMeta is not defined');
+      const strErr = error.toString();
+      strErr.should.equal('Error: metadataValues.add() takes a string name and string value');
       done();
     }
   });

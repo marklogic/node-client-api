@@ -38,7 +38,7 @@ describe('Config patch negative test', function() {
   it('should fail to read the invalid replacement library', function(done) {
     dbAdmin.config.patch.replace.read(replaceModuleInvalid).
       result(function(source) {
-        response.should.equal('SHOULD HAVE FAILED');
+        source.should.equal('SHOULD HAVE FAILED');
         done();
       }, function(error) {
         //console.log(error);

@@ -27,13 +27,13 @@ function validateData(response) {
     //console.log("---------------------------------");
     //console.log(response[i]);
 
-    systemStartTime = response[i].content.System.systemStartTime;
-    systemEndTime = response[i].content.System.systemEndTime;
+    const systemStartTime = response[i].content.System.systemStartTime;
+    const systemEndTime = response[i].content.System.systemEndTime;
     //console.log("systemStartTime = " + systemStartTime);
     //console.log("systemEndTime = " + systemEndTime);
 
-    validStartTime = response[i].content.Valid.validStartTime;
-    validEndTime = response[i].content.Valid.validEndTime;
+    const validStartTime = response[i].content.Valid.validStartTime;
+    const validEndTime = response[i].content.Valid.validEndTime;
     //console.log("validStartTime = " + validStartTime);
     //console.log("validEndTime = " + validEndTime);
 

@@ -36,7 +36,7 @@ describe('Config query negative test', function() {
   it('should fail to read the invalid custom query', function(done) {
     dbAdmin.config.query.custom.read(dbModule).
       result(function(source) {
-        response.should.equal('SHOULD HAVE FAILED');
+        source.should.equal('SHOULD HAVE FAILED');
         done();
       }, function(error) {
         //console.log(error);
