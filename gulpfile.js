@@ -27,7 +27,7 @@ function pipeStream(source, transform, description) {
 }
 
 function lint() {
-  const source = gulp.src('lib/*.js');
+  const source = gulp.src(['lib/*.js', 'test-basic/*.js', 'test-complete/*.js']);
   if (source === null || source === undefined || typeof source.pipe !== 'function') {
     throw new TypeError('gulp.src did not return a readable stream for lint');
   }

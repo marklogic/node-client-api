@@ -15,7 +15,6 @@ module.exports = [
       globals: {
         ...globals.commonjs,
         ...globals.node,
-        ...globals.browser,  // Add browser globals like setTimeout
         structuredClone: "readonly",
         // Legacy globals from old config
         Atomics: "readonly",
@@ -84,6 +83,19 @@ module.exports = [
       "brace-style": "off",
       "func-call-spacing": "off",
       "no-trailing-spaces": "off"
+    }
+  },
+  {
+    files: ["test-basic/*.js", "test-complete/*.js"],
+    languageOptions: {
+      globals: {
+        ...globals.mocha
+      }
+    },
+    rules: {
+      // Mocha and client callbacks often receive arguments that a test does not inspect.
+      // Requiring should extends Object.prototype, so its binding can be unused.
+      "no-unused-vars": ["error", {args: "none", varsIgnorePattern: "^should$"}]
     }
   },
   {
