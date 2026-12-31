@@ -534,7 +534,7 @@ describe('document query', function() {
           flag = true;
         })
         .on('end', () => {
-          assert(flag == true);
+          assert(flag === true);
           done();
         });
     });

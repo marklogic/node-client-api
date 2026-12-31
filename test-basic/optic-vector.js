@@ -37,7 +37,7 @@ describe('tests for new vector functions.', function() {
     testPlan([''], op.vec.add(vec1, vec2))
       .then(function(response) {
         // add([1], [2]) = [3] (element-wise addition)
-        assert(response.rows[0].t.value[0] == 3, 'vec.add did not return expected value: [1] + [2] should be [3]');
+        assert(Number(response.rows[0].t.value[0]) === 3, 'vec.add did not return expected value: [1] + [2] should be [3]');
         done();
       }).catch(error => done(error));
   });
@@ -48,7 +48,7 @@ describe('tests for new vector functions.', function() {
     testPlan([''], op.vec.subtract(vec1, vec2))
       .then(function(response) {
         // vec.subtract([2], [1]) = [1] (element-wise subtraction)
-        assert(response.rows[0].t.value[0] == 1, 'vec.subtract did not return expected value: [2] - [1] should be [1]');
+        assert(Number(response.rows[0].t.value[0]) === 1, 'vec.subtract did not return expected value: [2] - [1] should be [1]');
         done();
       }).catch(error => done(error));
   });
@@ -58,7 +58,7 @@ describe('tests for new vector functions.', function() {
     testPlan([''], op.vec.subvector(op.vec.base64Decode(op.vec.base64Encode(op.vec.subvector(vec1, 0))), 0))
       .then(function(response) {
         // Round-trip encode/decode returns [0.002]
-        assert(response.rows[0].t.value[0] == 0.002, 'vec.base64Decode did not return expected value for vector [0.002] after round-trip encode/decode');
+        assert(Number(response.rows[0].t.value[0]) === 0.002, 'vec.base64Decode did not return expected value for vector [0.002] after round-trip encode/decode');
         done();
       }).catch(error => done(error));
   });
@@ -67,7 +67,7 @@ describe('tests for new vector functions.', function() {
     testPlan([''], op.vec.base64Encode(op.vec.vector([0.002])))
       .then(function(response) {
         // qconsole shows that encoding vector vec.base64Encode([0.002]) returns 'AAAAAAEAAABvEgM7'
-        assert(response.rows[0].t.value == 'AAAAAAEAAABvEgM7', 'vec.base64Encode did not return expected value for vector [0.002] which should be "AAAAAAEAAABvEgM7"');
+        assert(response.rows[0].t.value === 'AAAAAAEAAABvEgM7', 'vec.base64Encode did not return expected value for vector [0.002] which should be "AAAAAAEAAABvEgM7"');
         done();
       }).catch(error => done(error));
   });
@@ -79,13 +79,13 @@ describe('tests for new vector functions.', function() {
 
     testPlan([''], op.math.floor(op.vec.cosine(vec1, vec2)))
       .then(function(response) {
-        assert(response.rows[0].t.value == 0, 'Cosine similarity between orthogonal vectors should be 0');
+        assert(Number(response.rows[0].t.value) === 0, 'Cosine similarity between orthogonal vectors should be 0');
       }).catch(error => done(error));
 
     // cosine similarity between subvectors [1,2,3] and [5,6,7] should be approximately 0.968329 (to 6 decimal places)
     testPlan([''], op.math.trunc(op.vec.cosine(op.vec.vector([1, 2, 3]), op.vec.vector([5, 6, 7])), 6))
       .then(function(response) {
-        assert(response.rows[0].t.value == '0.968329', 'Cosine (directional similarity) between vectors [1,2,3] and [5,6,7] should be approximately 0.968329');
+        assert(Number(response.rows[0].t.value) === 0.968329, 'Cosine (directional similarity) between vectors [1,2,3] and [5,6,7] should be approximately 0.968329');
       }).catch(error => done(error));
 
     // cosine similarity between subvectors [1,2,3] and [5,6,7] should be approximately 0.96832
@@ -95,8 +95,8 @@ describe('tests for new vector functions.', function() {
       op.math.trunc(op.vec.cosineDistance(op.vec.vector([1, 2, 3]), op.vec.vector([5, 6, 7])), 5),
     ]))
       .then(function(response) {
-        assert(response.rows[0].t.value[0] == '0.96832', 'Cosine (directional similarity) between subvectors [1,2,3] and [5,6,7] should be approximately 0.96833.');
-        assert(response.rows[0].t.value[1] == '0.03167', 'Cosine distance between subvectors [1,2,3] and [5,6,7] should be approximately 0.03167, or 1 - cosine similarity.');
+        assert(Number(response.rows[0].t.value[0]) === 0.96832, 'Cosine (directional similarity) between subvectors [1,2,3] and [5,6,7] should be approximately 0.96833.');
+        assert(Number(response.rows[0].t.value[1]) === 0.03167, 'Cosine distance between subvectors [1,2,3] and [5,6,7] should be approximately 0.03167, or 1 - cosine similarity.');
         done();
       }).catch(error => done(error));
 
@@ -106,7 +106,7 @@ describe('tests for new vector functions.', function() {
   it('vec.dimension', function(done) {
     testPlan([''], op.vec.dimension(op.vec.vector([1, 2, 3])))
       .then(function(response) {
-        assert(response.rows[0].t.value == 3, 'Dimension of vector [1,2,3] should be 3');
+        assert(Number(response.rows[0].t.value) === 3, 'Dimension of vector [1,2,3] should be 3');
         done();
       }).catch(error => done(error));
   });
@@ -121,7 +121,7 @@ describe('tests for new vector functions.', function() {
       op.vec.subvector(vec2, 1, 3))
     )
       .then(function(response) {
-        assert(response.rows[0].t.value == 38, 'Dot product between subvectors [1,2,3] and [5,6,7] should be 38');
+        assert(Number(response.rows[0].t.value) === 38, 'Dot product between subvectors [1,2,3] and [5,6,7] should be 38');
         done();
       }).catch(error => done(error));
   });
@@ -137,7 +137,7 @@ describe('tests for new vector functions.', function() {
         op.vec.vector([5, 6]))
       , 5))
       .then(function(response) {
-        assert(response.rows[0].t.value == '5.65685', 'Euclidean distance between subvectors [1,2] and [5,6] should be approximately 5.65685, trunc() to 5 decimal places');
+        assert(Number(response.rows[0].t.value) === 5.65685, 'Euclidean distance between subvectors [1,2] and [5,6] should be approximately 5.65685, trunc() to 5 decimal places');
         done();
       }).catch(error => done(error));
   });
@@ -145,7 +145,7 @@ describe('tests for new vector functions.', function() {
   it('vec.get', function(done) {
     testPlan([''], op.vec.get(op.vec.vector([1, 2, 3]), 1))
       .then(function(response) {
-        assert(response.rows[0].t.value == 2, 'Element at index 1 of vector [1,2,3] should be 2');
+        assert(Number(response.rows[0].t.value) === 2, 'Element at index 1 of vector [1,2,3] should be 2');
         done();
       }).catch(error => done(error));
   });
@@ -154,7 +154,7 @@ describe('tests for new vector functions.', function() {
     testPlan([''], op.math.trunc(op.vec.magnitude(op.vec.vector([1, 2, 3])), 5))
       .then(function(response) {
         // sqrt(1^2 + 2^2 + 3^2) = sqrt(14) ~= 3.74165 to 5 decimal places
-        assert(response.rows[0].t.value == '3.74165', 'Magnitude of [1,2,3] should be sqrt(1 + 4 + 9) ~= 3.74165 (trunc to 5 decimal places)');
+        assert(Number(response.rows[0].t.value) === 3.74165, 'Magnitude of [1,2,3] should be sqrt(1 + 4 + 9) ~= 3.74165 (trunc to 5 decimal places)');
         done();
       }).catch(error => done(error));
   });
@@ -165,8 +165,8 @@ describe('tests for new vector functions.', function() {
         // normalize([1,2]) = [1/sqrt(5), 2/sqrt(5)]
         // value[0] = 1/sqrt(5) ~= 0.447214
         // value[1] = 2/sqrt(5) ~= 0.894427
-        assert(response.rows[0].t.value[0] == 0.447214, 'Normalized first element of vector [1,2] should be approximately 0.447214');
-        assert(response.rows[0].t.value[1] == 0.894427, 'Normalized second element of vector [1,2] should be approximately 0.894427');
+        assert(Number(response.rows[0].t.value[0]) === 0.447214, 'Normalized first element of vector [1,2] should be approximately 0.447214');
+        assert(Number(response.rows[0].t.value[1]) === 0.894427, 'Normalized second element of vector [1,2] should be approximately 0.894427');
         done();
       }).catch(error => done(error));
   });
@@ -174,7 +174,7 @@ describe('tests for new vector functions.', function() {
   it('vec.vectorScore', function(done) {
     testPlan([''], (op.vec.vectorScore(24684, 0.1, 0.1)))
       .then(function(response) {
-        assert(response.rows[0].t.value == 113124, 'vectorScore(24684,0.1,0.1) should be 113124');
+        assert(Number(response.rows[0].t.value) === 113124, 'vectorScore(24684,0.1,0.1) should be 113124');
         done();
       }).catch(error => done(error));
   });
@@ -187,8 +187,8 @@ describe('tests for new vector functions.', function() {
       op.vec.cosineDistance(op.vec.vector([2, 2]), op.vec.vector([-3, -3]))
     ])))
       .then(function(response) {
-        assert(response.rows[0].t.value[0] == 0, 'Cosine distance should be 0 between identical direction vectors [2,2] and [1,1]');
-        assert(response.rows[0].t.value[1] == 2, 'Cosine distance should be 2 between opposite direction vectors [2,2] and [-3,-3]');
+        assert(Number(response.rows[0].t.value[0]) === 0, 'Cosine distance should be 0 between identical direction vectors [2,2] and [1,1]');
+        assert(Number(response.rows[0].t.value[1]) === 2, 'Cosine distance should be 2 between opposite direction vectors [2,2] and [-3,-3]');
         done();
       }).catch(error => done(error));
   });
@@ -198,9 +198,9 @@ describe('tests for new vector functions.', function() {
     testPlan([''], op.vec.precision(op.vec.vector([3.14159265, 2.71828182, 1.41421356]), 10))
       .then(function(response) {
         assert(response.rows[0].t.value != null);
-        assert(response.rows[0].t.value[0] == 3);
-        assert(response.rows[0].t.value[1] == 2);
-        assert(response.rows[0].t.value[2] == 1);
+        assert(Number(response.rows[0].t.value[0]) === 3);
+        assert(Number(response.rows[0].t.value[1]) === 2);
+        assert(Number(response.rows[0].t.value[2]) === 1);
         done();
       }).catch(error => done(error));
   });
@@ -210,9 +210,9 @@ describe('tests for new vector functions.', function() {
     // we expect to see [1.1, 2.1, 3.1]
     testPlan([''], (op.vec.trunc(op.vec.vector([1.123456789, 2.123456789, 3.123456789]), 1)))
       .then(function(response) {
-        assert(response.rows[0].t.value[0] == 1.1);
-        assert(response.rows[0].t.value[1] == 2.1);
-        assert(response.rows[0].t.value[2] == 3.1);
+        assert(Number(response.rows[0].t.value[0]) === 1.1);
+        assert(Number(response.rows[0].t.value[1]) === 2.1);
+        assert(Number(response.rows[0].t.value[2]) === 3.1);
         done();
       }).catch(error => done(error));
   });

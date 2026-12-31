@@ -225,7 +225,7 @@ describe('search', function() {
         assert(response.columns != null);
         assert(response.rows != null);
         for (let i = 0; i < response.rows.length; i++) {
-          assert(response.rows[i].score.value == 0);
+          assert(Number(response.rows[i].score.value) === 0);
         }
         done();
       }).catch(error => done(error));
@@ -292,7 +292,7 @@ describe('search', function() {
         assert(response.columns != null);
         assert(response.rows != null);
         for (let i = 0; i < response.rows.length; i++) {
-          assert(response.rows[i].score.value == 0);
+          assert(Number(response.rows[i].score.value) === 0);
         }
         done();
       }).catch(error => done(error));

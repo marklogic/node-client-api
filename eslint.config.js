@@ -30,7 +30,8 @@ module.exports = [
       "semi": ["error", "always"],
 
       // Modern best practices
-      "eqeqeq": "warn", // TODO: Fix == vs === issues in follow-up PR
+      // Loose null comparisons intentionally match both null and undefined.
+      "eqeqeq": ["error", "always", { null: "ignore" }],
       "curly": ["error", "all"], // Require braces for all control structures
       "no-unused-vars": "error",
       "no-undef": "error",
