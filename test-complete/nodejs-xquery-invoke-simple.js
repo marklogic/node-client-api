@@ -1,46 +1,44 @@
 /*
-* Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+* Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
-var fs = require('fs');
+const testconfig = require('../etc/test-config-qa.js');
+const fs = require('fs');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbEval = marklogic.createDatabaseClient(testconfig.restEvaluatorConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const dbEval = marklogic.createDatabaseClient(testconfig.restEvaluatorConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
-describe('Xquery invoke test', function () {
+describe('Xquery invoke test', function() {
 
-    var fsPath = __dirname + '/data/sourceSimple.xqy';
-    var invokePath = '/ext/invokeTest/sourceSimple.xqy';
+  const fsPath = __dirname + '/data/sourceSimple.xqy';
+  const invokePath = '/ext/invokeTest/sourceSimple.xqy';
 
-    before(function (done) {
-        this.timeout(10000);
-        dbAdmin.config.extlibs.write({
-            path: invokePath, contentType: 'application/xquery', source: fs.createReadStream(fsPath)
-        }).
-            result(function (response) {
-                done();
-            }, done);
-    });
+  before(function(done) {
+    this.timeout(10000);
+    dbAdmin.config.extlibs.write({
+      path: invokePath, contentType: 'application/xquery', source: fs.createReadStream(fsPath)
+    }).
+      result(function(response) {
+        done();
+      }, done);
+  });
 
-    after(function (done) {
-        dbAdmin.config.extlibs.remove(invokePath).
-            result(function (response) {
-                done();
-            }, done);
-    });
+  after(function(done) {
+    dbAdmin.config.extlibs.remove(invokePath).
+      result(function(response) {
+        done();
+      }, done);
+  });
 
-    it('should do simple xquery invoke', function (done) {
-        dbEval.invoke(invokePath).result(function (values) {
-            //console.log(values);
-            values[0].value.should.equal('hello world');
-            done();
-        }, done);
-    });
+  it('should do simple xquery invoke', function(done) {
+    dbEval.invoke(invokePath).result(function(values) {
+      //console.log(values);
+      values[0].value.should.equal('hello world');
+      done();
+    }, done);
+  });
 
 });

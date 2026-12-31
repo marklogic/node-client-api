@@ -1,62 +1,62 @@
 /*
-* Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+* Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
-var testconfig = require('../etc/test-config.js');
-var marklogic = require('../');
-var db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
-var p = marklogic.patchBuilder;
+const should = require('should');
+const testconfig = require('../etc/test-config.js');
+const marklogic = require('../');
+const db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
+const p = marklogic.patchBuilder;
 
 describe('temporal patch', function() {
-  var content = {
-    property1:       'original',
+  const content = {
+    property1: 'original',
     systemStartTime: '1111-11-11T11:11:11Z',
-    systemEndTime:   '9999-12-31T23:59:59Z',
-    validStartTime:  '1111-11-11T11:11:11Z',
-    validEndTime:    '9999-12-31T23:59:59Z'
+    systemEndTime: '9999-12-31T23:59:59Z',
+    validStartTime: '1111-11-11T11:11:11Z',
+    validEndTime: '9999-12-31T23:59:59Z'
   };
-  before(function(done){
+  before(function(done) {
     db.documents.write({
       documents: {
         uri: 'tempDoc1.json',
         content: content
       },
       temporalCollection: 'temporalCollection'
-    }).result(function(response){
+    }).result(function(response) {
       return db.documents.write({
-        documents:{
+        documents: {
           uri: 'tempDoc2-v1.json',
           content: content,
           temporalDocument: 'tempDoc2.json'
         },
         temporalCollection: 'temporalCollection'
-      }).result()
-    }).then(function(response){
-        done();
+      }).result();
+    }).then(function(response) {
+      done();
     }).catch(done);
   });
-  after(function(done){
+  after(function(done) {
     db.documents.protect({
       uri: 'tempDoc1.json',
       temporalCollection: 'temporalCollection',
       duration: 'PT0S'
-    }).result(function(response){
+    }).result(function(response) {
       return db.documents.wipe({
         uri: 'tempDoc1.json',
         temporalCollection: 'temporalCollection'
       }).result();
-    }).then(function(response){
+    }).then(function(response) {
       return db.documents.protect({
         uri: 'tempDoc2.json',
         temporalCollection: 'temporalCollection',
         duration: 'PT0S'
       }).result();
-    }).then(function(response){
+    }).then(function(response) {
       return db.documents.wipe({
         uri: 'tempDoc2.json',
         temporalCollection: 'temporalCollection'
       }).result();
-    }).then(function(response){
+    }).then(function(response) {
       done();
     }).catch(done);
   });
@@ -71,15 +71,15 @@ describe('temporal patch', function() {
       response.uri.should.equal('tempDoc1.json');
       return db.documents.read(response.uri).result();
     })
-    .then(function(response){
-      response.should.have.property('length');
-      response.length.should.equal(1);
-      var content = response[0].content;
-      content.should.have.property('property1');
-      content.property1.should.equal('replacement');
-      done();
-    })
-    .catch(done);
+      .then(function(response) {
+        response.should.have.property('length');
+        response.length.should.equal(1);
+        const content = response[0].content;
+        content.should.have.property('property1');
+        content.property1.should.equal('replacement');
+        done();
+      })
+      .catch(done);
   });
   it('should patch a temporal document with temporal URI and source URI', function(done) {
     db.documents.patch({
@@ -93,10 +93,10 @@ describe('temporal patch', function() {
       response.should.have.property('uri');
       response.uri.should.equal('tempDoc2-v2.json');
       return db.documents.read(response.uri).result();
-    }).then(function(response){
+    }).then(function(response) {
       response.should.have.property('length');
       response.length.should.equal(1);
-      var content = response[0].content;
+      const content = response[0].content;
       content.should.have.property('property1');
       content.property1.should.equal('replacement');
       done();

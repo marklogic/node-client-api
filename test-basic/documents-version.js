@@ -1,64 +1,69 @@
 /*
-* Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+* Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
 
-var valcheck = require('core-util-is');
+const valcheck = require('core-util-is');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('document versions', function() {
   before(function(done) {
-    dbAdmin.config.serverprops.write({'update-policy':'version-required'})
-    .result(function(response) {done();})
-    .catch(done);
+    dbAdmin.config.serverprops.write({'update-policy': 'version-required'})
+      .result(function(response) {
+        done();
+      })
+      .catch(done);
   });
   after(function(done) {
-    dbAdmin.config.serverprops.write({'update-policy':'merge-metadata'})
-    .result(function(response) {done();})
-    .catch(done);
+    dbAdmin.config.serverprops.write({'update-policy': 'merge-metadata'})
+      .result(function(response) {
+        done();
+      })
+      .catch(done);
   });
   describe('probe', function() {
-    var uri = '/test/version/probe1.json';
-    before(function(done){
+    const uri = '/test/version/probe1.json';
+    before(function(done) {
       db.documents.probe(uri)
-      .result(function(response) {
-        if (response.exists === false) {
-          db.documents.write({
-            uri: uri,
-            contentType: 'application/json',
-            content: {key1: 'value 1'}
+        .result(function(response) {
+          if (response.exists === false) {
+            db.documents.write({
+              uri: uri,
+              contentType: 'application/json',
+              content: {key1: 'value 1'}
             })
-          .result(function(response){done();})
-          .catch(done);
-        } else {
-          done();
-        }
+              .result(function(response) {
+                done();
+              })
+              .catch(done);
+          } else {
+            done();
+          }
         })
-      .catch(done);
+        .catch(done);
     });
     it('should return the versionId', function(done) {
       db.documents.probe(uri)
-      .result(function(response) {
-        valcheck.isUndefined(response).should.equal(false);
-        response.should.have.property('versionId');
-        done();
+        .result(function(response) {
+          valcheck.isUndefined(response).should.equal(false);
+          response.should.have.property('versionId');
+          done();
         })
-      .catch(done);
+        .catch(done);
     });
   });
   describe('delete', function() {
-    var uri       = '/test/version/del1.json';
-    var versionId = null;
-    before(function(done){
-      db.documents.probe(uri).result(function(response){
+    const uri       = '/test/version/del1.json';
+    let versionId = null;
+    before(function(done) {
+      db.documents.probe(uri).result(function(response) {
         if (response.exists === true) {
           versionId = response.versionId;
           done();
@@ -67,61 +72,61 @@ describe('document versions', function() {
             uri: uri,
             contentType: 'application/json',
             content: {key1: 'value 1'}
-            })
-          .result(function(response){
+          })
+            .result(function(response) {
               return db.documents.probe(uri).result();
             })
-          .then(function(response){
-            versionId = response.versionId;
-            done();
+            .then(function(response) {
+              versionId = response.versionId;
+              done();
             })
-          .catch(done);
+            .catch(done);
         }
-        })
-      .catch(done);
+      })
+        .catch(done);
     });
     it('should fail without a versionId', function(done) {
       db.documents.remove(uri)
-      .result(function(response){
-        response.should.equal('SHOULD HAVE FAILED');
-        done();
-      }, function(error) {
-        try {
-          error.body.errorResponse.messageCode.should.equal('RESTAPI-CONTENTNOVERSION');
+        .result(function(response) {
+          response.should.equal('SHOULD HAVE FAILED');
           done();
-        } catch(error){
-          done(error);
-        }
-      });
+        }, function(error) {
+          try {
+            error.body.errorResponse.messageCode.should.equal('RESTAPI-CONTENTNOVERSION');
+            done();
+          } catch (error) {
+            done(error);
+          }
+        });
     });
     it('should fail with the wrong versionId', function(done) {
       db.documents.remove({uris: uri, versionId: 1234567890})
-      .result(function(response){
-        response.should.equal('SHOULD HAVE FAILED');
-        done();
-      }, function(error) {
-        try {
-          error.body.errorResponse.messageCode.should.equal('RESTAPI-CONTENTWRONGVERSION');
+        .result(function(response) {
+          response.should.equal('SHOULD HAVE FAILED');
           done();
-        } catch(error){
-          done(error);
-        }
-      });
+        }, function(error) {
+          try {
+            error.body.errorResponse.messageCode.should.equal('RESTAPI-CONTENTWRONGVERSION');
+            done();
+          } catch (error) {
+            done(error);
+          }
+        });
     });
     it('should succeed with the rightversionId', function(done) {
       db.documents.remove({uris: uri, versionId: versionId})
-      .result(function(response){
-        valcheck.isUndefined(response).should.equal(false);
-        done();
+        .result(function(response) {
+          valcheck.isUndefined(response).should.equal(false);
+          done();
         })
-      .catch(done);
+        .catch(done);
     });
   });
   describe('overwrite', function() {
-    var overwriteUri = '/test/version/write1.json';
-    var versionId    = null;
-    before(function(done){
-      db.documents.probe(overwriteUri).result(function(response){
+    const overwriteUri = '/test/version/write1.json';
+    let versionId    = null;
+    before(function(done) {
+      db.documents.probe(overwriteUri).result(function(response) {
         if (response.exists === true) {
           versionId = response.versionId;
           done();
@@ -130,36 +135,36 @@ describe('document versions', function() {
             uri: overwriteUri,
             contentType: 'application/json',
             content: {key1: 'value 1'}
-            })
-          .result(function(response){
+          })
+            .result(function(response) {
               return db.documents.probe(overwriteUri).result();
             })
-          .then(function(response){
-            versionId = response.versionId;
-            done();
+            .then(function(response) {
+              versionId = response.versionId;
+              done();
             })
-          .catch(done);
+            .catch(done);
         }
-        })
-      .catch(done);
+      })
+        .catch(done);
     });
     it('should fail without a versionId', function(done) {
       db.documents.write({
         uri: overwriteUri,
         contentType: 'application/json',
         content: {key1: 'no version'}
-        })
-      .result(function(response){
-        response.should.equal('SHOULD HAVE FAILED');
-        done();
-      }, function(error) {
-        try {
-          error.body.errorResponse.messageCode.should.equal('RESTAPI-CONTENTNOVERSION');
+      })
+        .result(function(response) {
+          response.should.equal('SHOULD HAVE FAILED');
           done();
-        } catch(error){
-          done(error);
-        }
-      });
+        }, function(error) {
+          try {
+            error.body.errorResponse.messageCode.should.equal('RESTAPI-CONTENTNOVERSION');
+            done();
+          } catch (error) {
+            done(error);
+          }
+        });
     });
     it('should fail with the wrong versionId', function(done) {
       db.documents.write({
@@ -167,99 +172,105 @@ describe('document versions', function() {
         versionId: 1234567890,
         contentType: 'application/json',
         content: {key1: 'wrong version'}
-        })
-      .result(function(response){
-        response.should.equal('SHOULD HAVE FAILED');
-        done();
-      }, function(error) {
-        try {
-          console.log(typeof error)
-          error.body.errorResponse.messageCode.should.equal('RESTAPI-CONTENTWRONGVERSION');
+      })
+        .result(function(response) {
+          response.should.equal('SHOULD HAVE FAILED');
           done();
-        } catch(error){
-          done(error);
-        }
-      });
+        }, function(error) {
+          try {
+            console.log(typeof error);
+            error.body.errorResponse.messageCode.should.equal('RESTAPI-CONTENTWRONGVERSION');
+            done();
+          } catch (error) {
+            done(error);
+          }
+        });
     });
     it('should succeed with the right versionId', function(done) {
       db.documents.write({
         uri: overwriteUri,
         versionId: versionId,
         contentType: 'application/json',
-        content: {key1: 'version '+versionId}
+        content: {key1: 'version ' + versionId}
+      })
+        .result(function(response) {
+          valcheck.isUndefined(response).should.equal(false);
+          done();
         })
-      .result(function(response){
-        valcheck.isUndefined(response).should.equal(false);
-        done();
-        })
-      .catch(done);
+        .catch(done);
     });
   });
   describe('create', function() {
-    var createUri = '/test/version/create1.json';
-    before(function(done){
-      db.documents.probe(createUri).result(function(response){
+    const createUri = '/test/version/create1.json';
+    before(function(done) {
+      db.documents.probe(createUri).result(function(response) {
         if (response.exists === true) {
           db.documents.remove({uris: createUri, versionId: response.versionId})
-          .result(function(response) {done();})
-          .catch(done);
+            .result(function(response) {
+              done();
+            })
+            .catch(done);
         } else {
           done();
         }
-        })
-      .catch(done);
+      })
+        .catch(done);
     });
     after(function(done) {
-      db.documents.probe(createUri).result(function(response){
+      db.documents.probe(createUri).result(function(response) {
         return db.documents.remove({
           uris: createUri, versionId: response.versionId
-          }).result();
+        }).result();
+      })
+        .then(function(response) {
+          done();
         })
-      .then(function(response) {done();})
-      .catch(done);
+        .catch(done);
     });
     it('should succeed with no version', function(done) {
       db.documents.write({
         uri: createUri,
         contentType: 'application/json',
         content: {key1: 'create with no version'}
+      })
+        .result(function(response) {
+          valcheck.isUndefined(response).should.equal(false);
+          done();
         })
-      .result(function(response){
-        valcheck.isUndefined(response).should.equal(false);
-        done();
-        })
-      .catch(done);
+        .catch(done);
     });
   });
   describe('read', function() {
-    var uri = '/test/version/read1.json';
-    before(function(done){
+    const uri = '/test/version/read1.json';
+    before(function(done) {
       db.documents.probe(uri)
-      .result(function(response) {
-        if (response.exists === false) {
-          db.documents.write({
-            uri: uri,
-            contentType: 'application/json',
-            content: {key1: 'value 1'}
+        .result(function(response) {
+          if (response.exists === false) {
+            db.documents.write({
+              uri: uri,
+              contentType: 'application/json',
+              content: {key1: 'value 1'}
             })
-          .result(function(response){done();})
-          .catch(done);
-        } else {
-          done();
-        }
+              .result(function(response) {
+                done();
+              })
+              .catch(done);
+          } else {
+            done();
+          }
         })
-      .catch(done);
+        .catch(done);
     });
     it('should return the versionId', function(done) {
       db.documents.read(uri)
-      .result(function(documents) {
-        valcheck.isArray(documents).should.equal(true);
-        documents.length.should.equal(1);
-        var document = documents[0];
-        document.should.have.property('versionId');
-        done();
+        .result(function(documents) {
+          valcheck.isArray(documents).should.equal(true);
+          documents.length.should.equal(1);
+          const document = documents[0];
+          document.should.have.property('versionId');
+          done();
         })
-      .catch(done);
+        .catch(done);
     });
   });
 /* TODO:

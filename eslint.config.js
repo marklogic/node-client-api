@@ -1,5 +1,5 @@
 /*
-* Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+* Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
 
 // ESLint 9+ flat config
@@ -15,7 +15,6 @@ module.exports = [
       globals: {
         ...globals.commonjs,
         ...globals.node,
-        ...globals.browser,  // Add browser globals like setTimeout
         structuredClone: "readonly",
         // Legacy globals from old config
         Atomics: "readonly",
@@ -24,22 +23,52 @@ module.exports = [
     },
     rules: {
       // Spacing and formatting
-      "indent": "off", // TODO: Fix indentation in separate PR
+      "indent": ["error", 2],
       "linebreak-style": ["error", "unix"],
       "quotes": ["error", "single"],
       "semi": ["error", "always"],
 
       // Modern best practices
-      "eqeqeq": "warn", // TODO: Fix == vs === issues in follow-up PR
+      // Loose null comparisons intentionally match both null and undefined.
+      "eqeqeq": ["error", "always", { null: "ignore" }],
       "curly": ["error", "all"], // Require braces for all control structures
-      "no-unused-vars": "warn", // TODO: Fix unused variables in follow-up PR
+      "no-unused-vars": "error",
       "no-undef": "error",
 
       // ES6+ modernization - GO TIME! 🚀
       "prefer-const": "error", // Use const for variables never reassigned
-      "no-var": "warn", // TODO: Fix remaining var declarations in follow-up PR
+      "no-var": "error",
 
-      // Spacing rules (disabled for initial setup - TODO: Fix in separate PR)
+      // Spacing rules
+      "arrow-spacing": "error",
+      "space-before-blocks": "error",
+      "space-before-function-paren": ["error", "never"],
+      "space-in-parens": "error",
+      "object-curly-spacing": ["error", "never"],
+      "keyword-spacing": "error",
+      "comma-spacing": "error",
+      "key-spacing": "error",
+      "space-infix-ops": "error",
+
+      // Style rules
+      "array-bracket-spacing": "error",
+      "block-spacing": "error",
+      "brace-style": "error",
+      "func-call-spacing": "error",
+      "no-trailing-spaces": "error",
+
+      // Disable console errors for this project
+      "no-console": "off",
+
+      // Bracket notation preference
+      "dot-notation": "error"
+    }
+  },
+  {
+    // Formatting is controlled by the generators rather than hand-edited.
+    files: ["lib/plan-builder-generated.js", "lib/server-types-generated.js"],
+    rules: {
+      "indent": "off",
       "arrow-spacing": "off",
       "space-before-blocks": "off",
       "space-before-function-paren": "off",
@@ -49,19 +78,24 @@ module.exports = [
       "comma-spacing": "off",
       "key-spacing": "off",
       "space-infix-ops": "off",
-
-      // Style rules (disabled for initial setup - TODO: Fix in separate PR)
       "array-bracket-spacing": "off",
       "block-spacing": "off",
       "brace-style": "off",
       "func-call-spacing": "off",
-      "no-trailing-spaces": "off",
-
-      // Disable console errors for this project
-      "no-console": "off",
-
-      // Bracket notation preference
-      "dot-notation": "error"
+      "no-trailing-spaces": "off"
+    }
+  },
+  {
+    files: ["test-basic/*.js", "test-complete/*.js"],
+    languageOptions: {
+      globals: {
+        ...globals.mocha
+      }
+    },
+    rules: {
+      // Mocha and client callbacks often receive arguments that a test does not inspect.
+      // Requiring should extends Object.prototype, so its binding can be unused.
+      "no-unused-vars": ["error", {args: "none", varsIgnorePattern: "^should$"}]
     }
   },
   {

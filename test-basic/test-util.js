@@ -1,8 +1,8 @@
 /*
-* Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+* Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var stream = require('stream');
-var util   = require('util');
+const stream = require('stream');
+const util   = require('util');
 
 function ValueStream(value) {
   stream.Readable.call(this);
@@ -15,5 +15,5 @@ ValueStream.prototype._read = function() {
 };
 
 module.exports = {
-    ValueStream: ValueStream
+  ValueStream: ValueStream
 };

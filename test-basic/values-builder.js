@@ -1,28 +1,27 @@
 /*
-* Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+* Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var assert = require('assert');
-var should = require('should');
+const should = require('should');
 
-var valuesBuilder = require('../lib/values-builder.js');
+const valuesBuilder = require('../lib/values-builder.js');
 
-var t = valuesBuilder.builder;
+const t = valuesBuilder.builder;
 
-describe('values query', function(){
-  describe('with value builder', function(){
-    it('should build a from indexes clause', function(){
-      var built = t.fromIndexes(
-          'property1',
-          t.property('property2'),
-          t.element('element1'),
-          t.range('property3'),
-          t.range(t.property('property4')),
-          t.collection(),
-          t.field('field1'),
-          t.range(t.field('field2')),
-          t.uri(),
-          t.geoElementPair('parent', 'latitude', 'longitude'),
-          t.pathIndex('path1')
+describe('values query', function() {
+  describe('with value builder', function() {
+    it('should build a from indexes clause', function() {
+      const built = t.fromIndexes(
+        'property1',
+        t.property('property2'),
+        t.element('element1'),
+        t.range('property3'),
+        t.range(t.property('property4')),
+        t.collection(),
+        t.field('field1'),
+        t.range(t.field('field2')),
+        t.uri(),
+        t.geoElementPair('parent', 'latitude', 'longitude'),
+        t.pathIndex('path1')
       );
       built.should.have.property('fromIndexesClause');
       built.fromIndexesClause.length.should.equal(11);
@@ -67,11 +66,11 @@ describe('values query', function(){
       built.fromIndexesClause[10].range['path-index'].should.have.property('text');
       built.fromIndexesClause[10].range['path-index'].text.should.equal('path1');
     });
-    it('should build a where clause', function(){
-      var built = t.fromIndexes('property1').
-      where(
+    it('should build a where clause', function() {
+      const built = t.fromIndexes('property1').
+        where(
           t.value('key1', 'value 1')
-      );
+        );
       built.should.have.property('fromIndexesClause');
       built.fromIndexesClause.length.should.equal(1);
       built.fromIndexesClause[0].should.have.property('range');
@@ -83,15 +82,15 @@ describe('values query', function(){
       built.whereClause.query.queries.length.should.equal(1);
       built.whereClause.query.queries[0].should.have.property('value-query');
     });
-    it('should build with parsed bindings', function(){
-      var built = t.fromIndexes('property1').
-      where(
+    it('should build with parsed bindings', function() {
+      const built = t.fromIndexes('property1').
+        where(
           t.parsedFrom('constraint1:value1',
-              t.parseBindings(
-                  t.value('key1', t.bind('constraint1'))
-                  )),
+            t.parseBindings(
+              t.value('key1', t.bind('constraint1'))
+            )),
           t.value('key1', 'value 1')
-      );
+        );
       built.should.have.property('fromIndexesClause');
       built.fromIndexesClause.length.should.equal(1);
       built.fromIndexesClause[0].should.have.property('range');
@@ -109,9 +108,9 @@ describe('values query', function(){
       built.whereClause.parsedQuery.constraint.length.should.equal(1);
       built.whereClause.parsedQuery.constraint[0].should.have.property('value');
     });
-    it('should build an aggregates clause', function(){
-      var built = t.fromIndexes('property1').
-      aggregates('avg', 'sum', t.udf('plugin1', 'function1'));
+    it('should build an aggregates clause', function() {
+      const built = t.fromIndexes('property1').
+        aggregates('avg', 'sum', t.udf('plugin1', 'function1'));
       built.should.have.property('fromIndexesClause');
       built.fromIndexesClause.length.should.equal(1);
       built.fromIndexesClause[0].should.have.property('range');
@@ -129,9 +128,9 @@ describe('values query', function(){
       built.aggregatesClause.aggregates[2].should.have.property('udf');
       built.aggregatesClause.aggregates[2].udf.should.equal('plugin1');
     });
-    it('should build a slice clause with start page and page length', function(){
-      var built = t.fromIndexes('property1').
-      slice(10, 20);
+    it('should build a slice clause with start page and page length', function() {
+      const built = t.fromIndexes('property1').
+        slice(10, 20);
       built.should.have.property('fromIndexesClause');
       built.fromIndexesClause.length.should.equal(1);
       built.fromIndexesClause[0].should.have.property('range');
@@ -141,9 +140,9 @@ describe('values query', function(){
       built.sliceClause['page-start'].should.equal(11);
       built.sliceClause['page-length'].should.equal(10);
     });
-    it('should build a slice clause with start page', function(){
-      var built = t.fromIndexes('property1').
-      slice(10);
+    it('should build a slice clause with start page', function() {
+      const built = t.fromIndexes('property1').
+        slice(10);
       built.should.have.property('fromIndexesClause');
       built.fromIndexesClause.length.should.equal(1);
       built.fromIndexesClause[0].should.have.property('range');
@@ -152,9 +151,9 @@ describe('values query', function(){
       built.should.have.property('sliceClause');
       built.sliceClause['page-start'].should.equal(11);
     });
-    it('should build a slice clause with transform', function(){
-      var built = t.fromIndexes('property1').
-      slice(t.transform('transform1'));
+    it('should build a slice clause with transform', function() {
+      const built = t.fromIndexes('property1').
+        slice(t.transform('transform1'));
       built.should.have.property('fromIndexesClause');
       built.fromIndexesClause.length.should.equal(1);
       built.fromIndexesClause[0].should.have.property('range');
@@ -166,9 +165,9 @@ describe('values query', function(){
       built.sliceClause['document-transform'].length.should.equal(1);
       built.sliceClause['document-transform'][0].should.equal('transform1');
     });
-    it('should build a with options clause', function(){
-      var built = t.fromIndexes('property1').
-      withOptions({values: ['proximity=5']});
+    it('should build a with options clause', function() {
+      const built = t.fromIndexes('property1').
+        withOptions({values: ['proximity=5']});
       built.should.have.property('fromIndexesClause');
       built.fromIndexesClause.length.should.equal(1);
       built.fromIndexesClause[0].should.have.property('range');

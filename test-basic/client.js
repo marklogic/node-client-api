@@ -1,52 +1,51 @@
 /*
-* Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+* Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var assert = require('assert');
-var should = require('should');
+const assert = require('assert');
+const should = require('should');
 
-var http = require('http');
+const http = require('http');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
+const marklogic = require('../');
 
 // 'rest-evaluator' user can evaluate against an alternate db:
 // http://docs.marklogic.com/guide/rest-dev/intro#id_72318
-var connection = {
+const connection = {
   user: testconfig.restEvaluatorConnection.user,
   password: testconfig.restEvaluatorConnection.password
 };
-Object.keys(testconfig.restWriterConnection).forEach(function (key) {
+Object.keys(testconfig.restWriterConnection).forEach(function(key) {
   if (connection[key] === undefined) {
     connection[key] = testconfig.restWriterConnection[key];
   }
 });
-var db = marklogic.createDatabaseClient(connection);
+const db = marklogic.createDatabaseClient(connection);
 
-var otherConnection = {
+const otherConnection = {
   database: 'unittest-nodeapi',
   port: '8000'
 };
-Object.keys(connection).forEach(function (key) {
+Object.keys(connection).forEach(function(key) {
   if (otherConnection[key] === undefined) {
     otherConnection[key] = connection[key];
   }
 });
-var otherDb = marklogic.createDatabaseClient(otherConnection);
+const otherDb = marklogic.createDatabaseClient(otherConnection);
 
-var agentConnection = {
-  agent: new http.Agent({ keepAlive: true, keepAliveTimeoutMsecs: 1000 })
+const agentConnection = {
+  agent: new http.Agent({keepAlive: true, keepAliveTimeoutMsecs: 1000})
 };
-Object.keys(otherConnection).forEach(function (key) {
+Object.keys(otherConnection).forEach(function(key) {
   if (agentConnection[key] === undefined) {
     agentConnection[key] = otherConnection[key];
   }
 });
-var agentDb = marklogic.createDatabaseClient(agentConnection);
+const agentDb = marklogic.createDatabaseClient(agentConnection);
 
-describe('database clients', function () {
-  it('should write in a default db and read in a specified db', function (done) {
+describe('database clients', function() {
+  it('should write in a default db and read in a specified db', function(done) {
     db.documents.write({
       uri: '/test/database/doc1.json',
       contentType: 'application/json',
@@ -55,16 +54,16 @@ describe('database clients', function () {
         value: 'Database One'
       }
     })
-      .result(function (document) {
+      .result(function(document) {
         return otherDb.documents.probe('/test/database/doc1.json').result();
       })
-      .then(function (document) {
+      .then(function(document) {
         document.exists.should.equal(true);
         done();
       })
       .catch(done);
   });
-  it('should write in a specified db and read in a default db', function (done) {
+  it('should write in a specified db and read in a default db', function(done) {
     otherDb.documents.write({
       uri: '/test/database/doc2.json',
       contentType: 'application/json',
@@ -73,39 +72,39 @@ describe('database clients', function () {
         value: 'Database Two'
       }
     })
-      .result(function (document) {
+      .result(function(document) {
         return db.documents.probe('/test/database/doc2.json').result();
       })
-      .then(function (document) {
+      .then(function(document) {
         document.exists.should.equal(true);
         done();
       })
       .catch(done);
   });
-  it('should use a default agent', function (done) {
+  it('should use a default agent', function(done) {
     otherDb.connectionParams.agent.options.keepAlive.should.equal(true);
     done();
   });
-  it('should use a custom agent', function (done) {
+  it('should use a custom agent', function(done) {
     try {
       agentDb.connectionParams.agent.options.keepAliveTimeoutMsecs.should.equal(1000);
       done();
-    } catch(e){
+    } catch (e) {
       done(e);
     }
   });
-  it('should create a timestamp', function (done) {
-    let timestamp = db.createTimestamp('123');
+  it('should create a timestamp', function(done) {
+    const timestamp = db.createTimestamp('123');
     try {
       timestamp.value.should.equal('123');
       done();
-    } catch(e){
+    } catch (e) {
       done(e);
     }
   });
-  it('should throw Error when server expects DIGEST and authType is CERTIFICATE', function (done) {
+  it('should throw Error when server expects DIGEST and authType is CERTIFICATE', function(done) {
     const db = marklogic.createDatabaseClient({
-      host: "localhost",
+      host: 'localhost',
       port: 8015,
       authType: 'certificate'
     });
@@ -113,10 +112,10 @@ describe('database clients', function () {
       .where(marklogic.ctsQueryBuilder.cts.directoryQuery('/optic/test/'));
 
     db.documents.query(query)
-      .result(function (documents) {
-        documents.forEach(function (document) {
+      .result(function(documents) {
+        documents.forEach(function(document) {
         });
-        done(new Error('Expecting an error to be thrown due to invalid authentication configuration')); 
+        done(new Error('Expecting an error to be thrown due to invalid authentication configuration'));
       })
       .catch(error => {
         assert(error.toString().includes('response with invalid 401 status with path: /v1/search'));
@@ -125,7 +124,7 @@ describe('database clients', function () {
       });
   });
 
-  it('rejectUnauthorized param should be populated correctly', function (done) {
+  it('rejectUnauthorized param should be populated correctly', function(done) {
 
     const connectionOptions = {
       host: testconfig.restWriterConnection.host,
@@ -135,7 +134,7 @@ describe('database clients', function () {
       rejectUnauthorized: false,
       ssl: true
     };
-    let databaseClient = marklogic.createDatabaseClient(connectionOptions);
+    const databaseClient = marklogic.createDatabaseClient(connectionOptions);
     try {
       assert(databaseClient);
       assert(databaseClient.connectionParams.rejectUnauthorized === false);
@@ -152,25 +151,25 @@ describe('database clients', function () {
       contentType: 'application/json',
       content: '{"key1":"value 1"}'
     })
-        .result(function (document) {
-          done(new Error('Expecting an error to be thrown due to invalid SSL configuration'));
-        })
-        .catch(error => {
-          try{
-            assert(error.message.toString().includes('You have attempted to access an HTTP server using HTTPS. Please check your configuration.') ||
+      .result(function(document) {
+        done(new Error('Expecting an error to be thrown due to invalid SSL configuration'));
+      })
+      .catch(error => {
+        try {
+          assert(error.message.toString().includes('You have attempted to access an HTTP server using HTTPS. Please check your configuration.') ||
                    error.message.toString().includes('write EPROTO'));
-            done();
-          } catch(err){
-            done(err);
-          }
-        });
+          done();
+        } catch (err) {
+          done(err);
+        }
+      });
   });
 
-  it('should throw error when authType is OAuth and oauthToken is missing', function(done){
+  it('should throw error when authType is OAuth and oauthToken is missing', function(done) {
     try {
-       marklogic.createDatabaseClient(testconfig.restConnectionForOauth);
-       done(new Error('Expecting an error to be thrown due to missing oauthToken'));
-    } catch(error){
+      marklogic.createDatabaseClient(testconfig.restConnectionForOauth);
+      done(new Error('Expecting an error to be thrown due to missing oauthToken'));
+    } catch (error) {
       assert(error.message.toString().includes('oauthToken required for OAuth authentication. '));
       done();
     }

@@ -1,95 +1,91 @@
 /*
-* Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+* Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbEval = marklogic.createDatabaseClient(testconfig.restEvaluatorConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const dbEval = marklogic.createDatabaseClient(testconfig.restEvaluatorConnection);
 
-describe('Server eval test', function () {
+describe('Server eval test', function() {
 
-    it('should do javascript eval on json', function (done) {
-        dbEval.eval('xdmp.toJSON({k:"v"});').result(function (values) {
-            //console.log(values);
-            values[0].value.k.should.equal('v');
-            done();
-        }, function (error) {
-            console.log(JSON.stringify(error, null, 2));
-            done();
-        });
+  it('should do javascript eval on json', function(done) {
+    dbEval.eval('xdmp.toJSON({k:"v"});').result(function(values) {
+      //console.log(values);
+      values[0].value.k.should.equal('v');
+      done();
+    }, function(error) {
+      console.log(JSON.stringify(error, null, 2));
+      done();
     });
+  });
 
-    it('should do javascript eval on text', function (done) {
-        dbEval.eval('fn.lowerCase("MarkLogic");').result(function (values) {
-            //console.log(values);
-            values[0].value.should.equal('marklogic');
-            done();
-        }, done);
-    });
+  it('should do javascript eval on text', function(done) {
+    dbEval.eval('fn.lowerCase("MarkLogic");').result(function(values) {
+      //console.log(values);
+      values[0].value.should.equal('marklogic');
+      done();
+    }, done);
+  });
 
-    it('should do javascript eval on string manipulation', function (done) {
-        dbEval.eval('fn.contains("this is a string", "s a s");').result(function (values) {
-            //console.log(values);
-            values[0].value.should.equal(true);
-            done();
-        }, done);
-    });
+  it('should do javascript eval on string manipulation', function(done) {
+    dbEval.eval('fn.contains("this is a string", "s a s");').result(function(values) {
+      //console.log(values);
+      values[0].value.should.equal(true);
+      done();
+    }, done);
+  });
 
-    it('should do javascript eval to call on array', function (done) {
-        var src = 'var mycars = ["volvo", "nissan", "honda", "volvo", "HONDA"];' +
+  it('should do javascript eval to call on array', function(done) {
+    const src = 'var mycars = ["volvo", "nissan", "honda", "volvo", "HONDA"];' +
               'fn.distinctValues(xdmp.arrayValues(mycars));';
-        dbEval.eval(src).
-            result(function (values) {
-                //console.log(values);
-                values.length.should.equal(4);
-                done();
-            }, done);
+    dbEval.eval(src).
+      result(function(values) {
+        //console.log(values);
+        values.length.should.equal(4);
+        done();
+      }, done);
+  });
+
+  it('should do more javascript eval to xml', function(done) {
+    dbEval.eval('xdmp.fromJsonString(\'["a", null, false]\');').result(function(values) {
+      //console.log(values);
+      values[0].value[0].should.equal('a');
+      done();
+    }, done);
+  });
+
+  it('should do eval to Documents db -- issue #158', function(done) {
+    const dbDoc = marklogic.createDatabaseClient({
+      host: 'localhost',
+      port: '8000',
+      database: 'Documents',
+      user: 'admin',
+      password: 'admin'
     });
 
-    it('should do more javascript eval to xml', function (done) {
-        dbEval.eval('xdmp.fromJsonString(\'["a", null, false]\');').result(function (values) {
-            //console.log(values);
-            values[0].value[0].should.equal('a');
-            done();
-        }, done);
+    dbDoc.eval('xdmp.databaseName(xdmp.database());').result(function(response) {
+      //console.log(JSON.stringify(response, null, 2));
+      response[0].value.should.equal('Documents');
+      done();
+    }, done);
+  });
+
+  it('should do eval to Modules db -- issue #158', function(done) {
+    const dbMod = marklogic.createDatabaseClient({
+      host: 'localhost',
+      port: '8000',
+      database: 'Modules',
+      user: 'admin',
+      password: 'admin'
     });
 
-    it('should do eval to Documents db -- issue #158', function (done) {
-        var dbDoc = marklogic.createDatabaseClient({
-            host: 'localhost',
-            port: '8000',
-            database: 'Documents',
-            user: 'admin',
-            password: 'admin'
-        });
-
-        dbDoc.eval('xdmp.databaseName(xdmp.database());').result(function (response) {
-            //console.log(JSON.stringify(response, null, 2));
-            response[0].value.should.equal('Documents');
-            done();
-        }, done);
-    });
-
-    it('should do eval to Modules db -- issue #158', function (done) {
-        var dbMod = marklogic.createDatabaseClient({
-            host: 'localhost',
-            port: '8000',
-            database: 'Modules',
-            user: 'admin',
-            password: 'admin'
-        });
-
-        dbMod.eval('xdmp.databaseName(xdmp.database());').result(function (response) {
-            //console.log(JSON.stringify(response, null, 2));
-            response[0].value.should.equal('Modules');
-            done();
-        }, done);
-    });
+    dbMod.eval('xdmp.databaseName(xdmp.database());').result(function(response) {
+      //console.log(JSON.stringify(response, null, 2));
+      response[0].value.should.equal('Modules');
+      done();
+    }, done);
+  });
 });

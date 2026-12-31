@@ -1,5 +1,5 @@
 /*
-* Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+* Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
 'use strict';
 
@@ -15,16 +15,16 @@ const getResults = pbb.getResults;
 describe('aggregates', function() {
   it('avg', function(done) {
     execPlan(
-        p.fromLiterals([
-            {group:1, val:2},
-            {group:1, val:4},
-            {group:2, val:3},
-            {group:2, val:5},
-            {group:2, val:7}
-            ])
-          .groupBy('group', p.avg('valAvg', 'val'))
-          .orderBy('group')
-        )
+      p.fromLiterals([
+        {group: 1, val: 2},
+        {group: 1, val: 4},
+        {group: 2, val: 3},
+        {group: 2, val: 5},
+        {group: 2, val: 7}
+      ])
+        .groupBy('group', p.avg('valAvg', 'val'))
+        .orderBy('group')
+    )
       .then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -34,20 +34,20 @@ describe('aggregates', function() {
         should(output[1].valAvg.value).equal(5);
         done();
       })
-    .catch(done);
+      .catch(done);
   });
   it('count on a column', function(done) {
     execPlan(
-        p.fromLiterals([
-            {group:1, val:2},
-            {group:1, val:4},
-            {group:2, val:3},
-            {group:2},
-            {group:2, val:7}
-            ])
-          .groupBy('group', p.count('valCount', 'val'))
-          .orderBy('group')
-        )
+      p.fromLiterals([
+        {group: 1, val: 2},
+        {group: 1, val: 4},
+        {group: 2, val: 3},
+        {group: 2},
+        {group: 2, val: 7}
+      ])
+        .groupBy('group', p.count('valCount', 'val'))
+        .orderBy('group')
+    )
       .then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -57,20 +57,20 @@ describe('aggregates', function() {
         should(output[1].valCount.value).equal(2);
         done();
       })
-    .catch(done);
+      .catch(done);
   });
   it('count over rows', function(done) {
     execPlan(
-        p.fromLiterals([
-            {group:1, val:2},
-            {group:1, val:4},
-            {group:2, val:3},
-            {group:2},
-            {group:2, val:7}
-            ])
-          .groupBy('group', p.count('valCount'))
-          .orderBy('group')
-        )
+      p.fromLiterals([
+        {group: 1, val: 2},
+        {group: 1, val: 4},
+        {group: 2, val: 3},
+        {group: 2},
+        {group: 2, val: 7}
+      ])
+        .groupBy('group', p.count('valCount'))
+        .orderBy('group')
+    )
       .then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -80,20 +80,20 @@ describe('aggregates', function() {
         should(output[1].valCount.value).equal(3);
         done();
       })
-    .catch(done);
+      .catch(done);
   });
   it('arrayAggregate', function(done) {
     execPlan(
-        p.fromLiterals([
-            {group:1, val:2},
-            {group:1, val:4},
-            {group:2, val:3},
-            {group:2, val:5},
-            {group:2, val:7}
-            ])
-          .groupBy('group', p.arrayAggregate('valArray', 'val'))
-          .orderBy('group')
-        )
+      p.fromLiterals([
+        {group: 1, val: 2},
+        {group: 1, val: 4},
+        {group: 2, val: 3},
+        {group: 2, val: 5},
+        {group: 2, val: 7}
+      ])
+        .groupBy('group', p.arrayAggregate('valArray', 'val'))
+        .orderBy('group')
+    )
       .then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -108,21 +108,21 @@ describe('aggregates', function() {
         should(output[1].valArray.value[2]).equal(7);
         done();
       })
-    .catch(done);
+      .catch(done);
   });
   it('groupConcat', function(done) {
     execPlan(
-        p.fromLiterals([
-            {group:1, val:2},
-            {group:1, val:4},
-            {group:2, val:3},
-            {group:2, val:5},
-            {group:2, val:7, extra:'a'},
-            {group:2, val:7, extra:'b'}
-            ])
-          .groupBy('group', p.groupConcat('valGroupConcat', 'val', {separator:'-', values:'distinct'}))
-          .orderBy('group')
-        )
+      p.fromLiterals([
+        {group: 1, val: 2},
+        {group: 1, val: 4},
+        {group: 2, val: 3},
+        {group: 2, val: 5},
+        {group: 2, val: 7, extra: 'a'},
+        {group: 2, val: 7, extra: 'b'}
+      ])
+        .groupBy('group', p.groupConcat('valGroupConcat', 'val', {separator: '-', values: 'distinct'}))
+        .orderBy('group')
+    )
       .then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -132,20 +132,20 @@ describe('aggregates', function() {
         should(output[1].valGroupConcat.value).equal('3-5-7');
         done();
       })
-    .catch(done);
+      .catch(done);
   });
   it('sequenceAggregate', function(done) {
     execPlan(
-        p.fromLiterals([
-            {group:1, val:2},
-            {group:1, val:4},
-            {group:2, val:3},
-            {group:2, val:5},
-            {group:2, val:7}
-            ])
-          .groupBy('group', p.sequenceAggregate('valSequence', 'val'))
-          .orderBy('group')
-        )
+      p.fromLiterals([
+        {group: 1, val: 2},
+        {group: 1, val: 4},
+        {group: 2, val: 3},
+        {group: 2, val: 5},
+        {group: 2, val: 7}
+      ])
+        .groupBy('group', p.sequenceAggregate('valSequence', 'val'))
+        .orderBy('group')
+    )
       .then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -160,20 +160,20 @@ describe('aggregates', function() {
         should(output[1].valSequence.value[2]).equal(7);
         done();
       })
-    .catch(done);
+      .catch(done);
   });
   it('max', function(done) {
     execPlan(
-        p.fromLiterals([
-            {group:1, val:2},
-            {group:1, val:4},
-            {group:2, val:3},
-            {group:2, val:5},
-            {group:2, val:7}
-            ])
-          .groupBy('group', p.max('valMax', 'val'))
-          .orderBy('group')
-        )
+      p.fromLiterals([
+        {group: 1, val: 2},
+        {group: 1, val: 4},
+        {group: 2, val: 3},
+        {group: 2, val: 5},
+        {group: 2, val: 7}
+      ])
+        .groupBy('group', p.max('valMax', 'val'))
+        .orderBy('group')
+    )
       .then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -183,20 +183,20 @@ describe('aggregates', function() {
         should(output[1].valMax.value).equal(7);
         done();
       })
-    .catch(done);
+      .catch(done);
   });
   it('min', function(done) {
     execPlan(
-        p.fromLiterals([
-            {group:1, val:2},
-            {group:1, val:4},
-            {group:2, val:3},
-            {group:2, val:5},
-            {group:2, val:7}
-            ])
-          .groupBy('group', p.min('valMin', 'val'))
-          .orderBy('group')
-        )
+      p.fromLiterals([
+        {group: 1, val: 2},
+        {group: 1, val: 4},
+        {group: 2, val: 3},
+        {group: 2, val: 5},
+        {group: 2, val: 7}
+      ])
+        .groupBy('group', p.min('valMin', 'val'))
+        .orderBy('group')
+    )
       .then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -206,20 +206,20 @@ describe('aggregates', function() {
         should(output[1].valMin.value).equal(3);
         done();
       })
-    .catch(done);
+      .catch(done);
   });
   it('sample', function(done) {
     execPlan(
-        p.fromLiterals([
-            {group:1, check:'A', val:2},
-            {group:1, check:'A', val:4},
-            {group:2, check:'B', val:3},
-            {group:2, check:'B', val:5},
-            {group:2, check:'B', val:7}
-            ])
-          .groupBy('group', [p.sample('checkSample', 'check'), p.avg('valAvg', 'val')])
-          .orderBy('group')
-        )
+      p.fromLiterals([
+        {group: 1, check: 'A', val: 2},
+        {group: 1, check: 'A', val: 4},
+        {group: 2, check: 'B', val: 3},
+        {group: 2, check: 'B', val: 5},
+        {group: 2, check: 'B', val: 7}
+      ])
+        .groupBy('group', [p.sample('checkSample', 'check'), p.avg('valAvg', 'val')])
+        .orderBy('group')
+    )
       .then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -231,20 +231,20 @@ describe('aggregates', function() {
         should(output[1].valAvg.value).equal(5);
         done();
       })
-    .catch(done);
+      .catch(done);
   });
   it('sum', function(done) {
     execPlan(
-        p.fromLiterals([
-            {group:1, val:2},
-            {group:1, val:4},
-            {group:2, val:3},
-            {group:2, val:5},
-            {group:2, val:7}
-            ])
-          .groupBy('group', p.sum('valSum', 'val'))
-          .orderBy('group')
-        )
+      p.fromLiterals([
+        {group: 1, val: 2},
+        {group: 1, val: 4},
+        {group: 2, val: 3},
+        {group: 2, val: 5},
+        {group: 2, val: 7}
+      ])
+        .groupBy('group', p.sum('valSum', 'val'))
+        .orderBy('group')
+    )
       .then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -254,22 +254,22 @@ describe('aggregates', function() {
         should(output[1].valSum.value).equal(15);
         done();
       })
-    .catch(done);
+      .catch(done);
   });
   it('with duplicate values', function(done) {
     execPlan(
-        p.fromLiterals([
-            {row:1, group:1, val:2},
-            {row:2, group:1, val:4},
-            {row:3, group:1, val:2},
-            {row:4, group:2, val:3},
-            {row:5, group:2, val:5},
-            {row:6, group:2, val:7},
-            {row:7, group:2, val:5}
-            ])
-          .groupBy('group', p.count('valCount', 'val'))
-          .orderBy('group')
-        )
+      p.fromLiterals([
+        {row: 1, group: 1, val: 2},
+        {row: 2, group: 1, val: 4},
+        {row: 3, group: 1, val: 2},
+        {row: 4, group: 2, val: 3},
+        {row: 5, group: 2, val: 5},
+        {row: 6, group: 2, val: 7},
+        {row: 7, group: 2, val: 5}
+      ])
+        .groupBy('group', p.count('valCount', 'val'))
+        .orderBy('group')
+    )
       .then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -279,22 +279,22 @@ describe('aggregates', function() {
         should(output[1].valCount.value).equal(4);
         done();
       })
-    .catch(done);
+      .catch(done);
   });
   it('with distinct values', function(done) {
     execPlan(
-        p.fromLiterals([
-            {row:1, group:1, val:2},
-            {row:2, group:1, val:4},
-            {row:3, group:1, val:2},
-            {row:4, group:2, val:3},
-            {row:5, group:2, val:5},
-            {row:6, group:2, val:7},
-            {row:7, group:2, val:5}
-            ])
-          .groupBy('group', p.count('valCount', 'val', {values:'distinct'}))
-          .orderBy('group')
-        )
+      p.fromLiterals([
+        {row: 1, group: 1, val: 2},
+        {row: 2, group: 1, val: 4},
+        {row: 3, group: 1, val: 2},
+        {row: 4, group: 2, val: 3},
+        {row: 5, group: 2, val: 5},
+        {row: 6, group: 2, val: 7},
+        {row: 7, group: 2, val: 5}
+      ])
+        .groupBy('group', p.count('valCount', 'val', {values: 'distinct'}))
+        .orderBy('group')
+    )
       .then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -304,6 +304,6 @@ describe('aggregates', function() {
         should(output[1].valCount.value).equal(3);
         done();
       })
-    .catch(done);
+      .catch(done);
   });
 });

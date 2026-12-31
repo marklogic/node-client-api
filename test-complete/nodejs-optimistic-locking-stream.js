@@ -1,81 +1,80 @@
 /*
-* Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+* Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var p = marklogic.patchBuilder;
 
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
-describe('Optimistic locking stream test', function () {
+describe('Optimistic locking stream test', function() {
 
-    it('should read the original update policy', function (done) {
-        dbAdmin.config.serverprops.read().
-            result(function (response) {
-                //console.log(JSON.stringify(response, null, 2));
-                (JSON.stringify(response)).should.containEql('merge-metadata');
-                done();
-            }, done);
+  it('should read the original update policy', function(done) {
+    dbAdmin.config.serverprops.read().
+      result(function(response) {
+        //console.log(JSON.stringify(response, null, 2));
+        (JSON.stringify(response)).should.containEql('merge-metadata');
+        done();
+      }, done);
+  });
+
+  it('should change the update policy', function(done) {
+    dbAdmin.config.serverprops.write({'update-policy': 'version-required'}).
+      result(function(response) {
+        response.should.be.ok;
+        done();
+      }, done);
+  });
+
+  it('should write document for test', function(done) {
+    const ws = dbWriter.documents.createWriteStream({
+      uri: '/test/optlock/stream/streamLock1.json',
+      contentType: 'application/json'
     });
+    ws.result(function(response) {
+      done();
+    },
+    done);
+    ws.write('{"title": "write stream with opt lock"}');
+    ws.end();
+  });
 
-    it('should change the update policy', function (done) {
-        dbAdmin.config.serverprops.write({ 'update-policy': 'version-required' }).
-            result(function (response) {
-                response.should.be.ok;
-                done();
-            }, done);
-    });
-
-    it('should write document for test', function (done) {
-        var ws = dbWriter.documents.createWriteStream({
-            uri: '/test/optlock/stream/streamLock1.json',
-            contentType: 'application/json'
+  it('should write with version id in stream', function(done) {
+    dbWriter.documents.probe('/test/optlock/stream/streamLock1.json').result().
+      then(function(response) {
+        const ws = dbWriter.documents.createWriteStream({
+          uri: '/test/optlock/stream/streamLock1.json',
+          contentType: 'application/json',
+          versionId: response.versionId
         });
-        ws.result(function (response) {
-            done();
-        },
-        done);
-        ws.write('{"title": "write stream with opt lock"}');
+        ws.result(function(response) {
+          done();
+        }, done);
+        ws.write('{"hello": "world"}');
         ws.end();
-    });
+      });
+  });
 
-    it('should write with version id in stream', function (done) {
-        dbWriter.documents.probe('/test/optlock/stream/streamLock1.json').result().
-            then(function (response) {
-                var ws = dbWriter.documents.createWriteStream({
-                    uri: '/test/optlock/stream/streamLock1.json',
-                    contentType: 'application/json',
-                    versionId: response.versionId
-                });
-                ws.result(function (response) {
-                    done();
-                }, done);
-                ws.write('{"hello": "world"}');
-                ws.end();
-            });
-    });
+  it('should read with version id in chunk stream', function(done) {
+    this.timeout(10000);
+    const uri = '/test/optlock/stream/streamLock1.json';
+    dbReader.documents.read(uri).stream('chunked').
+      on('data', function(data) {
+        const strData = data.toString();
+        strData.should.containEql('world');
+        //console.log(strData);
+      }).
+      on('end', function() {
+        done();
+      }, done);
+  });
 
-    it('should read with version id in chunk stream', function (done) {
-        this.timeout(10000);
-        var uri = '/test/optlock/stream/streamLock1.json';
-        dbReader.documents.read(uri).stream('chunked').
-            on('data', function (data) {
-                var strData = data.toString();
-                strData.should.containEql('world');
-                //console.log(strData);
-            }).
-            on('end', function () {
-                done();
-            }, done);
-    });
-
-    /*it('should fail to write without version id', function(done){
+  /*it('should fail to write without version id', function(done){
     dbWriter.documents.probe('/test/optlock/stream/streamLock1.json').result().
     then(function(response) {
       var ws = dbWriter.documents.createWriteStream({
@@ -94,7 +93,7 @@ describe('Optimistic locking stream test', function () {
     });
   });*/
 
-    /*it('should fail to remove doc without the version id', function(done) {
+  /*it('should fail to remove doc without the version id', function(done) {
     dbWriter.documents.remove('/test/optlock/doc6.json').
     result(function(response) {
       //console.log(JSON.stringify(response, null, 2));
@@ -291,7 +290,7 @@ describe('Optimistic locking stream test', function () {
     });
   });*/
 
-    /*it('should fail to read the overwritten the document without the version id', function(done){
+  /*it('should fail to read the overwritten the document without the version id', function(done){
     dbWriter.documents.probe('/test/optlock/doc7.json').result().
     then(function(response) {
       dbWriter.documents.read({
@@ -305,7 +304,7 @@ describe('Optimistic locking stream test', function () {
     });
   });*/
 
-    /*it('should read the overwritten the document with the version id', function(done){
+  /*it('should read the overwritten the document with the version id', function(done){
     dbWriter.documents.probe('/test/optlock/doc7.json').result().
     then(function(response) {
       dbWriter.documents.read({
@@ -320,20 +319,20 @@ describe('Optimistic locking stream test', function () {
     });
   });*/
 
-    it('should change back the update policy', function (done) {
-        dbAdmin.config.serverprops.write({ 'update-policy': 'merge-metadata' }).
-            result(function (response) {
-                response.should.be.ok;
-                done();
-            }, done);
-    });
+  it('should change back the update policy', function(done) {
+    dbAdmin.config.serverprops.write({'update-policy': 'merge-metadata'}).
+      result(function(response) {
+        response.should.be.ok;
+        done();
+      }, done);
+  });
 
-    it('should remove the documents', function (done) {
-        dbAdmin.documents.removeAll({ directory: '/test/optlock/stream/' }).
-            result(function (response) {
-                response.should.be.ok;
-                done();
-            }, done);
-    });
+  it('should remove the documents', function(done) {
+    dbAdmin.documents.removeAll({directory: '/test/optlock/stream/'}).
+      result(function(response) {
+        response.should.be.ok;
+        done();
+      }, done);
+  });
 
 });

@@ -1,200 +1,196 @@
 /*
-* Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+* Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs     = require('fs');
-var stream = require('stream');
-var util   = require('util');
 
-var concatStream = require('concat-stream');
-var valcheck     = require('core-util-is');
+const valcheck     = require('core-util-is');
 
-var testconfig = require('../etc/test-config.js');
-var testutil   = require('./test-util.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
+const marklogic = require('../');
+const q = marklogic.queryBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
-describe('quick path', function(){
-  before(function(done){
+describe('quick path', function() {
+  before(function(done) {
     db.documents.write({
-        uri: '/test/quick/object1.json',
-        collections: '/quickdocs',
-        contentType: 'application/json',
-        content: {quickKey: 'quickMatch'}
-      },{
-        uri: '/test/quick/object2.json',
-        collections: '/quickdocs',
-        contentType: 'application/json',
-        content: {quickKey: 'quickMatch'}
+      uri: '/test/quick/object1.json',
+      collections: '/quickdocs',
+      contentType: 'application/json',
+      content: {quickKey: 'quickMatch'}
+    }, {
+      uri: '/test/quick/object2.json',
+      collections: '/quickdocs',
+      contentType: 'application/json',
+      content: {quickKey: 'quickMatch'}
+    })
+      .result(function(response) {
+        done();
       })
-    .result(function(response){done();})
-    .catch(done);
+      .catch(done);
   });
-  it('should create objects', function(done){
+  it('should create objects', function(done) {
     db.createCollection(
       '/quickdocs',
       {quickKey: 'quick value 1'},
       {quickKey: 'quick value 2'}
-      )
-    .result(function(uris){
-      valcheck.isUndefined(uris).should.equal(false);
-      uris.length.should.equal(2);
-      return db.documents.read({uris:uris, categories:['content', 'collections']}).result();
+    )
+      .result(function(uris) {
+        valcheck.isUndefined(uris).should.equal(false);
+        uris.length.should.equal(2);
+        return db.documents.read({uris: uris, categories: ['content', 'collections']}).result();
       })
-    .then(function(documents) {
-      valcheck.isUndefined(documents).should.equal(false);
-      documents.length.should.equal(2);
-      documents[0].should.have.property('content');
-      documents[0].content.should.have.property('quickKey');
-      documents[0].should.have.property('collections');
-      documents[0].collections[0].should.equal('/quickdocs');
-      documents[1].should.have.property('content');
-      documents[1].content.should.have.property('quickKey');
-      documents[1].should.have.property('collections');
-      documents[1].collections[0].should.equal('/quickdocs');
-      done();
+      .then(function(documents) {
+        valcheck.isUndefined(documents).should.equal(false);
+        documents.length.should.equal(2);
+        documents[0].should.have.property('content');
+        documents[0].content.should.have.property('quickKey');
+        documents[0].should.have.property('collections');
+        documents[0].collections[0].should.equal('/quickdocs');
+        documents[1].should.have.property('content');
+        documents[1].content.should.have.property('quickKey');
+        documents[1].should.have.property('collections');
+        documents[1].collections[0].should.equal('/quickdocs');
+        done();
       })
-    .catch(done);
+      .catch(done);
   });
-  it('should write a mapping', function(done){
+  it('should write a mapping', function(done) {
     db.writeCollection(
       '/quickmapped',
       {
         '/quickmapped/doc1.json': {mappedKey: 'quick value 1'},
-        '/quickmapped/doc2.xml':  '<quickDoc>quick content 2</quickDoc>'
+        '/quickmapped/doc2.xml': '<quickDoc>quick content 2</quickDoc>'
       }
-      )
-    .result(function(uris){
-      valcheck.isUndefined(uris).should.equal(false);
-      uris.length.should.equal(2);
-      return db.documents.read({uris:uris, categories:['content', 'collections']}).result();
+    )
+      .result(function(uris) {
+        valcheck.isUndefined(uris).should.equal(false);
+        uris.length.should.equal(2);
+        return db.documents.read({uris: uris, categories: ['content', 'collections']}).result();
       })
-    .then(function(documents) {
-      valcheck.isUndefined(documents).should.equal(false);
-      documents.length.should.equal(2);
-      documents[0].should.have.property('content');
-      documents[0].content.should.have.property('mappedKey');
-      documents[0].should.have.property('collections');
-      documents[0].collections[0].should.equal('/quickmapped');
-      documents[1].should.have.property('content');
-      documents[1].content.should.containEql('<quickDoc>quick content 2</quickDoc>');
-      documents[1].should.have.property('collections');
-      documents[1].collections[0].should.equal('/quickmapped');
-      done();
+      .then(function(documents) {
+        valcheck.isUndefined(documents).should.equal(false);
+        documents.length.should.equal(2);
+        documents[0].should.have.property('content');
+        documents[0].content.should.have.property('mappedKey');
+        documents[0].should.have.property('collections');
+        documents[0].collections[0].should.equal('/quickmapped');
+        documents[1].should.have.property('content');
+        documents[1].content.should.containEql('<quickDoc>quick content 2</quickDoc>');
+        documents[1].should.have.property('collections');
+        documents[1].collections[0].should.equal('/quickmapped');
+        done();
       })
-    .catch(done);
+      .catch(done);
   });
-  it('should read objects', function(done){
+  it('should read objects', function(done) {
     db.read('/test/quick/object1.json', '/test/quick/object2.json')
-    .result(function(objects) {
-      valcheck.isUndefined(objects).should.equal(false);
-      objects.length.should.equal(2);
-      objects[0].should.have.property('quickKey');
-      objects[0].quickKey.should.equal('quickMatch');
-      objects[1].should.have.property('quickKey');
-      objects[1].quickKey.should.equal('quickMatch');
-      done();
+      .result(function(objects) {
+        valcheck.isUndefined(objects).should.equal(false);
+        objects.length.should.equal(2);
+        objects[0].should.have.property('quickKey');
+        objects[0].quickKey.should.equal('quickMatch');
+        objects[1].should.have.property('quickKey');
+        objects[1].quickKey.should.equal('quickMatch');
+        done();
       })
-    .catch(done);
+      .catch(done);
   });
-  it('should query objects', function(done){
+  it('should query objects', function(done) {
     db.queryCollection(
-        '/quickdocs',
-        q.where(q.byExample({
-          quickKey: 'quickMatch'
-        })))
-    .result(function(objects) {
-      valcheck.isUndefined(objects).should.equal(false);
-      objects.length.should.equal(2);
-      objects[0].should.have.property('quickKey');
-      objects[0].quickKey.should.equal('quickMatch');
-      objects[1].should.have.property('quickKey');
-      objects[1].quickKey.should.equal('quickMatch');
-      done();
+      '/quickdocs',
+      q.where(q.byExample({
+        quickKey: 'quickMatch'
+      })))
+      .result(function(objects) {
+        valcheck.isUndefined(objects).should.equal(false);
+        objects.length.should.equal(2);
+        objects[0].should.have.property('quickKey');
+        objects[0].quickKey.should.equal('quickMatch');
+        objects[1].should.have.property('quickKey');
+        objects[1].quickKey.should.equal('quickMatch');
+        done();
       })
-    .catch(done);
+      .catch(done);
   });
   it('should remove a document', function(done) {
-    var docUri = '/test/quick/object1.json';
+    const docUri = '/test/quick/object1.json';
     db.remove(docUri)
-    .result(function(response) {
-      response.should.be.an.Array;
-      response.length.should.equal(1);
-      return db.probe(docUri).result();
+      .result(function(response) {
+        response.should.be.an.Array;
+        response.length.should.equal(1);
+        return db.probe(docUri).result();
       })
-    .then(function(exists) {
-      exists.should.eql(false);
-      done();
+      .then(function(exists) {
+        exists.should.eql(false);
+        done();
       })
-    .catch(done);
+      .catch(done);
   });
-  it('should probe', function(done){
+  it('should probe', function(done) {
     db.probe('/test/quick/object2.json')
-    .result(function(exists) {
-      exists.should.eql(true);
-      done();
+      .result(function(exists) {
+        exists.should.eql(true);
+        done();
       })
-    .catch(done);
+      .catch(done);
   });
-  it('should remove a collection', function(done){
-    var collectionUri = '/quickdocs';
+  it('should remove a collection', function(done) {
+    const collectionUri = '/quickdocs';
     this.timeout(3000);
     db.removeCollection(collectionUri)
-    .result(function(collection) {
-      collectionUri.should.eql(collection);
-      return db.probe('/test/quick/object2.json').result();
+      .result(function(collection) {
+        collectionUri.should.eql(collection);
+        return db.probe('/test/quick/object2.json').result();
       })
-    .then(function(exists) {
-      exists.should.eql(false);
-      done();
+      .then(function(exists) {
+        exists.should.eql(false);
+        done();
       })
-    .catch(done);
+      .catch(done);
   });
 });
 
-describe('check connection', function(){
- var assert = require('assert');
-    it('should check the connection', function(done){
-     	var flag = false;
-     db.checkConnection()
+describe('check connection', function() {
+  const assert = require('assert');
+  it('should check the connection', function(done) {
+    db.checkConnection()
       .result(function(response) {
         assert(response.connected === true);
         done();
-     }).catch(done);
-   });
-    it('should give 403 when user is not authorized', function(done){
-    var config = {host:testconfig.testConnection.host, user:testconfig.testConnection.user, password: testconfig.testConnection.password, port:testconfig.testConnection.port,
-        authType:testconfig.testConnection.authType};
-    var db1 = marklogic.createDatabaseClient(config);
-    var assert = require('assert');
-     db1.checkConnection()
+      }).catch(done);
+  });
+  it('should give 403 when user is not authorized', function(done) {
+    const config = {host: testconfig.testConnection.host, user: testconfig.testConnection.user, password: testconfig.testConnection.password, port: testconfig.testConnection.port,
+      authType: testconfig.testConnection.authType};
+    const db1 = marklogic.createDatabaseClient(config);
+    const assert = require('assert');
+    db1.checkConnection()
       .result(function(response) {
         assert(response.connected === false);
         assert(response.httpStatusCode === 403);
         assert(response.httpStatusMessage === 'Forbidden');
 
         done();
-        })
+      })
       .catch(done);
-   });
+  });
 
-   it('should give 401 when does not exist', function(done){
-    var config = {host:testconfig.restReaderConnection.host, user:testconfig.testConnection.user, password: 'invalid', port:testconfig.testConnection.port,
-        authType:testconfig.restReaderConnection.authType};
-    var db1 = marklogic.createDatabaseClient(config);
-    var assert = require('assert');
-     db1.checkConnection()
+  it('should give 401 when does not exist', function(done) {
+    const config = {host: testconfig.restReaderConnection.host, user: testconfig.testConnection.user, password: 'invalid', port: testconfig.testConnection.port,
+      authType: testconfig.restReaderConnection.authType};
+    const db1 = marklogic.createDatabaseClient(config);
+    const assert = require('assert');
+    db1.checkConnection()
       .result(function(response) {
         assert(response.connected === false);
         assert(response.httpStatusCode === 401);
         assert(response.httpStatusMessage === 'Unauthorized');
         done();
-        })
+      })
       .catch(done);
-   });
+  });
 });
 

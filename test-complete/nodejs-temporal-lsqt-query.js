@@ -1,133 +1,132 @@
 /*
-* Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+* Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testlib    = require('../etc/test-lib.js');
-var testconfig = require('../etc/test-config-qa.js');
+const testlib    = require('../etc/test-lib.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
 testconfig.manageAdminConnection.user     = 'admin';
 testconfig.manageAdminConnection.password = 'admin';
-var adminClient = marklogic.createDatabaseClient(testconfig.manageAdminConnection);
-var adminManager = testlib.createManager(adminClient);
-var db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
-var q = marklogic.queryBuilder;
-var temporalCollectionName = 'temporalCollectionLsqt';
+const adminClient = marklogic.createDatabaseClient(testconfig.manageAdminConnection);
+const adminManager = testlib.createManager(adminClient);
+const db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const q = marklogic.queryBuilder;
+const temporalCollectionName = 'temporalCollectionLsqt';
 
-describe('LSQT query (lsqtQuery) Test', function () {
+describe('LSQT query (lsqtQuery) Test', function() {
 
-    var docuri = 'temporalDoc.json';
+  const docuri = 'temporalDoc.json';
 
-    before(function (done) {
-        adminManager.put({
-            endpoint: '/manage/v2/databases/' + testconfig.testServerName + '/temporal/collections/lsqt/properties?collection=temporalCollectionLsqt',
-            body: {
-                'lsqt-enabled': true,
-                'automation': {
-                    'enabled': true
-                }
-            }
-        }).result(function (response) {
-            done();
-        })
-            .catch(done);
-    });
-
-    it('should update the document content', function (done) {
-        db.documents.write({
-            uri: docuri,
-            collections: ['coll0', 'coll1'],
-            temporalCollection: temporalCollectionName,
-            contentType: 'application/json',
-            quality: 10,
-            permissions: [
-                { 'role-name': 'app-user', capabilities: ['read'] },
-                { 'role-name': 'app-builder', capabilities: ['read', 'update'] }
-            ],
-            properties: { prop1: 'foo', prop2: 25 },
-            content: {
-                'System': {
-                    'systemStartTime': '',
-                    'systemEndTime': '',
-                },
-                'Valid': {
-                    'validStartTime': '2001-01-01T00:00:00',
-                    'validEndTime': '2011-12-31T23:59:59'
-                },
-                'Address': '999 Skyway Park',
-                'uri': 'javaSingleDoc1.json',
-                id: 12,
-                name: 'Jason'
-            },
-            systemTime: '2005-01-01T00:00:01'
+  before(function(done) {
+    adminManager.put({
+      endpoint: '/manage/v2/databases/' + testconfig.testServerName + '/temporal/collections/lsqt/properties?collection=temporalCollectionLsqt',
+      body: {
+        'lsqt-enabled': true,
+        'automation': {
+          'enabled': true
         }
-        ).result(function (response) {
-            done();
-        }, done);
-    });
+      }
+    }).result(function(response) {
+      done();
+    })
+      .catch(done);
+  });
 
-    it('should update the document content', function (done) {
-        db.documents.write({
-            uri: docuri,
-            collections: ['coll0', 'coll1'],
-            temporalCollection: temporalCollectionName,
-            contentType: 'application/json',
-            quality: 10,
-            permissions: [
-                { 'role-name': 'app-user', capabilities: ['read'] },
-                { 'role-name': 'app-builder', capabilities: ['read', 'update', 'execute'] }
-            ],
-            properties: { prop1: 'foo updated', prop2: 50 },
-            content: {
-                'System': {
-                    'systemStartTime': '',
-                    'systemEndTime': '',
-                },
-                'Valid': {
-                    'validStartTime': '2003-01-01T00:00:00',
-                    'validEndTime': '2008-12-31T23:59:59'
-                },
-                'Address': '888 Skyway Park',
-                'uri': 'javaSingleDoc1.json',
-                id: 12,
-                name: 'Jason'
-            },
-            systemTime: '2010-01-01T00:00:01'
-        }).result(function (response) {
-            done();
-        }, done);
-    });
+  it('should update the document content', function(done) {
+    db.documents.write({
+      uri: docuri,
+      collections: ['coll0', 'coll1'],
+      temporalCollection: temporalCollectionName,
+      contentType: 'application/json',
+      quality: 10,
+      permissions: [
+        {'role-name': 'app-user', capabilities: ['read']},
+        {'role-name': 'app-builder', capabilities: ['read', 'update']}
+      ],
+      properties: {prop1: 'foo', prop2: 25},
+      content: {
+        'System': {
+          'systemStartTime': '',
+          'systemEndTime': '',
+        },
+        'Valid': {
+          'validStartTime': '2001-01-01T00:00:00',
+          'validEndTime': '2011-12-31T23:59:59'
+        },
+        'Address': '999 Skyway Park',
+        'uri': 'javaSingleDoc1.json',
+        id: 12,
+        name: 'Jason'
+      },
+      systemTime: '2005-01-01T00:00:01'
+    }
+    ).result(function(response) {
+      done();
+    }, done);
+  });
+
+  it('should update the document content', function(done) {
+    db.documents.write({
+      uri: docuri,
+      collections: ['coll0', 'coll1'],
+      temporalCollection: temporalCollectionName,
+      contentType: 'application/json',
+      quality: 10,
+      permissions: [
+        {'role-name': 'app-user', capabilities: ['read']},
+        {'role-name': 'app-builder', capabilities: ['read', 'update', 'execute']}
+      ],
+      properties: {prop1: 'foo updated', prop2: 50},
+      content: {
+        'System': {
+          'systemStartTime': '',
+          'systemEndTime': '',
+        },
+        'Valid': {
+          'validStartTime': '2003-01-01T00:00:00',
+          'validEndTime': '2008-12-31T23:59:59'
+        },
+        'Address': '888 Skyway Park',
+        'uri': 'javaSingleDoc1.json',
+        id: 12,
+        name: 'Jason'
+      },
+      systemTime: '2010-01-01T00:00:01'
+    }).result(function(response) {
+      done();
+    }, done);
+  });
 
 
-    it('should wait for lsqt advancement', function (done) {
-        setTimeout(function () {
-            done();
-        }, 3000);
-    });
+  it('should wait for lsqt advancement', function(done) {
+    setTimeout(function() {
+      done();
+    }, 3000);
+  });
 
 
-    it('should do lsqt query: ', function (done) {
-        db.documents.query(
-            q.where(
-                q.lsqtQuery(temporalCollectionName, '2007-01-01T00:00:01')
-            )
-        ).result(function (response) {
-            response.length.should.equal(1);
+  it('should do lsqt query: ', function(done) {
+    db.documents.query(
+      q.where(
+        q.lsqtQuery(temporalCollectionName, '2007-01-01T00:00:01')
+      )
+    ).result(function(response) {
+      response.length.should.equal(1);
 
-            response[0].content.System.systemStartTime.should.equal('2005-01-01T00:00:01');
-            response[0].content.System.systemEndTime.should.equal('2010-01-01T00:00:01');
-            response[0].content.Valid.validStartTime.should.equal('2001-01-01T00:00:00');
-            response[0].content.Valid.validEndTime.should.equal('2011-12-31T23:59:59');
+      response[0].content.System.systemStartTime.should.equal('2005-01-01T00:00:01');
+      response[0].content.System.systemEndTime.should.equal('2010-01-01T00:00:01');
+      response[0].content.Valid.validStartTime.should.equal('2001-01-01T00:00:00');
+      response[0].content.Valid.validEndTime.should.equal('2011-12-31T23:59:59');
 
-            done();
-        }, done);
-    });
+      done();
+    }, done);
+  });
 
-    /*after(function(done) {
+  /*after(function(done) {
    return adminManager.post({
       endpoint: '/manage/v2/databases/' + testconfig.testServerName,
       contentType: 'application/json',
@@ -144,14 +143,14 @@ describe('LSQT query (lsqtQuery) Test', function () {
     done);
   });*/
 
-    after(function (done) {
-        dbAdmin.documents.removeAll({
-            all: true
-        }).
-            result(function (response) {
-                done();
-            })
-            .catch(done);
-    });
+  after(function(done) {
+    dbAdmin.documents.removeAll({
+      all: true
+    }).
+      result(function(response) {
+        done();
+      })
+      .catch(done);
+  });
 
 });

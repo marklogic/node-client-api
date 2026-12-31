@@ -1,168 +1,167 @@
 /*
 * Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var valcheck = require('core-util-is');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 
-describe('document negative', function(){
-  it('should fail to write a document as reader', function(done){
+describe('document negative', function() {
+  it('should fail to write a document as reader', function(done) {
     dbReader.documents.write({
       uri: '/test/negative/writeAsReader1.txt',
       contentType: 'text/plain',
       content: 'the text'
-      }).
-    result(function(response){
-      response.should.equal('SHOULD HAVE FAILED');
-      done();
-    }, function(error){
-      error.statusCode.should.equal(403);
-      done();
+    }).
+      result(function(response) {
+        response.should.equal('SHOULD HAVE FAILED');
+        done();
+      }, function(error) {
+        error.statusCode.should.equal(403);
+        done();
       });
   });
-  it('should fail to write a collection on a non-existent document', function(done){
+  it('should fail to write a collection on a non-existent document', function(done) {
     db.documents.write({
       uri: '/test/negative/writeOrphanedCollection1.txt',
       contentType: 'text/plain',
       collections: 'no document'
-      }).
-    result(function(response){
-      response.should.equal('SHOULD HAVE FAILED');
-      done();
-    }, function(error){
-      error.statusCode.should.equal(404);
-      done();
+    }).
+      result(function(response) {
+        response.should.equal('SHOULD HAVE FAILED');
+        done();
+      }, function(error) {
+        error.statusCode.should.equal(404);
+        done();
       });
   });
-  it('should fail to write an invalid JSON document', function(done){
+  it('should fail to write an invalid JSON document', function(done) {
     db.documents.write({
       uri: '/test/negative/writeInvalid1.json',
       contentType: 'application/json',
       content: '{"invalid"}'
-      }).
-    result(function(response){
-      response.should.equal('SHOULD HAVE FAILED');
-      done();
-    }, function(error){
-      error.statusCode.should.equal(400);
-      done();
+    }).
+      result(function(response) {
+        response.should.equal('SHOULD HAVE FAILED');
+        done();
+      }, function(error) {
+        error.statusCode.should.equal(400);
+        done();
       });
   });
-  it('should fail to write an invalid XML document', function(done){
+  it('should fail to write an invalid XML document', function(done) {
     db.documents.write({
       uri: '/test/negative/writeInvalid2.xml',
       contentType: 'application/xml',
       content: '<invalid><document>'
-      }).
-    result(function(response){
-      response.should.equal('SHOULD HAVE FAILED');
-      done();
-    }, function(error){
-      error.statusCode.should.equal(400);
-      done();
+    }).
+      result(function(response) {
+        response.should.equal('SHOULD HAVE FAILED');
+        done();
+      }, function(error) {
+        error.statusCode.should.equal(400);
+        done();
       });
   });
-  it('should fail to write a document with invalid permissions', function(done){
+  it('should fail to write a document with invalid permissions', function(done) {
     db.documents.write({
       uri: '/test/negative/writeInvalidPermissions1.txt',
       contentType: 'text/plain',
       permissions: [
-          {'role-name':'unreal', capabilities:['unknown']}
-          ],
+        {'role-name': 'unreal', capabilities: ['unknown']}
+      ],
       content: 'the text'
-      }).
-    result(function(response){
-      response.should.equal('SHOULD HAVE FAILED');
-      done();
-    }, function(error){
-      error.statusCode.should.equal(400);
-      done();
+    }).
+      result(function(response) {
+        response.should.equal('SHOULD HAVE FAILED');
+        done();
+      }, function(error) {
+        error.statusCode.should.equal(400);
+        done();
       });
   });
-  it('should fail to write a document with a non-existent transaction', function(done){
+  it('should fail to write a document with a non-existent transaction', function(done) {
     db.documents.write({
       uri: '/test/negative/writeInvalidTransaction1.txt',
       contentType: 'text/plain',
       content: 'the text',
       txid: 'not a real transaction'
-      }).
-    result(function(response){
-      response.should.equal('SHOULD HAVE FAILED');
-      done();
-    }, function(error){
-// TODO: REMOVE TEMPORARY WORKAROUND BELOW
-//      error.statusCode.should.equal(400);
-      try {
-        error.should.have.property('body');
-        error.body.should.have.property('errorResponse');
-        error.body.errorResponse.should.have.property('message');
-        error.body.errorResponse.message.should.containEql('XDMP-RWINVAL');
-        error.body.errorResponse.message.should.containEql('set-transaction');
+    }).
+      result(function(response) {
+        response.should.equal('SHOULD HAVE FAILED');
         done();
-      } catch(error){
-        done(error);
-      }
+      }, function(error) {
+        // TODO: REMOVE TEMPORARY WORKAROUND BELOW
+        //      error.statusCode.should.equal(400);
+        try {
+          error.should.have.property('body');
+          error.body.should.have.property('errorResponse');
+          error.body.errorResponse.should.have.property('message');
+          error.body.errorResponse.message.should.containEql('XDMP-RWINVAL');
+          error.body.errorResponse.message.should.containEql('set-transaction');
+          done();
+        } catch (error) {
+          done(error);
+        }
       });
   });
-  it('should fail to delete a document as reader', function(done){
+  it('should fail to delete a document as reader', function(done) {
     dbReader.documents.remove({
       uris: '/test/negative/deleteAsReader1.txt'
-      }).
-    result(function(response){
-      response.should.equal('SHOULD HAVE FAILED');
-      done();
-    }, function(error){
-      error.statusCode.should.equal(403);
-      done();
+    }).
+      result(function(response) {
+        response.should.equal('SHOULD HAVE FAILED');
+        done();
+      }, function(error) {
+        error.statusCode.should.equal(403);
+        done();
       });
   });
-  it('should fail to delete a document with a non-existent transaction', function(done){
+  it('should fail to delete a document with a non-existent transaction', function(done) {
     db.documents.remove({
       uris: '/test/negative/deleteInvalidTransaction1.txt',
       txid: 'not a real transaction'
-      }).
-    result(function(response){
-      response.should.equal('SHOULD HAVE FAILED');
-      done();
-    }, function(error){
-// TODO: REMOVE TEMPORARY WORKAROUND BELOW
-//    error.statusCode.should.equal(400);
-      try {
-        error.should.have.property('body');
-        error.body.should.have.property('errorResponse');
-        error.body.errorResponse.should.have.property('message');
-        error.body.errorResponse.message.should.containEql('XDMP-RWINVAL');
-        error.body.errorResponse.message.should.containEql('set-transaction');
+    }).
+      result(function(response) {
+        response.should.equal('SHOULD HAVE FAILED');
         done();
-      } catch(error){
-        done(error);
-      }
+      }, function(error) {
+        // TODO: REMOVE TEMPORARY WORKAROUND BELOW
+        //    error.statusCode.should.equal(400);
+        try {
+          error.should.have.property('body');
+          error.body.should.have.property('errorResponse');
+          error.body.errorResponse.should.have.property('message');
+          error.body.errorResponse.message.should.containEql('XDMP-RWINVAL');
+          error.body.errorResponse.message.should.containEql('set-transaction');
+          done();
+        } catch (error) {
+          done(error);
+        }
       });
   });
-  it('should fail to write a document with a mismapped extension', function(done){
+  it('should fail to write a document with a mismapped extension', function(done) {
     db.documents.write({
-        uri: '/test/negative/writeInvalidFormat1.xml',
-        contentType: 'application/json',
-        content: {"key": "value"}
-      },{
-        uri: '/test/negative/writeInvalidFormat2.json',
-        contentType: 'application/xml',
-        content: '<root/>'
-      }).
-    result(function(response){
-      response.should.equal('SHOULD HAVE FAILED');
-      done();
-    }, function(error){
-      error.statusCode.should.equal(400);
-      done();
+      uri: '/test/negative/writeInvalidFormat1.xml',
+      contentType: 'application/json',
+      content: {'key': 'value'}
+    }, {
+      uri: '/test/negative/writeInvalidFormat2.json',
+      contentType: 'application/xml',
+      content: '<root/>'
+    }).
+      result(function(response) {
+        response.should.equal('SHOULD HAVE FAILED');
+        done();
+      }, function(error) {
+        error.statusCode.should.equal(400);
+        done();
       });
   });
 
@@ -210,31 +209,31 @@ bad authentication in test on marklogic
  */
 });
 
-describe('database client negative', function(){
-  it('should fail to create a client without a user', function(done){
+describe('database client negative', function() {
+  it('should fail to create a client without a user', function(done) {
     try {
       marklogic.createDatabaseClient({
-        host:     testconfig.testHost,
-        port:     testconfig.restPort,
+        host: testconfig.testHost,
+        port: testconfig.restPort,
         password: testconfig.restWriterPassword,
         authType: testconfig.restAuthType
       }).should.equal('SHOULD HAVE FAILED');
       done();
-    } catch(error) {
+    } catch (error) {
       error.should.be.ok;
       done();
     }
   });
-  it('should fail to create a client without a password', function(done){
+  it('should fail to create a client without a password', function(done) {
     try {
       marklogic.createDatabaseClient({
-        host:     testconfig.testHost,
-        port:     testconfig.restPort,
-        user:     testconfig.restWriterUser,
+        host: testconfig.testHost,
+        port: testconfig.restPort,
+        user: testconfig.restWriterUser,
         authType: testconfig.restAuthType
       }).should.equal('SHOULD HAVE FAILED');
       done();
-    } catch(error) {
+    } catch (error) {
       error.should.be.ok;
       done();
     }

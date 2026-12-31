@@ -88,13 +88,12 @@ def runAuditReport() {
 	'''
 }
 
-// For now, only failing on errors. See eslint.config.js for the lint configuration.
 def runLint() {
   sh label: 'run-lint', script: '''
     export PATH=${NODE_HOME_DIR}/bin:$PATH
     cd node-client-api
     npm ci
-    npm run lint -- --quiet
+    npm run lint
 	'''
 }
 

@@ -1,62 +1,59 @@
 /*
-* Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+* Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
-var valcheck = require('core-util-is');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
-describe('Issue 104', function () {
+describe('Issue 104', function() {
 
-    before('add triples to default graph', function (done) {
+  before('add triples to default graph', function(done) {
+    done();
+  });
+
+  it('should add triples to default graph', function(done) {
+    const triples = [
+      '@prefix foaf: <http://xmlns.com/foaf/0.1/> .',
+      '@prefix ppl: <http://people.org/> .',
+      'ppl:person1 foaf:knows ppl:person2 .',
+      'ppl:person1 foaf:knows ppl:person3 .',
+      'ppl:person2 foaf:knows ppl:person3 .',
+      'ppl:person1 a ppl:Person ;',
+      ' foaf:name "Person 1" .',
+      'ppl:person2 a ppl:Person ;',
+      ' foaf:name "Person 2" .',
+      'ppl:person3 a ppl:Person ;',
+      ' foaf:name "Person 3" .',
+    ];
+
+    db.graphs.write({contentType: 'text/turtle', data: triples.join('\n')}).result(
+      function(response) {
+        //console.log(response);
+        // response.length.should.equal(docCount);
+        response.should.have.properties('defaultGraph', 'graph');
+        response.defaultGraph.should.equal(true);
+
         done();
-    });
+      },
+      function(error) {
+        console.log(JSON.stringify(error, null, 2));
 
-    it('should add triples to default graph', function (done) {
-        var triples = [
-            '@prefix foaf: <http://xmlns.com/foaf/0.1/> .',
-            '@prefix ppl: <http://people.org/> .',
-            'ppl:person1 foaf:knows ppl:person2 .',
-            'ppl:person1 foaf:knows ppl:person3 .',
-            'ppl:person2 foaf:knows ppl:person3 .',
-            'ppl:person1 a ppl:Person ;',
-            ' foaf:name "Person 1" .',
-            'ppl:person2 a ppl:Person ;',
-            ' foaf:name "Person 2" .',
-            'ppl:person3 a ppl:Person ;',
-            ' foaf:name "Person 3" .',
-        ];
+        done(error);
+      },
+      done);
+  });
 
-        db.graphs.write({ contentType: 'text/turtle', data: triples.join('\n') }).result(
-            function (response) {
-                //console.log(response);
-                // response.length.should.equal(docCount);
-                response.should.have.properties('defaultGraph', 'graph');
-                response.defaultGraph.should.equal(true);
-
-                done();
-            },
-            function (error) {
-                console.log(JSON.stringify(error, null, 2));
-
-                done(error);
-            },
-            done);
-    });
-
-    it('should remove all triples', function (done) {
-        dbAdmin.documents.removeAll({ all: true }).
-            result(function (response) {
-                done();
-            }, done);
-    });
+  it('should remove all triples', function(done) {
+    dbAdmin.documents.removeAll({all: true}).
+      result(function(response) {
+        done();
+      }, done);
+  });
 
 });

@@ -120,7 +120,9 @@ describe('documents.write multipart headers', function() {
 
     it('reports a stream error instead of completing the request', async function() {
       const source = new Readable({
-        read() { this.destroy(new Error('source failed')); }
+        read() {
+          this.destroy(new Error('source failed'));
+        }
       });
       await assert.rejects(captureWrite([
         {uri: '/first.txt', contentType: 'text/plain', content: 'first'},
@@ -131,7 +133,9 @@ describe('documents.write multipart headers', function() {
     it('reports errors from a stream before its turn', async function() {
       const second = new Readable({read() {}});
       const first = new Readable({
-        read() { second.destroy(new Error('later source failed')); }
+        read() {
+          second.destroy(new Error('later source failed'));
+        }
       });
       await assert.rejects(captureWrite([
         {uri: '/first.txt', contentType: 'text/plain', content: first},
@@ -148,7 +152,9 @@ describe('documents.write multipart headers', function() {
       });
       const closed = new Promise(resolve => second.once('close', resolve));
       const first = new Readable({
-        read() { this.destroy(new Error('first source failed')); }
+        read() {
+          this.destroy(new Error('first source failed'));
+        }
       });
 
       await assert.rejects(captureWrite([
@@ -163,7 +169,9 @@ describe('documents.write multipart headers', function() {
     it('removes handlers from completed streams that stay open', async function() {
       const source = new Readable({
         autoDestroy: false,
-        read() { this.push('stream'); this.push(null); }
+        read() {
+          this.push('stream'); this.push(null);
+        }
       });
       await captureWrite([
         {uri: '/first.txt', contentType: 'text/plain', content: 'plain'},
@@ -191,7 +199,9 @@ describe('documents.write multipart headers', function() {
       const source = new EventEmitter();
       source.pipe = function() {};
       const first = new Readable({
-        read() { this.destroy(new Error('first source failed')); }
+        read() {
+          this.destroy(new Error('first source failed'));
+        }
       });
 
       await assert.rejects(captureWrite([
@@ -205,7 +215,9 @@ describe('documents.write multipart headers', function() {
 
     it('reports a stream that closes before ending', async function() {
       const source = new Readable({
-        read() { this.destroy(); }
+        read() {
+          this.destroy();
+        }
       });
       await assert.rejects(captureWrite([
         {uri: '/first.txt', contentType: 'text/plain', content: 'first'},
