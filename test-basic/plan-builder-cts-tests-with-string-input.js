@@ -8,12 +8,12 @@ const should = require('should');
 const marklogic = require('../');
 const p = marklogic.planBuilder;
 const pbb = require('./plan-builder-base');
-const testlib = require("../etc/test-lib");
-const testconfig = require("../etc/test-config");
+const testlib = require('../etc/test-lib');
+const testconfig = require('../etc/test-config');
 const testPlan = pbb.testPlan;
 const getResult = pbb.getResult;
-let assert = require('assert');
-let serverConfiguration = {};
+const assert = require('assert');
+const serverConfiguration = {};
 var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('plan builder tests for cts.point and cts.polygon with String input', function() {
@@ -34,18 +34,18 @@ describe('plan builder tests for cts.point and cts.polygon with String input', f
 
   it('cts.point should accept string argument#1', function(done) {
     testPlan([p.cts.point('1,2'), p.xs.double(1.2), p.xs.double(1.2)],
-      p.geo.destination(p.col("1"), p.col("2"), p.col("3")))
+      p.geo.destination(p.col('1'), p.col('2'), p.col('3')))
       .then(function(response) {
-        should(getResult(response).value).eql("1.0063286,2.0161717");
+        should(getResult(response).value).eql('1.0063286,2.0161717');
         done();
       }).catch(error => done(error));
   });
 
   it('cts.point should accept string argument#2', function(done) {
     testPlan([p.cts.point('POINT(5 6)'), p.xs.double(1.2), p.xs.double(1.2)],
-      p.geo.destination(p.col("1"), p.col("2"), p.col("3")))
+      p.geo.destination(p.col('1'), p.col('2'), p.col('3')))
       .then(function(response) {
-        should(getResult(response).value).eql("6.0063281,5.0162578");
+        should(getResult(response).value).eql('6.0063281,5.0162578');
         done();
       }).catch(error => done(error));
   });

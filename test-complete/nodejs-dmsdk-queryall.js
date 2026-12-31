@@ -38,7 +38,7 @@ describe('queryAll-tests-1', function() {
 
     var files = fs.readdirSync(dirPath).filter(includeFile);
     files.forEach(file => {
-      let fileStat = fs.statSync(dirPath + '/' + file).isDirectory();
+      const fileStat = fs.statSync(dirPath + '/' + file).isDirectory();
       if (!fileStat) {
         selectFiles.push(file);
       }
@@ -198,7 +198,7 @@ describe('queryAll-tests-2', function() {
 
     var files = fs.readdirSync(dirPath).filter(includeFile);
     files.forEach(file => {
-      let fileStat = fs.statSync(dirPath + '/' + file).isDirectory();
+      const fileStat = fs.statSync(dirPath + '/' + file).isDirectory();
       if (!fileStat) {
         selectFiles.push(file);
       }

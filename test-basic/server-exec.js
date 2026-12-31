@@ -46,7 +46,7 @@ describe('server-side call', function() {
         .catch(done);
     });
     it('should generate a text node', function(done) {
-      db.eval('xdmp.xqueryEval("text{' + "'text value'" + '}");').result(function(values) {
+      db.eval('xdmp.xqueryEval("text{' + '\'text value\'' + '}");').result(function(values) {
         values.length.should.equal(1);
         checkValue(values[0], 'text', 'node()');
         values[0].value.should.equal('text value');
@@ -147,7 +147,7 @@ describe('server-side call', function() {
   describe('to eval XQuery', function() {
     it('should generate nodes of different formats', function(done) {
       var src = '(' +
-        'xdmp:unquote(' + "'" + '{"k":"v"}' + "'" + '), ' +
+        'xdmp:unquote(' + '\'' + '{"k":"v"}' + '\'' + '), ' +
         '<a>element</a>, ' +
         'binary{xdmp:integer-to-hex(255)}, ' +
         'text{"text value"}' +

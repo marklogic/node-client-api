@@ -7,12 +7,12 @@ const testconfig = require('../etc/test-config.js');
 const marklogic = require('../');
 const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 const Stream = require('stream');
-const testlib = require("../etc/test-lib");
+const testlib = require('../etc/test-lib');
 const op = marklogic.planBuilder;
 
 let removeStream = new Stream.PassThrough({objectMode: true});
 let uris = [];
-let serverConfiguration = {};
+const serverConfiguration = {};
 describe('optic-update execute tests', function() {
   this.timeout(30000);
   before(function(done) {
@@ -34,7 +34,7 @@ describe('optic-update execute tests', function() {
       done();
     });
     beforeEach(function(done) {
-      let readable = new Stream.Readable({objectMode: true});
+      const readable = new Stream.Readable({objectMode: true});
       removeStream = new Stream.PassThrough({objectMode: true});
       uris = [];
       for (let i = 0; i < 100; i++) {
@@ -88,7 +88,7 @@ describe('optic-update execute tests', function() {
     });
 
     it('test with fromDocUris and trace option -> remove', function(done) {
-      const options = serverConfiguration.serverVersion <= 11.1 ? {trace: "fromDocUris"} : {trace: "fromDocUris", 'update': true};
+      const options = serverConfiguration.serverVersion <= 11.1 ? {trace: 'fromDocUris'} : {trace: 'fromDocUris', 'update': true};
       try {
         db.rows.execute(op.fromDocUris(op.cts.directoryQuery('/test/fromDocUris/')).remove(), options);
         setTimeout(function() {

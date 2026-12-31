@@ -95,7 +95,7 @@ describe('database clients', function() {
     }
   });
   it('should create a timestamp', function(done) {
-    let timestamp = db.createTimestamp('123');
+    const timestamp = db.createTimestamp('123');
     try {
       timestamp.value.should.equal('123');
       done();
@@ -105,7 +105,7 @@ describe('database clients', function() {
   });
   it('should throw Error when server expects DIGEST and authType is CERTIFICATE', function(done) {
     const db = marklogic.createDatabaseClient({
-      host: "localhost",
+      host: 'localhost',
       port: 8015,
       authType: 'certificate'
     });
@@ -135,7 +135,7 @@ describe('database clients', function() {
       rejectUnauthorized: false,
       ssl: true
     };
-    let databaseClient = marklogic.createDatabaseClient(connectionOptions);
+    const databaseClient = marklogic.createDatabaseClient(connectionOptions);
     try {
       assert(databaseClient);
       assert(databaseClient.connectionParams.rejectUnauthorized === false);

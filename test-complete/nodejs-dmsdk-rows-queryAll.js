@@ -20,7 +20,7 @@ const tdeWriter = marklogic.createDatabaseClient({
   authType: 'DIGEST'
 });
 
-let uris = new Set();
+const uris = new Set();
 let result = [];
 const planFromBuilderTemplate = p.fromView('soccer', 'matches', '');
 
@@ -40,9 +40,9 @@ describe('data movement rows-queryAll', function() {
       }];
     tdeWriter.documents.write(view)
       .result(function(response) {
-        let readable = new Stream.Readable({objectMode: true});
+        const readable = new Stream.Readable({objectMode: true});
         for (let i = 1; i <= 200; i++) {
-          let temp = {
+          const temp = {
             uri: '/test/dataMovement/requests/exporting-rows/' + i + '.xml',
             contentType: 'application/xml',
             content: '<?xml version="1.0" encoding="UTF-8"?>\n' +

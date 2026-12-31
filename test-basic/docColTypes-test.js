@@ -5,10 +5,10 @@
 const should = require('should');
 const testconfig = require('../etc/test-config.js');
 const marklogic = require('../');
-const testlib = require("../etc/test-lib");
+const testlib = require('../etc/test-lib');
 const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 const op = marklogic.planBuilder;
-let serverConfiguration = {};
+const serverConfiguration = {};
 
 describe('optic-update docColTypes tests', function() {
   this.timeout(6000);
@@ -48,7 +48,7 @@ describe('optic-update docColTypes tests', function() {
         const plan = op.fromParam('bindingParam', null, op.docColTypes(op.col('uri')));
         const temp = {bindingParam: rows};
         db.rows.query(plan, null, temp);
-        done(new Error("Expected an error to be thrown due to only 1 argument to fromParam"));
+        done(new Error('Expected an error to be thrown due to only 1 argument to fromParam'));
       } catch (e) {
         e.toString().includes('Error: PlanBuilder.docColTypes takes a maximum of 0 arguments but received: 1');
         done();
@@ -56,10 +56,10 @@ describe('optic-update docColTypes tests', function() {
     });
 
     it('test with fromParam and xml files and no metadata', function(done) {
-      const bindingParam = "bindingXmlFiles";
+      const bindingParam = 'bindingXmlFiles';
 
       const rows = [{doc: 'doc1.xml'}, {doc: 'doc2.xml'}];
-      const attachments = [{"doc1.xml": "<doc>1</doc>"}, {"doc2.xml": "<doc>2</doc>"}];
+      const attachments = [{'doc1.xml': '<doc>1</doc>'}, {'doc2.xml': '<doc>2</doc>'}];
 
       const planBuilderTemplate = op.fromParam(bindingParam, null, op.docColTypes());
       const bindParam = {[bindingParam]: rows, attachments: attachments};
@@ -79,14 +79,14 @@ describe('optic-update docColTypes tests', function() {
     });
 
     it('test with fromParam and xml files with metadata', function(done) {
-      const bindingParam = "bindingAttachments";
+      const bindingParam = 'bindingAttachments';
 
       const rows = [{doc: 'doc.xml'}];
-      const attachments = [{"doc.xml": "<doc>doc1</doc>"}];
+      const attachments = [{'doc.xml': '<doc>doc1</doc>'}];
       const metadata = {
-        "attachments": {
-          "docs": [
-            {"rowsField": bindingParam, "column": "doc"},
+        'attachments': {
+          'docs': [
+            {'rowsField': bindingParam, 'column': 'doc'},
           ]
         }
       };
@@ -110,7 +110,7 @@ describe('optic-update docColTypes tests', function() {
     it('test with optic fromDocDescriptors and write should throw error', function(done) {
       const docsDescriptor = {
         uri: '/test/docColTypes/data1.json',
-        doc: {"desc": "doc2"},
+        doc: {'desc': 'doc2'},
         collections: ['fromDocDescriptors'],
         permissions: [{'role-name': 'app-user', capabilities: ['read']}],
         metadata: {'meta': 'value1'},
@@ -129,7 +129,7 @@ describe('optic-update docColTypes tests', function() {
     it('test with fromParam and all arguments', function(done) {
       const rows = [{
         uri: '/test/docColTypes/data1.json',
-        doc: {"desc": "doc2"},
+        doc: {'desc': 'doc2'},
         collections: ['docColTypes'],
         permissions: [{'role-name': 'app-user', capabilities: ['read']}],
         metadata: {'meta': 'value1'},
@@ -141,9 +141,9 @@ describe('optic-update docColTypes tests', function() {
         db.rows.query(plan, null, temp).then(res => {
           const row = res.rows[0];
           row.uri.value.should.equal('/test/docColTypes/data1.json');
-          row.doc.value.should.deepEqual({"desc": "doc2"});
+          row.doc.value.should.deepEqual({'desc': 'doc2'});
           row.collections.value.should.deepEqual(['docColTypes']);
-          row.permissions.value.should.deepEqual([{"role-name": "app-user", "capabilities": ["read"]}]);
+          row.permissions.value.should.deepEqual([{'role-name': 'app-user', 'capabilities': ['read']}]);
           row.metadata.value.should.deepEqual({'meta': 'value1'});
           row.quality.value.should.equal(1);
           done();

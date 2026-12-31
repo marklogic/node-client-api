@@ -14,10 +14,10 @@ const execPlan = pbb.execPlan;
 const getResults = pbb.getResults;
 var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 const Stream = require('stream');
-const testlib = require("../etc/test-lib");
-let result = new Set();
-let uris = [];
-let serverConfiguration = {};
+const testlib = require('../etc/test-lib');
+const result = new Set();
+const uris = [];
+const serverConfiguration = {};
 describe('optic-update fromDocUris tests', function() {
   this.timeout(15000);
   before(function(done) {
@@ -37,7 +37,7 @@ describe('optic-update fromDocUris tests', function() {
       if (serverConfiguration.serverVersion < 11) {
         this.skip();
       }
-      let readable = new Stream.Readable({objectMode: true});
+      const readable = new Stream.Readable({objectMode: true});
       for (let i = 0; i < 100; i++) {
         const temp = {
           uri: '/test/optic-update/' + i + '.json',
@@ -102,7 +102,7 @@ describe('optic-update fromDocUris tests', function() {
 
     it('with wordQuery', function(done) {
       execPlan(
-        p.fromDocUris(p.cts.wordQuery("trumpet"), "")
+        p.fromDocUris(p.cts.wordQuery('trumpet'), '')
       ).then(function(response) {
         const rows = response.rows;
         rows.forEach(item => result.add(item.uri.value));

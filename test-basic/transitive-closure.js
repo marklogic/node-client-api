@@ -12,7 +12,7 @@ const pbb = require('./plan-builder-base');
 const assert = require('assert');
 const testlib = require('../etc/test-lib');
 const {restWriterConnection} = require('../etc/test-config');
-let serverConfiguration = {};
+const serverConfiguration = {};
 const tcGraph       = p.graphCol('http://test.optic.tc#');
 const tcLabel       = p.sem.iri('http://test.optic.tc#label');
 const person        = p.col('person');
@@ -96,7 +96,7 @@ describe('tests for server-side transitive-closure method.', function() {
       p.fromTriples([
         p.pattern(person, parentProp, parent, tcGraph)
       ]
-      ).transitiveClosure(person, p.as("ancestor", parent))
+      ).transitiveClosure(person, p.as('ancestor', parent))
     )
       .then(function(response) {
         const rows = response.rows;

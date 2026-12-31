@@ -4,8 +4,8 @@
 
 const testconfig = require('../etc/test-config.js');
 const marklogic = require('../');
-let assert = require('assert');
-let writeObject = {
+const assert = require('assert');
+const writeObject = {
   uri: '/write/string1.json',
   contentType: 'application/json',
   content: '{"key1":"value 1"}'

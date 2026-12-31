@@ -9,7 +9,7 @@ const marklogic = require('../');
 const p = marklogic.planBuilder;
 
 const pbb = require('./plan-builder-base');
-const testlib = require("../etc/test-lib");
+const testlib = require('../etc/test-lib');
 const execPlan = pbb.execPlan;
 const getResults = pbb.getResults;
 
@@ -67,7 +67,7 @@ describe('triples', function() {
       ]}
     ]}};
 
-  let serverConfiguration = {};
+  const serverConfiguration = {};
   describe('accessors', function() {
     this.timeout(6000);
     before(function(done) {
@@ -284,7 +284,7 @@ describe('triples', function() {
           null,
           {dedup: 'on'}
         )
-          .where(p.sem.store("document", p.cts.jsonPropertyWordQuery('style', 'avantgarde')))
+          .where(p.sem.store('document', p.cts.jsonPropertyWordQuery('style', 'avantgarde')))
           .orderBy('albumName')
       )
         .then(function(response) {
@@ -329,10 +329,10 @@ describe('triples', function() {
         .then(function(response) {
           const output = getResults(response);
           should(output.length).equal(2);
-          should(output[0]['datastore'].value).equal('/datastore/id#A');
-          should(output[0]['title'].value).equal('The A datastore');
-          should(output[1]['datastore'].value).equal('/datastore/id#B');
-          should(output[1]['title'].value).equal('The B datastore');
+          should(output[0].datastore.value).equal('/datastore/id#A');
+          should(output[0].title.value).equal('The A datastore');
+          should(output[1].datastore.value).equal('/datastore/id#B');
+          should(output[1].title.value).equal('The B datastore');
           done();
         })
         .catch(done);

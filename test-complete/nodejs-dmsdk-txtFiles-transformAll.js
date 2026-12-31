@@ -11,9 +11,9 @@ const Stream = require('stream');
 const fs = require('fs');
 
 let transformStream = new Stream.PassThrough({objectMode: true});
-let uris = [];
-let transformName = 'WriteBatcherTest_transformTxt';
-let transformPath = './test-basic/data/transformAll_transformTxt.js';
+const uris = [];
+const transformName = 'WriteBatcherTest_transformTxt';
+const transformPath = './test-basic/data/transformAll_transformTxt.js';
 const ctsQb = marklogic.ctsQueryBuilder;
 const q = marklogic.queryBuilder;
 const query = q.where(ctsQb.cts.directoryQuery('/test/dataMovement/requests/transformAll/'));
@@ -34,7 +34,7 @@ describe('data movement transformAll (nodejs-dmsdk-txtFiles-transformAll)', func
 
   beforeEach(function(done) {
     this.timeout(20000);
-    let readable = new Stream.Readable({objectMode: true});
+    const readable = new Stream.Readable({objectMode: true});
     transformStream = new Stream.PassThrough({objectMode: true});
     for (let i = 0; i < 100; i++) {
       const temp = {
@@ -148,7 +148,7 @@ describe('data movement transformAll (nodejs-dmsdk-txtFiles-transformAll)', func
   });
 
   it('should transformAll documents with onBatchError returning replacement batch', done => {
-    let onBatchErrorStream = new Stream.PassThrough({objectMode: true});
+    const onBatchErrorStream = new Stream.PassThrough({objectMode: true});
     onBatchErrorStream.push('invalid');
     onBatchErrorStream.push(null);
     dbWriter.documents.transformAll(onBatchErrorStream, {
@@ -304,7 +304,7 @@ describe('data movement transformAll (nodejs-dmsdk-txtFiles-transformAll)', func
   });
 
   it('should throw error with invalid onBatchError option', function(done) {
-    let onBatchErrorStream = new Stream.PassThrough({objectMode: true});
+    const onBatchErrorStream = new Stream.PassThrough({objectMode: true});
     onBatchErrorStream.push('invalid');
     onBatchErrorStream.push(null);
     onBatchErrorStream.on('error', function(err) {

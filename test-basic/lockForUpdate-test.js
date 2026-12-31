@@ -6,8 +6,8 @@ const testconfig = require('../etc/test-config.js');
 const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 const op = marklogic.planBuilder;
 const should = require('should');
-const testlib = require("../etc/test-lib");
-let serverConfiguration = {};
+const testlib = require('../etc/test-lib');
+const serverConfiguration = {};
 describe('optic-update lockForUpdate tests', function() {
   this.timeout(6000);
   before(function(done) {
@@ -32,12 +32,12 @@ describe('optic-update lockForUpdate tests', function() {
     it('basic test', function(done) {
       const uri = '/test/lockForUpdate/data.json';
       const options = serverConfiguration.serverVersion <= 11.1 ? null : {'update': true};
-      db.rows.query(op.fromDocDescriptors({uri, doc: {hello: "world"}}).write(), options)
+      db.rows.query(op.fromDocDescriptors({uri, doc: {hello: 'world'}}).write(), options)
         .then((res) => {
           const row = res.rows[0];
           try {
-            row.uri.value.should.containEql("/test/lockForUpdate/data.json");
-            row.doc.value.should.deepEqual({hello: "world"});
+            row.uri.value.should.containEql('/test/lockForUpdate/data.json');
+            row.doc.value.should.deepEqual({hello: 'world'});
             const plan = op.fromDocDescriptors({uri, collections: ['optic']}).lockForUpdate().write();
 
             db.eval(`
@@ -89,7 +89,7 @@ describe('optic-update lockForUpdate tests', function() {
 
     it('test with fromParam with custom uri', function(done) {
       const rows = [{myUri: '/optic/test/musician1.json'}];
-      const outputCols = [{"column": "myUri", "type": "string", "nullable": false}];
+      const outputCols = [{'column': 'myUri', 'type': 'string', 'nullable': false}];
       const options = serverConfiguration.serverVersion <= 11.1 ? null :
         {'update': true};
       db.rows.query(op.fromParam('bindingParam', null, outputCols).lockForUpdate(op.col('myUri')), options, {bindingParam: rows}).then((res) => {
@@ -104,10 +104,10 @@ describe('optic-update lockForUpdate tests', function() {
 
     it('test with fromParam with qualified uri column', function(done) {
       const rows = [{myUri: '/optic/test/musician1.json'}];
-      const outputCols = [{"column": "myUri", "type": "string", "nullable": false}];
+      const outputCols = [{'column': 'myUri', 'type': 'string', 'nullable': false}];
       const options = serverConfiguration.serverVersion <= 11.1 ? null :
         {'update': true};
-      db.rows.query(op.fromParam('bindingParam', "myQualifier", outputCols).lockForUpdate(op.viewCol('myQualifier', 'myUri')),
+      db.rows.query(op.fromParam('bindingParam', 'myQualifier', outputCols).lockForUpdate(op.viewCol('myQualifier', 'myUri')),
         options, {bindingParam: rows}).then((res) => {
         try {
           res.rows.length.should.equal(1);
@@ -120,7 +120,7 @@ describe('optic-update lockForUpdate tests', function() {
 
     it('test with fromParam with custom uri and array response', function(done) {
       const rows = [{myUri: '/optic/test/musician1.json'}];
-      const outputCols = [{"column": "myUri", "type": "string", "nullable": false}];
+      const outputCols = [{'column': 'myUri', 'type': 'string', 'nullable': false}];
       const options = {'structure': 'array'};
       if (serverConfiguration.serverVersion > 11.1) {
         options.update = true;

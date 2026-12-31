@@ -30,7 +30,7 @@ describe('temporal patch', function() {
           temporalDocument: 'tempDoc2.json'
         },
         temporalCollection: 'temporalCollection'
-      }).result()
+      }).result();
     }).then(function(response) {
       done();
     }).catch(done);

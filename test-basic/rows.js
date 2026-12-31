@@ -28,9 +28,9 @@ describe('rows', function() {
   const planFromJSONAttachments = fs.readFileSync(planPathAttachments, 'utf8');
   const planFromJSONBinaryAttachments = fs.readFileSync(planPathBinaryAttachments, 'utf8');
   const planFromBuilder = p.fromLiterals([
-    {"id": 1, "name": "Master 1", "date": "2015-12-01"},
-    {"id": 2, "name": "Master 2", "date": "2015-12-02"},
-    {"id": 3, "name": "Master 3", "date": "2015-12-03"},
+    {'id': 1, 'name': 'Master 1', 'date': '2015-12-01'},
+    {'id': 2, 'name': 'Master 2', 'date': '2015-12-02'},
+    {'id': 3, 'name': 'Master 3', 'date': '2015-12-03'},
   ])
     .where(p.gt(p.col('id'), 1));
 
@@ -70,7 +70,7 @@ describe('rows', function() {
           valcheck.isObject(response).should.equal(true);
           valcheck.isArray(response).should.equal(false);
           response.should.have.property('columns');
-          const cols = response['columns'];
+          const cols = response.columns;
           valcheck.isArray(cols).should.equal(true);;
           cols[0].should.have.property('name');
           cols[0].should.have.property('type');
@@ -91,7 +91,7 @@ describe('rows', function() {
           valcheck.isArray(response).should.equal(false);
           response.should.have.property('columns');
           response.should.have.property('rows');
-          response['rows'].length.should.equal(1);
+          response.rows.length.should.equal(1);
         });
     });
 
@@ -116,7 +116,7 @@ describe('rows', function() {
       try {
         return db.rows.query()
           .then(function(response) {
-            should.fail('expected error not thrown')
+            should.fail('expected error not thrown');
           });
       } catch (error) {
         // Error thrown, test succeeded
@@ -243,30 +243,30 @@ describe('rows', function() {
         uri: '/employee1.json',
         contentType: 'application/json',
         content: {
-          "Employee": {
-            "ID": 1,
-            "FirstName": "John",
-            "LastName": "Widget"
+          'Employee': {
+            'ID': 1,
+            'FirstName': 'John',
+            'LastName': 'Widget'
           }
         }
       }, {
         uri: '/employee2.json',
         contentType: 'application/json',
         content: {
-          "Employee": {
-            "ID": 2,
-            "FirstName": "Jane",
-            "LastName": "Lead"
+          'Employee': {
+            'ID': 2,
+            'FirstName': 'Jane',
+            'LastName': 'Lead'
           }
         }
       }, {
         uri: '/employee3.json',
         contentType: 'application/json',
         content: {
-          "Employee": {
-            "ID": 3,
-            "FirstName": "Steve",
-            "LastName": "Manager"
+          'Employee': {
+            'ID': 3,
+            'FirstName': 'Steve',
+            'LastName': 'Manager'
           }
         }
       }]).result(function(response) {
@@ -394,10 +394,10 @@ describe('rows', function() {
         .on('data', function(chunk) {
           valcheck.isBuffer(chunk).should.equal(true);
           // check for record separator
-          let firstChar = chunk.toString()[0];
+          const firstChar = chunk.toString()[0];
           firstChar.should.equal('\x1e');
           // substr(1) removes initial record separator
-          let object = JSON.parse(chunk.toString().substr(1));
+          const object = JSON.parse(chunk.toString().substr(1));
           valcheck.isObject(object).should.equal(true);
           count++;
         })

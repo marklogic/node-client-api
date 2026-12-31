@@ -3,9 +3,9 @@
 */
 
 const marklogic = require('../');
-let assert = require('assert');
-const testconfig = require("../etc/test-config");
-const mlutil = require("../lib/mlutil");
+const assert = require('assert');
+const testconfig = require('../etc/test-config');
+const mlutil = require('../lib/mlutil');
 const expect = require('chai').expect;
 const EventEmitter = require('events');
 
@@ -40,12 +40,12 @@ describe('cloud-authentication tests', function() {
   // skip for now, support.beta.marklogic.cloud is not working for me. Not sure if this should be in test suite anyway.
   it.skip('should throw error with invalid apiKey.', function(done) {
     this.timeout(10000);
-    let db = marklogic.createDatabaseClient({
+    const db = marklogic.createDatabaseClient({
       host: 'support.beta.marklogic.cloud',
       authType: 'cloud',
       apiKey: 'invalid'
     });
-    let writeObject = {uri: '/test.json', content: '{"key":"value"}'};
+    const writeObject = {uri: '/test.json', content: '{"key":"value"}'};
 
     try {
       // Also verified that it throws 'Error: User's API Key is expired.' when API key has expired a few seconds ago.

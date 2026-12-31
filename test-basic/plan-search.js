@@ -12,8 +12,8 @@ const pbb = require('./plan-builder-base');
 const execPlan = pbb.execPlan;
 const getResults = pbb.getResults;
 const assert = require('assert');
-const testlib = require("../etc/test-lib");
-let serverConfiguration = {};
+const testlib = require('../etc/test-lib');
+const serverConfiguration = {};
 
 describe('search', function() {
   before(function(done) {
@@ -53,7 +53,7 @@ describe('search', function() {
       }).catch(error => done(error));
     });
     it('columns', function(done) {
-      this.timeout(5000)
+      this.timeout(5000);
       execPlan(
         p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'),
           ['fragmentId', p.col('confidence'), 'fitness', p.as('weight', p.col('quality'))])
@@ -225,7 +225,7 @@ describe('search', function() {
         assert(response.columns != null);
         assert(response.rows != null);
         for (let i = 0; i < response.rows.length; i++) {
-          assert(response.rows[i].score.value == 0)
+          assert(response.rows[i].score.value == 0);
         }
         done();
       }).catch(error => done(error));

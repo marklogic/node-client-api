@@ -7,7 +7,7 @@ var fs = require('fs');
 var testconfig = require('../etc/test-config.js');
 var expect = require('chai').expect;
 var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-let gulpConfig = require('../gulpfile.js');
+const gulpConfig = require('../gulpfile.js');
 
 describe('Endpoint caller', function() {
 
@@ -60,11 +60,11 @@ describe('Endpoint caller', function() {
       {encoding: 'utf8'}));
     endpointDeclaration.endpoint = serviceDeclaration.endpointDirectory + endpointDeclaration.functionName + '.sjs';
     const endpointCaller = dbWriter.endpointCaller(endpointDeclaration);
-    const params = {param1: [{"root": {"child": "text1"}}, {"root": {"child": "text2"}}]};
+    const params = {param1: [{'root': {'child': 'text1'}}, {'root': {'child': 'text2'}}]};
 
     endpointCaller.call(params)
       .then(output => {
-        expect(output).to.eql(["text1", 1]);
+        expect(output).to.eql(['text1', 1]);
         done();
       })
       .catch(err => {
@@ -83,7 +83,7 @@ describe('Endpoint caller', function() {
 
     endpointCaller.call(params)
       .then(output => {
-        expect(output).to.eql(["text1", 1]);
+        expect(output).to.eql(['text1', 1]);
         done();
       })
       .catch(err => {

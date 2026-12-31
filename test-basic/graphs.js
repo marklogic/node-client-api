@@ -263,22 +263,22 @@ describe('graph operations', function() {
       writeStream.result(function(response) {
         done();
       }, done);
-      writeStream.write("<xml>" +
-        "<test2>testValue</test2>" +
-        "<sem:triples xmlns:sem='http://marklogic.com/semantics'>" +
-        "<sem:triple>" +
-        "<sem:subject>http://example.org/s2</sem:subject>" +
-        "<sem:predicate>http://example.org/p2</sem:predicate>" +
-        "<sem:object datatype='http://www.w3.org/2001/XMLSchema#string'>" +
-        "test2</sem:object>" +
-        "</sem:triple>" +
-        "</sem:triples>" +
-        "</xml>", 'utf8');
+      writeStream.write('<xml>' +
+        '<test2>testValue</test2>' +
+        '<sem:triples xmlns:sem=\'http://marklogic.com/semantics\'>' +
+        '<sem:triple>' +
+        '<sem:subject>http://example.org/s2</sem:subject>' +
+        '<sem:predicate>http://example.org/p2</sem:predicate>' +
+        '<sem:object datatype=\'http://www.w3.org/2001/XMLSchema#string\'>' +
+        'test2</sem:object>' +
+        '</sem:triple>' +
+        '</sem:triples>' +
+        '</xml>', 'utf8');
       writeStream.end();
     });
     it('should run SPARQL query with docQuery', function(done) {
       this.timeout(10000);
-      var myQuery = "SELECT ?o WHERE {?s ?p ?o .}";
+      var myQuery = 'SELECT ?o WHERE {?s ?p ?o .}';
       var docQuery = q.where(q.term('testValue'));
       db.graphs.sparql({
         contentType: 'application/json',
@@ -313,7 +313,7 @@ describe('graph operations', function() {
 
     it('should run SPARQL query with docQuery in combined query form', function(done) {
       this.timeout(10000);
-      var myQuery = "SELECT ?o WHERE {?s ?p ?o .}";
+      var myQuery = 'SELECT ?o WHERE {?s ?p ?o .}';
       var combinedQuery = {
         search: {
           options: {
@@ -349,7 +349,7 @@ describe('graph operations', function() {
         }, done);
     });
     it('should drop all graphs', function(done) {
-      var myData = "DROP ALL ;";
+      var myData = 'DROP ALL ;';
       db.graphs.sparqlUpdate({
         data: myData
       }).
@@ -358,7 +358,7 @@ describe('graph operations', function() {
         }, done);
     });
     it('test graphs', function(done) {
-      let myQuery = "SELECT * WHERE { ?s ?p ?o .}";
+      const myQuery = 'SELECT * WHERE { ?s ?p ?o .}';
       db.graphs.sparql({
         contentType: 'application/json',
         query: myQuery,

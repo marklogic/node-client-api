@@ -11,9 +11,9 @@ const Stream = require('stream');
 const fs = require('fs');
 
 let transformStream = new Stream.PassThrough({objectMode: true});
-let uris = [];
-let transformName = 'WriteBatcherTest_transform';
-let transformPath = './test-basic/data/transformAll_transform.js';
+const uris = [];
+const transformName = 'WriteBatcherTest_transform';
+const transformPath = './test-basic/data/transformAll_transform.js';
 const ctsQb = marklogic.ctsQueryBuilder;
 const q = marklogic.queryBuilder;
 const query = q.where(ctsQb.cts.directoryQuery('/test/dataMovement/requests/transformAll/'));
@@ -32,7 +32,7 @@ describe('data movement transformAll (documents-data-movement-transformAll)', fu
   });
 
   beforeEach(function(done) {
-    let readable = new Stream.Readable({objectMode: true});
+    const readable = new Stream.Readable({objectMode: true});
     transformStream = new Stream.PassThrough({objectMode: true});
     for (let i = 0; i < 100; i++) {
       const temp = {
@@ -130,7 +130,7 @@ describe('data movement transformAll (documents-data-movement-transformAll)', fu
   });
 
   it('should transformAll documents with onBatchError returning replacement batch', done => {
-    let onBatchErrorStream = new Stream.PassThrough({objectMode: true});
+    const onBatchErrorStream = new Stream.PassThrough({objectMode: true});
     onBatchErrorStream.push('invalid');
     onBatchErrorStream.push(null);
     dbWriter.documents.transformAll(onBatchErrorStream, {
@@ -225,7 +225,7 @@ describe('data movement transformAll (documents-data-movement-transformAll)', fu
   });
 
   it('should throw error with invalid onBatchError option', function(done) {
-    let onBatchErrorStream = new Stream.PassThrough({objectMode: true});
+    const onBatchErrorStream = new Stream.PassThrough({objectMode: true});
     onBatchErrorStream.push('invalid');
     onBatchErrorStream.push(null);
     dbWriter.documents.transformAll(onBatchErrorStream, {

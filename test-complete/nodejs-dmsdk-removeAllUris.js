@@ -20,7 +20,7 @@ let uris = [];
 describe('Functional tests - data movement - nodejs-dmsdk-removeAllUris', function() {
   this.timeout(15000);
   beforeEach(function(done) {
-    let readable = new Stream.Readable({objectMode: true});
+    const readable = new Stream.Readable({objectMode: true});
     removeStream = new Stream.PassThrough({objectMode: true});
     uris = [];
     for (let i = 0; i < 100; i++) {

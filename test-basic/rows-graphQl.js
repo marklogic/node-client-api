@@ -6,12 +6,12 @@ const testconfig = require('../etc/test-config.js');
 const marklogic = require('../');
 const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 const assert = require('assert');
-const testlib = require("../etc/test-lib");
+const testlib = require('../etc/test-lib');
 const volumeSet = new Set().add('118').add('120');
 const dateSet = new Set().add('1970-12-07').add('1968-12-07');
 const idSet = new Set().add(123).add(456);
 const issnSet = new Set().add('1234').add('5678');
-let serverConfiguration = {};
+const serverConfiguration = {};
 
 describe('graphQL endpoint tests', function() {
   this.timeout(6000);
@@ -39,7 +39,7 @@ describe('graphQL endpoint tests', function() {
   });
 
   it('should return values based on the graphQL query.', function(done) {
-    const q = {"query": "query AllPublications { Medical_Publications { ID ISSN Volume Date } }"};
+    const q = {'query': 'query AllPublications { Medical_Publications { ID ISSN Volume Date } }'};
     db.rows.graphQL(q).then(res => {
       const publications = res.data.Medical_Publications;
       assert(publications);

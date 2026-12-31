@@ -2,11 +2,11 @@
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
 
-const testconfig = require("../etc/test-config");
-const marklogic = require("../lib/marklogic");
+const testconfig = require('../etc/test-config');
+const marklogic = require('../lib/marklogic');
 const should = require('should');
-let dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-let assert = require('assert');
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const assert = require('assert');
 
 describe('internal tests', function() {
 
@@ -18,10 +18,10 @@ describe('internal tests', function() {
   it('test internal sendRequest GET', function(done) {
     try {
       dbWriter.internal.sendRequest(
-        "/v1/internal/forestinfo",
+        '/v1/internal/forestinfo',
         requestOptions => {
-          requestOptions.method = "GET";
-          requestOptions.headers = {"Accept": "application/json"}
+          requestOptions.method = 'GET';
+          requestOptions.headers = {'Accept': 'application/json'};
         }
       )
         .result(function(response) {
@@ -40,10 +40,10 @@ describe('internal tests', function() {
   it('test internal sendRequest POST', function(done) {
     try {
       dbWriter.internal.sendRequest(
-        "/v1/search",
+        '/v1/search',
         requestOptions => {
-          requestOptions.method = "POST";
-          requestOptions.headers = {"Accept": "application/json", "Content-type": "application/json"};
+          requestOptions.method = 'POST';
+          requestOptions.headers = {'Accept': 'application/json', 'Content-type': 'application/json'};
         },
         null
       )
@@ -67,10 +67,10 @@ describe('internal tests', function() {
       dbWriter.internal.sendRequest(
         null,
         requestOptions => {
-          requestOptions.method = "GET";
-          requestOptions.headers = {"Accept": "application/json"}
+          requestOptions.method = 'GET';
+          requestOptions.headers = {'Accept': 'application/json'};
         }
-      )
+      );
     } catch (error) {
       should.equal(error.message, 'Path is needed to send request.');
       done();
@@ -80,13 +80,13 @@ describe('internal tests', function() {
   it('test internal sendRequest without optional callbacks', function(done) {
     try {
       dbWriter.internal.sendRequest(
-        "/v1/search"
+        '/v1/search'
       )
         .result(function(response) {
-          let stringResponse = response.toString();
-          assert(stringResponse.includes("total"));
-          assert(stringResponse.includes("start"));
-          assert(stringResponse.includes("page-length"));
+          const stringResponse = response.toString();
+          assert(stringResponse.includes('total'));
+          assert(stringResponse.includes('start'));
+          assert(stringResponse.includes('page-length'));
         })
         .then(() => done())
         .catch(error => done(error));
@@ -97,13 +97,13 @@ describe('internal tests', function() {
 
   it('requestOptions and clientObject should not be cached.', function(done) {
     testconfig.restWriterConnection.port = 5678;
-    let dbWriter2 = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+    const dbWriter2 = marklogic.createDatabaseClient(testconfig.restWriterConnection);
     try {
       dbWriter.internal.sendRequest(
-        "/v1/search",
+        '/v1/search',
         requestOptions => {
-          requestOptions.method = "POST";
-          requestOptions.headers = {"Accept": "application/json", "Content-type": "application/json"};
+          requestOptions.method = 'POST';
+          requestOptions.headers = {'Accept': 'application/json', 'Content-type': 'application/json'};
         },
         null
       )

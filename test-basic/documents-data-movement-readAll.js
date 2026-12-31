@@ -16,12 +16,12 @@ const TOTAL_NUM_DOCS = 10000;
 const CATEGORIES_NUM_DOCS = 400;
 
 let uriStream = new Stream.PassThrough({objectMode: true});
-let urisList = [];
-let result = new Set();
+const urisList = [];
+const result = new Set();
 let summaryValue = null;
-let categoriesUrisList = [];
-let xqyTransformName = 'flagParam';
-let xqyTransformPath = './test-basic/data/flagTransform.xqy';
+const categoriesUrisList = [];
+const xqyTransformName = 'flagParam';
+const xqyTransformPath = './test-basic/data/flagTransform.xqy';
 
 describe('data movement readAll', function() {
   // This "before" frequently fails to finish before the timeout triggers
@@ -374,7 +374,7 @@ describe('data movement readAll', function() {
     dbWriter.documents.readAll(onBatchErrorStream, {
       batchSize: 10,
       onBatchError: ((progressSoFar, documents, error) => {
-        let replacementBatch = [];
+        const replacementBatch = [];
         for (let i = 0; i < 10; i++) {
           replacementBatch.push('/test/dataMovement/requests/readAll/' + i + '.json');
         }
@@ -550,7 +550,7 @@ describe('data movement readAll', function() {
       arr.forEach(item => {
         let keyCount = 0;
         docCount++;
-        for (let key in item) {
+        for (const key in item) {
           key.should.containEql('key');
           keyCount++;
         }

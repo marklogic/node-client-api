@@ -9,7 +9,7 @@ const marklogic = require('../');
 const p = marklogic.planBuilder;
 
 const pbb = require('./plan-builder-base');
-const testconfig = require("../etc/test-config");
+const testconfig = require('../etc/test-config');
 const execPlan = pbb.execPlan;
 const getResults = pbb.getResults;
 

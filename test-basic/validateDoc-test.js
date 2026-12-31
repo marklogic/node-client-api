@@ -7,10 +7,10 @@ const testconfig = require('../etc/test-config.js');
 const marklogic = require('../');
 const db = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 const Stream = require('stream');
-const testlib = require("../etc/test-lib");
+const testlib = require('../etc/test-lib');
 const op = marklogic.planBuilder;
-let uris = [];
-let serverConfiguration = {};
+const uris = [];
+const serverConfiguration = {};
 let options = {};
 
 describe('optic-update validateDoc tests', function() {
@@ -21,7 +21,7 @@ describe('optic-update validateDoc tests', function() {
       testlib.findServerConfigurationPromise(serverConfiguration)
         .then(() => {
           if (serverConfiguration.serverVersion >= 11.2) {
-            options = {"update": true};
+            options = {'update': true};
           }
         });
       setTimeout(() => {
@@ -38,7 +38,7 @@ describe('optic-update validateDoc tests', function() {
       if (serverConfiguration.serverVersion < 11) {
         this.skip();
       }
-      let readable = new Stream.Readable({objectMode: true});
+      const readable = new Stream.Readable({objectMode: true});
 
       const xmlContent = [
         `<?xml version="1.0" encoding="UTF-8"?>
@@ -81,10 +81,10 @@ describe('optic-update validateDoc tests', function() {
         uris.push(temp.uri);
       }
 
-      const jsonContent = [{"count": 1, "items": [1]}, {"count": -2, "items": ["2"]}, {
-        "count": 3,
-        "items": {}
-      }, {"count": 4, "items": ["4"]}];
+      const jsonContent = [{'count': 1, 'items': [1]}, {'count': -2, 'items': ['2']}, {
+        'count': 3,
+        'items': {}
+      }, {'count': 4, 'items': ['4']}];
       for (let i = 0; i < jsonContent.length; i++) {
         const temp = {
           uri: `/test/optic/validateDoc/toValidate${i + 1}.json`,
@@ -143,11 +143,11 @@ describe('optic-update validateDoc tests', function() {
           .validateDoc();
         db.rows.query(plan, options).then(() => {
         }).catch(e => {
-          e.toString().includes("Error: PlanModifyPlan.validateDoc takes a minimum of 2 arguments but received: 0");
+          e.toString().includes('Error: PlanModifyPlan.validateDoc takes a minimum of 2 arguments but received: 0');
           done();
         });
       } catch (e) {
-        e.toString().includes("Error: PlanModifyPlan.validateDoc takes a minimum of 2 arguments but received: 0");
+        e.toString().includes('Error: PlanModifyPlan.validateDoc takes a minimum of 2 arguments but received: 0');
         done();
       }
     });
@@ -159,7 +159,7 @@ describe('optic-update validateDoc tests', function() {
           .validateDoc('doc');
         db.rows.query(plan, options);
       } catch (e) {
-        e.toString().includes("Error: PlanModifyPlan.validateDoc takes a minimum of 2 arguments but received: 1");
+        e.toString().includes('Error: PlanModifyPlan.validateDoc takes a minimum of 2 arguments but received: 1');
         done();
       }
     });
@@ -171,8 +171,8 @@ describe('optic-update validateDoc tests', function() {
           .validateDoc('doc', {kind: 'xmlSchema'});
         db.rows.query(plan, options).then(res => {
           try {
-            res['columns'].length.should.equal(6);
-            res['rows'].length.should.equal(1);
+            res.columns.length.should.equal(6);
+            res.rows.length.should.equal(1);
             done();
           } catch (e) {
             done(e);
@@ -214,21 +214,21 @@ describe('optic-update validateDoc tests', function() {
       try {
         const plan = op
           .fromDocDescriptors([
-            {uri: "/test/optic/validateDoc/toValidate1.xml"},
-            {uri: "/test/optic/validateDoc/toValidate2.xml"},
-            {uri: "/test/optic/validateDoc/toValidate3.xml"},
-            {uri: "/test/optic/validateDoc/toValidate4.xml"}
+            {uri: '/test/optic/validateDoc/toValidate1.xml'},
+            {uri: '/test/optic/validateDoc/toValidate2.xml'},
+            {uri: '/test/optic/validateDoc/toValidate3.xml'},
+            {uri: '/test/optic/validateDoc/toValidate4.xml'}
           ], 'view')
           .joinDocCols(op.docCols('view'), op.viewCol('view', 'uri'))
           .orderBy('uri')
           .validateDoc(op.viewCol('view', 'doc'), {kind: 'xmlSchema', mode: 'strict'})
-          .onError("continue", op.col("myError"))
+          .onError('continue', op.col('myError'))
           .result();
         db.rows.query(plan, options).then(res => {
           try {
             if (serverConfiguration.serverVersion >= 11.2) {
-              res['columns'].length.should.equal(6);
-              res['rows'].length.should.equal(1);
+              res.columns.length.should.equal(6);
+              res.rows.length.should.equal(1);
             } else {
               (res === undefined).should.equal(true);
             }
@@ -247,9 +247,9 @@ describe('optic-update validateDoc tests', function() {
     it('test validateDoc with jsonSchema, schemaUri is required, exception', function(done) {
       try {
         const plan = op.fromDocDescriptors([{uri: '/test/optic/validateDoc/validate1.json'},
-          {uri: "/test/optic/validateDoc/validate2.json"},
-          {uri: "/test/optic/validateDoc/validate3.json"},
-          {uri: "/test/optic/validateDoc/validate4.json"}])
+          {uri: '/test/optic/validateDoc/validate2.json'},
+          {uri: '/test/optic/validateDoc/validate3.json'},
+          {uri: '/test/optic/validateDoc/validate4.json'}])
           .joinDocCols(null, op.col('uri'))
           .orderBy('uri')
           .validateDoc('doc', {kind: 'jsonSchema'});
@@ -269,7 +269,7 @@ describe('optic-update validateDoc tests', function() {
 
     it('test validateDoc validate a valid doc', function(done) {
       try {
-        const plan = op.fromDocDescriptors([{uri: "/test/optic/validateDoc/toValidate4.json"}])
+        const plan = op.fromDocDescriptors([{uri: '/test/optic/validateDoc/toValidate4.json'}])
           .joinDocCols(null, op.col('uri'))
           .orderBy('uri')
           .validateDoc('doc', {kind: 'jsonSchema', schemaUri: '/validation/validateDoc-test.json'});
@@ -291,7 +291,7 @@ describe('optic-update validateDoc tests', function() {
 
     it('test validateDoc with a non existing file', function(done) {
       try {
-        const plan = op.fromDocDescriptors([{uri: "/test/optic/validateDoc/NoExisting.json"}])
+        const plan = op.fromDocDescriptors([{uri: '/test/optic/validateDoc/NoExisting.json'}])
           .joinDocCols(null, op.col('uri'))
           .orderBy('uri')
           .validateDoc('doc', {kind: 'jsonSchema', schemaUri: '/validateDoc-test.json'});
@@ -312,7 +312,7 @@ describe('optic-update validateDoc tests', function() {
 
     it('test validateDoc with a non existing schemaUri', function(done) {
       try {
-        const plan = op.fromDocDescriptors([{uri: "/test/optic/validateDoc/NoExisting.json"}])
+        const plan = op.fromDocDescriptors([{uri: '/test/optic/validateDoc/NoExisting.json'}])
           .joinDocCols(null, op.col('uri'))
           .orderBy('uri')
           .validateDoc('doc', {kind: 'jsonSchema', schemaUri: '/noExisting-test.json'});

@@ -64,7 +64,7 @@ describe('point-in-time with timestamp', function() {
     });
     describe('read', function() {
       it('should set and use timestamp', function(done) {
-        let timestamp = db.createTimestamp();
+        const timestamp = db.createTimestamp();
         valcheck.isNull(timestamp.value).should.equal(true);
         // Read with timestamp set to null
         db.documents.read({
@@ -88,7 +88,7 @@ describe('point-in-time with timestamp', function() {
             return db.documents.read({
               uris: '/documents/point-in-time.json',
               timestamp: timestamp
-            }).result()
+            }).result();
           })
           .then(function(response) {
             valcheck.isString(timestamp.value).should.equal(true);
@@ -100,7 +100,7 @@ describe('point-in-time with timestamp', function() {
     });
     describe('query', function() {
       it('should set and use timestamp', function(done) {
-        let timestamp = db.createTimestamp();
+        const timestamp = db.createTimestamp();
         valcheck.isNull(timestamp.value).should.equal(true);
         // Query with timestamp set to null
         db.documents.query(
@@ -375,9 +375,9 @@ describe('point-in-time with timestamp', function() {
 
   describe('rows', function() {
     const planFromBuilder = p.fromLiterals([
-      {"id": 1, "name": "Master 1", "date": "2015-12-01"},
-      {"id": 2, "name": "Master 2", "date": "2015-12-02"},
-      {"id": 3, "name": "Master 3", "date": "2015-12-03"},
+      {'id': 1, 'name': 'Master 1', 'date': '2015-12-01'},
+      {'id': 2, 'name': 'Master 2', 'date': '2015-12-02'},
+      {'id': 3, 'name': 'Master 3', 'date': '2015-12-03'},
     ])
       .where(p.gt(p.col('id'), 1));
     describe('rows query', function() {
@@ -387,7 +387,7 @@ describe('point-in-time with timestamp', function() {
         return db.rows.query(planFromBuilder, {timestamp: timestamp})
           .then(function(response) {
             valcheck.isNull(timestamp.value).should.equal(false);
-          })
+          });
       });
     });
   });

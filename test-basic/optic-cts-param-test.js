@@ -18,7 +18,7 @@ const valcheck = require('core-util-is');
 const testconfig = require('../etc/test-config.js');
 const marklogic = require('../');
 const testlib = require('../etc/test-lib');
-let serverConfiguration = {};
+const serverConfiguration = {};
 
 const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 const op = marklogic.planBuilder;
@@ -26,7 +26,7 @@ const op = marklogic.planBuilder;
 function assertTrumpetMusiciansRows(response) {
   const rows = response.rows;
   rows.length.should.be.above(0);
-  const uris = rows.map(row => row['uri'].value || row['uri']);
+  const uris = rows.map(row => row.uri.value || row.uri);
   uris.should.containEql('/optic/test/musician1.json');
   uris.should.containEql('/optic/test/musician4.json');
   uris.should.not.containEql('/optic/test/musician2.json');
@@ -34,7 +34,7 @@ function assertTrumpetMusiciansRows(response) {
   rows.forEach(row => {
     row.should.have.property('uri');
     row.should.have.property('doc');
-    const docContent = JSON.stringify(row['doc'].value || row['doc']);
+    const docContent = JSON.stringify(row.doc.value || row.doc);
     docContent.toLowerCase().should.containEql('trumpet');
   });
 }
@@ -42,7 +42,7 @@ function assertTrumpetMusiciansRows(response) {
 function assertAllMusiciansRows(response) {
   const rows = response.rows;
   rows.length.should.be.above(0);
-  const uris = rows.map(row => row['uri'].value || row['uri']);
+  const uris = rows.map(row => row.uri.value || row.uri);
   uris.should.containEql('/optic/test/musician1.json');
   uris.should.containEql('/optic/test/musician2.json');
   uris.should.containEql('/optic/test/musician3.json');

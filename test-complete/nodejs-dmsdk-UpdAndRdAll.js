@@ -45,9 +45,9 @@ class MLQASnapshotTransform extends stream.Transform {
     // Filter what we need and push. We will verify only 900.json piped from ReadAll
     if (chunk.uri === this.docId) {
       //Push transformed content onto the stream with changed key names such as Matched ID and Matched Name
-      let currId = chunk.content.id;
-      let currName = chunk.content.name;
-      let retStr = 'Matched ID:' + currId + ', Matched Name:' + currName;
+      const currId = chunk.content.id;
+      const currName = chunk.content.name;
+      const retStr = 'Matched ID:' + currId + ', Matched Name:' + currName;
       this.push(retStr);
     }
     return setImmediate(callback);
@@ -71,7 +71,7 @@ class MLQAWritableStream extends stream.Writable {
   }
 
   _write(chunk, encoding, callback) {
-    let buffer = (Buffer.isBuffer(chunk)) ?
+    const buffer = (Buffer.isBuffer(chunk)) ?
       chunk :  // already is Buffer use it
       Buffer.from(chunk, encoding);
     memStore[this.key] = Buffer.concat([memStore[this.key], buffer]);

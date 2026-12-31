@@ -14,7 +14,7 @@ const expect = require('chai').expect;
 
 let readable = new Stream.Readable({objectMode: true});
 let uris = [];
-let result = new Set();
+const result = new Set();
 const query = q.where(ctsQb.cts.directoryQuery('/test/dataMovement/requests/queryAll/'));
 
 describe('data movement queryAll', function() {

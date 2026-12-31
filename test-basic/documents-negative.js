@@ -151,7 +151,7 @@ describe('document negative', function() {
     db.documents.write({
       uri: '/test/negative/writeInvalidFormat1.xml',
       contentType: 'application/json',
-      content: {"key": "value"}
+      content: {'key': 'value'}
     }, {
       uri: '/test/negative/writeInvalidFormat2.json',
       contentType: 'application/xml',

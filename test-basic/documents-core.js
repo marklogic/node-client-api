@@ -53,7 +53,7 @@ describe('document content', function() {
           .result(function(documents) {
             valcheck.isUndefined(documents).should.equal(false);
             documents.length.should.equal(1);
-            let document = documents[0];
+            const document = documents[0];
             document.should.have.property('content');
 
             document.content.should.have.property('key1');
@@ -70,7 +70,7 @@ describe('document content', function() {
           .result(function(documents) {
             valcheck.isUndefined(documents).should.equal(false);
             documents.length.should.equal(1);
-            let document = documents[0];
+            const document = documents[0];
             document.should.have.property('content');
             document.content.should.have.property('key1');
             document.content.key1.should.equal('value 1');
@@ -459,7 +459,7 @@ describe('document content', function() {
             } catch (e) {
               done(e);
             }
-          })
+          });
       });
       it('should read as an object stream with content and metadata', function(done) {
         var count = 0;
@@ -485,7 +485,7 @@ describe('document content', function() {
             } catch (e) {
               done(e);
             }
-          })
+          });
       });
       it('should read as an object stream with content only', function(done) {
         var count = 0;
@@ -567,7 +567,7 @@ describe('document content', function() {
             } catch (e) {
               done(e);
             }
-          })
+          });
       });
     });
 

@@ -7,7 +7,7 @@ var fs = require('fs');
 var testconfig = require('../etc/test-config.js');
 var expect = require('chai').expect;
 var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-let gulpConfig = require('../gulpfile.js');
+const gulpConfig = require('../gulpfile.js');
 
 describe('Service caller', function() {
 
@@ -60,11 +60,11 @@ describe('Service caller', function() {
     const endpointDeclaration = JSON.parse(fs.readFileSync('test-basic-proxy/ml-modules/generated/postOfMultipartForDocument/postOfMultipartForDocumentArray1.api',
       {encoding: 'utf8'}));
     const serviceCaller = dbWriter.serviceCaller(serviceDeclaration, [endpointDeclaration]);
-    const params = {param1: [{"root": {"child": "text1"}}, {"root": {"child": "text2"}}]};
+    const params = {param1: [{'root': {'child': 'text1'}}, {'root': {'child': 'text2'}}]};
 
     serviceCaller.call(endpointDeclaration.functionName, params)
       .then(output => {
-        expect(output).to.eql(["text1", 1]);
+        expect(output).to.eql(['text1', 1]);
         done();
       })
       .catch(err => {
@@ -84,7 +84,7 @@ describe('Service caller', function() {
 
     serviceCaller.call(endpointDeclaration.functionName, params)
       .then(output => {
-        expect(output).to.eql(["text1", 1]);
+        expect(output).to.eql(['text1', 1]);
         done();
       })
       .catch(err => {
@@ -102,11 +102,11 @@ describe('Service caller', function() {
       {encoding: 'utf8'}));
     const serviceCaller = dbWriter.serviceCaller(serviceDeclaration, [endpointDeclaration1, endpointDeclaration2]);
     const params1 = {param1: [1.2, 3.4]};
-    const params2 = {param1: [{"root": {"child": "text1"}}, {"root": {"child": "text2"}}]};
+    const params2 = {param1: [{'root': {'child': 'text1'}}, {'root': {'child': 'text2'}}]};
 
     serviceCaller.call(endpointDeclaration1.functionName, params1)
       .then(output => {
-        expect(output).to.eql(["text1", 1]);
+        expect(output).to.eql(['text1', 1]);
         return serviceCaller.call(endpointDeclaration2.functionName, params2);
       })
       .then(output => {

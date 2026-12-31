@@ -90,7 +90,7 @@ describe('temporal document', function() {
     restAdminDB.documents.advanceLsqt('temporalCollection', 60)
       .result(function(response) {
         response.should.have.property('lsqt');
-        var parsed = Date.parse(response['lsqt']);
+        var parsed = Date.parse(response.lsqt);
         valcheck.isNumber(parsed).should.equal(true);
         done();
       })

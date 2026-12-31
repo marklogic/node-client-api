@@ -27,7 +27,7 @@ describe.skip('Temporal protect update test', function() {
   this.timeout(10000);
   var docuri = 'temporalUpdateDoc1.json';
   var expTime = '2026-11-03T19:56:17.681154-07:00';
-  let serverConfiguration = {};
+  const serverConfiguration = {};
 
   before(function(done) {
 

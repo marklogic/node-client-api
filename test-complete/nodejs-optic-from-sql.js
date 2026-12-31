@@ -137,7 +137,7 @@ describe('Nodejs Optic from sql test', function() {
 
   it('TEST 6 - union with select - queryAsStream object', function(done) {
     let count = 0;
-    let str = '';
+    const str = '';
     const chunks = [];
     const output =
       op.fromSQL('SELECT opticFunctionalTest.detail.id, opticFunctionalTest.detail.name FROM opticFunctionalTest.detail ORDER BY opticFunctionalTest.detail.name \

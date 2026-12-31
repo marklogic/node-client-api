@@ -5,10 +5,10 @@
 const should = require('should');
 const testconfig = require('../etc/test-config.js');
 const marklogic = require('../');
-const testlib = require("../etc/test-lib");
+const testlib = require('../etc/test-lib');
 const db = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 const op = marklogic.planBuilder;
-let serverConfiguration = {};
+const serverConfiguration = {};
 const assert = require('assert');
 describe('optic-update fromDocDescriptors tests', function() {
   this.timeout(10000);
@@ -33,11 +33,11 @@ describe('optic-update fromDocDescriptors tests', function() {
 
     it('test with array of objects', function(done) {
       const docsDescriptor = [
-        {uri: '/test/fromDocDescriptors/data1.json', doc: {"desc": "doc1"}},
-        {uri: '/test/fromDocDescriptors/data2.json', doc: {"desc": "doc2"}, collections: ['write']},
+        {uri: '/test/fromDocDescriptors/data1.json', doc: {'desc': 'doc1'}},
+        {uri: '/test/fromDocDescriptors/data2.json', doc: {'desc': 'doc2'}, collections: ['write']},
         {
           uri: '/test/fromDocDescriptors/data3.json',
-          doc: {"desc": "doc3"},
+          doc: {'desc': 'doc3'},
           collections: ['write', 'doc3'],
           metadata: {'operation': 'doc3'}
         }
@@ -46,19 +46,19 @@ describe('optic-update fromDocDescriptors tests', function() {
         try {
           const rows = res.rows;
           (rows[0].collections.value === null).should.be.true;
-          rows[0].doc.value.desc.should.equal("doc1");
+          rows[0].doc.value.desc.should.equal('doc1');
           (rows[0].metadata.value === null).should.be.true;
-          rows[0].uri.value.should.equal("/test/fromDocDescriptors/data1.json");
-          rows[1].collections.value.should.equal("write");
-          rows[1].doc.value.desc.should.equal("doc2");
+          rows[0].uri.value.should.equal('/test/fromDocDescriptors/data1.json');
+          rows[1].collections.value.should.equal('write');
+          rows[1].doc.value.desc.should.equal('doc2');
           (rows[1].metadata.value === null).should.be.true;
-          rows[1].uri.value.should.equal("/test/fromDocDescriptors/data2.json");
-          rows[2].collections.type.should.equal("array");
-          rows[2].collections.value[0].should.equal("write");
-          rows[2].collections.value[1].should.equal("doc3");
-          rows[2].doc.value.desc.should.equal("doc3");
-          rows[2].metadata.value.operation.should.equal("doc3");
-          rows[2].uri.value.should.equal("/test/fromDocDescriptors/data3.json");
+          rows[1].uri.value.should.equal('/test/fromDocDescriptors/data2.json');
+          rows[2].collections.type.should.equal('array');
+          rows[2].collections.value[0].should.equal('write');
+          rows[2].collections.value[1].should.equal('doc3');
+          rows[2].doc.value.desc.should.equal('doc3');
+          rows[2].metadata.value.operation.should.equal('doc3');
+          rows[2].uri.value.should.equal('/test/fromDocDescriptors/data3.json');
           done();
         } catch (e) {
           done(e);
@@ -71,15 +71,15 @@ describe('optic-update fromDocDescriptors tests', function() {
 
     it('test with qualifier', function(done) {
       const docsDescriptor = [
-        {uri: '/test/fromDocDescriptors/data1.json', doc: {"desc": "doc1"}},
-        {uri: '/test/fromDocDescriptors/data2.json', doc: {"desc": "doc2"}}];
+        {uri: '/test/fromDocDescriptors/data1.json', doc: {'desc': 'doc1'}},
+        {uri: '/test/fromDocDescriptors/data2.json', doc: {'desc': 'doc2'}}];
       db.rows.query(op.fromDocDescriptors(docsDescriptor, 'qualifier')).then(res => {
         try {
           const rows = res.rows;
-          rows[0]["qualifier.doc"].value.desc.should.equal("doc1");
-          rows[0]["qualifier.uri"].value.should.equal("/test/fromDocDescriptors/data1.json");
-          rows[1]["qualifier.doc"].value.desc.should.equal("doc2");
-          rows[1]["qualifier.uri"].value.should.equal("/test/fromDocDescriptors/data2.json");
+          rows[0]['qualifier.doc'].value.desc.should.equal('doc1');
+          rows[0]['qualifier.uri'].value.should.equal('/test/fromDocDescriptors/data1.json');
+          rows[1]['qualifier.doc'].value.desc.should.equal('doc2');
+          rows[1]['qualifier.uri'].value.should.equal('/test/fromDocDescriptors/data2.json');
           done();
         } catch (e) {
           done(e);
@@ -91,7 +91,7 @@ describe('optic-update fromDocDescriptors tests', function() {
     });
 
     it('test with uri key with another type instead of string', function(done) {
-      const docsDescriptor = [{uri: 3, doc: {"desc": "test0"}}];
+      const docsDescriptor = [{uri: 3, doc: {'desc': 'test0'}}];
       try {
         db.rows.query(op.fromDocDescriptors(docsDescriptor));
       } catch (e) {
@@ -135,22 +135,22 @@ describe('optic-update fromDocDescriptors tests', function() {
         .catch(error => {
           try {
             assert(error.body.errorResponse.message.toString()
-              .includes('Invalid arguments: fromDocDescriptors - expects an array/sequence or object as input.'))
+              .includes('Invalid arguments: fromDocDescriptors - expects an array/sequence or object as input.'));
             done();
           } catch (error) {
             done(error);
           }
-        })
+        });
     });
 
     it('test with one doc descriptor', function(done) {
-      const docsDescriptor = {uri: '/test/fromDocDescriptors/data1.json', doc: {"desc": "doc1"}};
+      const docsDescriptor = {uri: '/test/fromDocDescriptors/data1.json', doc: {'desc': 'doc1'}};
       try {
         db.rows.query(op.fromDocDescriptors(docsDescriptor)).then(res => {
           try {
             const rows = res.rows;
-            rows[0].doc.value.desc.should.equal("doc1");
-            rows[0].uri.value.should.equal("/test/fromDocDescriptors/data1.json");
+            rows[0].doc.value.desc.should.equal('doc1');
+            rows[0].uri.value.should.equal('/test/fromDocDescriptors/data1.json');
             done();
           } catch (e) {
             done(e);
@@ -164,9 +164,9 @@ describe('optic-update fromDocDescriptors tests', function() {
     });
 
     it('test with wrong type of uri parameter', function(done) {
-      const docsDescriptor = {uri: 3, doc: {"desc": "doc1"}};
+      const docsDescriptor = {uri: 3, doc: {'desc': 'doc1'}};
       try {
-        db.rows.query(op.fromDocDescriptors(docsDescriptor))
+        db.rows.query(op.fromDocDescriptors(docsDescriptor));
       } catch (e) {
         e.toString().includes('Error: doc-descriptor argument at 0 of PlanBuilder.fromDocDescriptors() - uri key has type number instead of \'string\'');
         done();
@@ -174,7 +174,7 @@ describe('optic-update fromDocDescriptors tests', function() {
     });
 
     it('test with wrong type of collections parameter', function(done) {
-      const docsDescriptor = {uri: '/test/fromDocDescriptors/data1.json', doc: {"desc": "doc1"}, collections: 3};
+      const docsDescriptor = {uri: '/test/fromDocDescriptors/data1.json', doc: {'desc': 'doc1'}, collections: 3};
       try {
         db.rows.query(op.fromDocDescriptors(docsDescriptor));
       } catch (e) {
@@ -186,7 +186,7 @@ describe('optic-update fromDocDescriptors tests', function() {
     it('test with wrong type of permissions parameter', function(done) {
       const docsDescriptor = {
         uri: '/test/fromDocDescriptors/data1.json',
-        doc: {"desc": "doc2"},
+        doc: {'desc': 'doc2'},
         collections: ['fromDocDescriptors'],
         permissions: 'asd'
       };
@@ -202,7 +202,7 @@ describe('optic-update fromDocDescriptors tests', function() {
     it('test with wrong type of metadata parameter', function(done) {
       const docsDescriptor = {
         uri: '/test/fromDocDescriptors/data1.json',
-        doc: {"desc": "doc2"},
+        doc: {'desc': 'doc2'},
         collections: ['fromDocDescriptors'],
         permissions: [{'role-name': 'app-user', capabilities: ['read']}],
         metadata: true
@@ -218,7 +218,7 @@ describe('optic-update fromDocDescriptors tests', function() {
     it('test with wrong type of quality parameter', function(done) {
       const docsDescriptor = {
         uri: '/test/fromDocDescriptors/data1.json',
-        doc: {"desc": "doc2"},
+        doc: {'desc': 'doc2'},
         collections: ['fromDocDescriptors'],
         permissions: [{'role-name': 'app-user', capabilities: ['read']}],
         metadata: {'meta': 'value1'},
@@ -236,7 +236,7 @@ describe('optic-update fromDocDescriptors tests', function() {
     it('test with wrong type of temporalCollections parameter', function(done) {
       const docsDescriptor = {
         uri: '/test/fromDocDescriptors/data1.json',
-        doc: {"desc": "doc2"},
+        doc: {'desc': 'doc2'},
         collections: ['fromDocDescriptors'],
         permissions: [{'role-name': 'app-user', capabilities: ['read']}],
         metadata: {'meta': 'value1'},
@@ -253,11 +253,11 @@ describe('optic-update fromDocDescriptors tests', function() {
     });
 
     it('test with doc ', function(done) {
-      const docsDescriptor = {doc: {"key": "doc1"}};
+      const docsDescriptor = {doc: {'key': 'doc1'}};
       db.rows.query(op.fromDocDescriptors(docsDescriptor)).then(res => {
         try {
           const rows = res.rows;
-          rows[0].doc.value.key.should.equal("doc1");
+          rows[0].doc.value.key.should.equal('doc1');
           done();
         } catch (e) {
           done(e);
@@ -270,7 +270,7 @@ describe('optic-update fromDocDescriptors tests', function() {
     it('test with all identifiers', function(done) {
       const docsDescriptor = {
         uri: '/test/fromDocDescriptors/data1.json',
-        doc: {"desc": "doc2"},
+        doc: {'desc': 'doc2'},
         collections: ['fromDocDescriptors'],
         permissions: [{'role-name': 'app-user', capabilities: ['read']}],
         metadata: {'meta': 'value1'},
@@ -279,13 +279,13 @@ describe('optic-update fromDocDescriptors tests', function() {
       db.rows.query(op.fromDocDescriptors(docsDescriptor)).then(res => {
         try {
           const rows = res.rows;
-          rows[0].collections.value.should.equal("fromDocDescriptors");
-          rows[0].doc.value.desc.should.equal("doc2");
-          rows[0].metadata.value.meta.should.equal("value1");
-          rows[0].permissions.value.roleName.should.equal("app-user");
-          rows[0].permissions.value.capability.should.equal("read");
+          rows[0].collections.value.should.equal('fromDocDescriptors');
+          rows[0].doc.value.desc.should.equal('doc2');
+          rows[0].metadata.value.meta.should.equal('value1');
+          rows[0].permissions.value.roleName.should.equal('app-user');
+          rows[0].permissions.value.capability.should.equal('read');
           rows[0].quality.value.should.equal(1);
-          rows[0].uri.value.should.equal("/test/fromDocDescriptors/data1.json");
+          rows[0].uri.value.should.equal('/test/fromDocDescriptors/data1.json');
           done();
         } catch (e) {
           done(e);
@@ -297,7 +297,7 @@ describe('optic-update fromDocDescriptors tests', function() {
     it('test with non-existing doc descriptor identifiers', function(done) {
       const docsDescriptor = {
         uri: '/test/fromDocDescriptors/data1.json',
-        doc: {"desc": "doc2"},
+        doc: {'desc': 'doc2'},
         collections: ['fromDocDescriptors'],
         permissions: [{'role-name': 'app-user', capabilities: ['read']}],
         metadata: {'meta': 'value1'},
@@ -316,7 +316,7 @@ describe('optic-update fromDocDescriptors tests', function() {
     it('test with integer as qualifier, expect an exception', function(done) {
       const docsDescriptor = {
         uri: '/test/fromDocDescriptors/data1.json',
-        doc: {"desc": "doc2"},
+        doc: {'desc': 'doc2'},
       };
       try {
         db.rows.query(op.fromDocDescriptors(docsDescriptor, 1));
@@ -328,9 +328,9 @@ describe('optic-update fromDocDescriptors tests', function() {
 
     it('test with a join of op.fromDocDescriptors and op.fromLiterals', function(done) {
       const docsDescriptor = [
-        {uri: '/test/fromDocDescriptors/data1.json', doc: {"desc": "doc1"}},
-        {uri: '/test/fromDocDescriptors/data2.json', doc: {"desc": "doc2"}},
-        {uri: '/test/fromDocDescriptors/data3.json', doc: {"desc": "doc3"}}];
+        {uri: '/test/fromDocDescriptors/data1.json', doc: {'desc': 'doc1'}},
+        {uri: '/test/fromDocDescriptors/data2.json', doc: {'desc': 'doc2'}},
+        {uri: '/test/fromDocDescriptors/data3.json', doc: {'desc': 'doc3'}}];
       const fromLiterals = [
         {uri: '/test/fromDocDescriptors/data1.json', val: 0},
         {uri: '/test/fromDocDescriptors/data3.json', val: 5}
@@ -354,14 +354,14 @@ describe('optic-update fromDocDescriptors tests', function() {
           try {
             const rows = res.rows;
             rows.length.should.equal(2);
-            rows[0]["left.doc"].value.desc.should.equal("doc1");
-            rows[0]["right.val"].value.should.equal(0);
-            rows[0]["left.uri"].value.should.equal("/test/fromDocDescriptors/data1.json");
-            rows[0]["right.uri"].value.should.equal("/test/fromDocDescriptors/data1.json");
-            rows[1]["left.doc"].value.desc.should.equal("doc3");
-            rows[1]["right.val"].value.should.equal(5);
-            rows[1]["left.uri"].value.should.equal("/test/fromDocDescriptors/data3.json");
-            rows[1]["right.uri"].value.should.equal("/test/fromDocDescriptors/data3.json");
+            rows[0]['left.doc'].value.desc.should.equal('doc1');
+            rows[0]['right.val'].value.should.equal(0);
+            rows[0]['left.uri'].value.should.equal('/test/fromDocDescriptors/data1.json');
+            rows[0]['right.uri'].value.should.equal('/test/fromDocDescriptors/data1.json');
+            rows[1]['left.doc'].value.desc.should.equal('doc3');
+            rows[1]['right.val'].value.should.equal(5);
+            rows[1]['left.uri'].value.should.equal('/test/fromDocDescriptors/data3.json');
+            rows[1]['right.uri'].value.should.equal('/test/fromDocDescriptors/data3.json');
             done();
           } catch (e) {
             done(e);

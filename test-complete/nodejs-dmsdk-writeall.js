@@ -60,7 +60,7 @@ describe('DMSDK writeAll-tests', function() {
 
     var files = fs.readdirSync(dirPath).filter(includeFile);
     files.forEach(file => {
-      let fileStat = fs.statSync(dirPath + '/' + file).isDirectory();
+      const fileStat = fs.statSync(dirPath + '/' + file).isDirectory();
       if (!fileStat) {
         selectFiles.push(file);
       }
@@ -190,9 +190,9 @@ describe('DMSDK writeAll-tests', function() {
     }).
       result(function(response) {
         var res1 = response[0].content['key 5'];
-        var res2 = response[0].content['title'];
-        var res3 = response[0].content['myBool'];
-        var res4 = response[0].content['myInt'];
+        var res2 = response[0].content.title;
+        var res3 = response[0].content.myBool;
+        var res4 = response[0].content.myInt;
         res1.should.equal('value 5');
         res2.should.equal('new title');
         res3.should.equal('true');

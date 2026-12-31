@@ -9,7 +9,7 @@ const marklogic = require('../');
 const p = marklogic.planBuilder;
 
 const pbb = require('./plan-builder-base');
-const testlib = require("../etc/test-lib");
+const testlib = require('../etc/test-lib');
 const execPlan = pbb.execPlan;
 const getResults = pbb.getResults;
 
@@ -40,7 +40,7 @@ describe('view', function() {
         'SELECT id, name, date FROM master WHERE id = 1'
       ]}
     ]}};
-  let serverConfiguration = {};
+  const serverConfiguration = {};
   describe('accessors', function() {
     before(function(done) {
       try {

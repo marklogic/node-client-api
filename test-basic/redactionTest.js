@@ -24,8 +24,8 @@ describe('redact test', function() {
 
     dbReader.rows.query(redactLit)
       .then(function(response) {
-        response['rows'].length.should.equal(1);
-        const rowValue = response['rows'][0];
+        response.rows.length.should.equal(1);
+        const rowValue = response.rows[0];
         const cDefault = rowValue.cDefault.value;
         expect(cDefault).to.match(anyRegex);
 
@@ -47,8 +47,8 @@ describe('redact test', function() {
 
     dbReader.rows.query(redactLit)
       .then(function(response) {
-        response['rows'].length.should.equal(1);
-        const rowValue = response['rows'][0];
+        response.rows.length.should.equal(1);
+        const rowValue = response.rows[0];
         const cDefault = rowValue.cDefault.value;
         expect(cDefault).to.match(anyRegex);
 
@@ -71,8 +71,8 @@ describe('redact test', function() {
 
     dbReader.rows.query(redactLit)
       .then(function(response) {
-        response['rows'].length.should.equal(1);
-        const rowValue = response['rows'][0];
+        response.rows.length.should.equal(1);
+        const rowValue = response.rows[0];
         expect(rowValue.cParsed.value).to.equal('xx/xx/19');
         expect(rowValue.cRandom.value).to.match(/^20\d{2}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+$/);
         done();
@@ -90,8 +90,8 @@ describe('redact test', function() {
 
     dbReader.rows.query(redactLit)
       .then(function(response) {
-        response['rows'].length.should.equal(1);
-        const rowValue = response['rows'][0];
+        response.rows.length.should.equal(1);
+        const rowValue = response.rows[0];
         const cDefault = rowValue.default.value;
         expect(cDefault).to.equal('NAME@DOMAIN');
         expect(rowValue.name.value).to.equal('NAME@thedomain1.com');
@@ -109,8 +109,8 @@ describe('redact test', function() {
       p.rdt.redactIpv4('cChar',  {character: 'x'})]);
     dbReader.rows.query(redactLit)
       .then(function(response) {
-        response['rows'].length.should.equal(1);
-        const rowValue = response['rows'][0];
+        response.rows.length.should.equal(1);
+        const rowValue = response.rows[0];
         const cDefault = rowValue.cDefault.value;
         expect(cDefault).to.equal('###.###.###.###');
         expect(rowValue.cChar.value).to.equal('xxx.xxx.xxx.xxx');
@@ -129,8 +129,8 @@ describe('redact test', function() {
       p.rdt.redactNumber('cDouble',  {type: 'double', min: 2, max: 4})]);
     dbWriter.rows.query(redactLit)
       .then(function(response) {
-        response['rows'].length.should.equal(1);
-        const rowValue = response['rows'][0];
+        response.rows.length.should.equal(1);
+        const rowValue = response.rows[0];
         const cDefault = rowValue.cDefault.value;
         expect(cDefault).to.match(/^\d+$/);
         expect(rowValue.cDouble.value).to.be.greaterThan(1.999999);
@@ -149,8 +149,8 @@ describe('redact test', function() {
 
     dbReader.rows.query(redactLit)
       .then(function(response) {
-        response['rows'].length.should.equal(1);
-        const rowValue = response['rows'][0];
+        response.rows.length.should.equal(1);
+        const rowValue = response.rows[0];
         expect(rowValue.cTarget.value).to.equal('the=g=text');
         done();
       })
@@ -166,8 +166,8 @@ describe('redact test', function() {
       p.rdt.redactUsSsn('random',  {level: 'full-random'})]);
     dbReader.rows.query(redactLit)
       .then(function(response) {
-        response['rows'].length.should.equal(1);
-        const rowValue = response['rows'][0];
+        response.rows.length.should.equal(1);
+        const rowValue = response.rows[0];
         const cDefault = rowValue.default.value;
         expect(cDefault).to.equal('###-##-####');
         expect(rowValue.random.value).to.match(/^\d{3}-\d{2}-\d{4}$/);
@@ -185,8 +185,8 @@ describe('redact test', function() {
       p.rdt.redactUsPhone('random',  {level: 'full-random'})]);
     dbReader.rows.query(redactLit)
       .then(function(response) {
-        response['rows'].length.should.equal(1);
-        const rowValue = response['rows'][0];
+        response.rows.length.should.equal(1);
+        const rowValue = response.rows[0];
         const cDefault = rowValue.default.value;
         expect(cDefault).to.equal('###-###-####');
         expect(rowValue.random.value).to.match(/^\d{3}-\d{3}-\d{4}$/);

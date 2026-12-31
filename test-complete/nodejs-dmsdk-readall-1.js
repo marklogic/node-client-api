@@ -11,14 +11,14 @@ const stream = require('stream');
 const {expect} = require('chai');
 const streamToArray = require('stream-to-array');
 
-let resultUris = [];
-let resulContents = [];
+const resultUris = [];
+const resulContents = [];
 const selectFiles = [];
 var uriStream = new stream.Readable();
 var dbWriter = marklogic.createDatabaseClient(testconfig.dmsdkrestWriterConnection);
 
-let inputJsonUris = [];
-let inputContents = [];
+const inputJsonUris = [];
+const inputContents = [];
 function verifyArrays(arr1, arr2) {
   var isEqual = false;
   if (arr1.length !== arr2.length) {
@@ -68,7 +68,7 @@ describe('readAll-tests-one', function() {
 
     var files = fs.readdirSync(dirPath).filter(includeFile);
     files.forEach(file => {
-      let fileStat = fs.statSync(dirPath + '/' + file).isDirectory();
+      const fileStat = fs.statSync(dirPath + '/' + file).isDirectory();
       if (!fileStat) {
         selectFiles.push(file);
       }

@@ -7,12 +7,12 @@ const testconfig = require('../etc/test-config.js');
 const marklogic = require('../');
 const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 const Stream = require('stream');
-const testlib = require("../etc/test-lib");
+const testlib = require('../etc/test-lib');
 const op = marklogic.planBuilder;
 const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 let removeStream = new Stream.PassThrough({objectMode: true});
 let uris = [];
-let serverConfiguration = {};
+const serverConfiguration = {};
 describe('optic-update remove tests', function() {
   this.timeout(6000);
   before(function(done) {
@@ -32,14 +32,14 @@ describe('optic-update remove tests', function() {
       if (serverConfiguration.serverVersion < 11) {
         this.skip();
       }
-      let readable = new Stream.Readable({objectMode: true});
+      const readable = new Stream.Readable({objectMode: true});
       removeStream = new Stream.PassThrough({objectMode: true});
       uris = [];
       for (let i = 1; i < 4; i++) {
         const temp = {
           uri: '/test/optic/remove/doc' + i + '.xml',
           contentType: 'application/xml',
-          content: "<doc>1</doc>"
+          content: '<doc>1</doc>'
         };
         readable.push(temp);
         removeStream.push(temp.uri);
@@ -59,7 +59,7 @@ describe('optic-update remove tests', function() {
     it('test remove 1 of three documents', function(done) {
       const options = serverConfiguration.serverVersion <= 11.1 ? null : {'update': true};
       try {
-        db.rows.execute(op.fromDocUris("/test/optic/remove/doc1.xml").remove(), options);
+        db.rows.execute(op.fromDocUris('/test/optic/remove/doc1.xml').remove(), options);
         setTimeout(function() {
           verifyOneDocDeleted(done);
         }, 3000);
@@ -71,7 +71,7 @@ describe('optic-update remove tests', function() {
     it('test with uri column specified', function(done) {
       const options = serverConfiguration.serverVersion <= 11.1 ? null : {'update': true};
       try {
-        db.rows.execute(op.fromDocUris("/test/optic/remove/doc1.xml").remove(op.col('uri')), options);
+        db.rows.execute(op.fromDocUris('/test/optic/remove/doc1.xml').remove(op.col('uri')), options);
         setTimeout(function() {
           verifyOneDocDeleted(done);
         }, 3000);
@@ -83,15 +83,15 @@ describe('optic-update remove tests', function() {
     it('test with multiple qualified uri columns', function(done) {
       const options = serverConfiguration.serverVersion <= 11.1 ? null : {'update': true};
       try {
-        const plan = op.fromDocUris(op.cts.documentQuery(op.xs.string("/test/optic/remove/doc1.xml")), "view1")
+        const plan = op.fromDocUris(op.cts.documentQuery(op.xs.string('/test/optic/remove/doc1.xml')), 'view1')
           .joinLeftOuter(
-            op.fromDocUris(op.cts.documentQuery(op.xs.string("/test/optic/remove/doc1.xml")), "view2"),
+            op.fromDocUris(op.cts.documentQuery(op.xs.string('/test/optic/remove/doc1.xml')), 'view2'),
             op.on(
-              op.viewCol("view1", "uri"),
-              op.viewCol("view2", "uri")
+              op.viewCol('view1', 'uri'),
+              op.viewCol('view2', 'uri')
             )
           )
-          .remove(op.viewCol("view1", "uri"));
+          .remove(op.viewCol('view1', 'uri'));
         db.rows.execute(plan, options);
         setTimeout(function() {
           verifyOneDocDeleted(done);
@@ -105,9 +105,9 @@ describe('optic-update remove tests', function() {
       const options = serverConfiguration.serverVersion <= 11.1 ? null : {'update': true};
       try {
         const rows = [{uriNew: '/test/optic/remove/doc1.xml'}];
-        const outputCols = {"column": "uriNew", "type": "string", "nullable": false};
+        const outputCols = {'column': 'uriNew', 'type': 'string', 'nullable': false};
 
-        const planBuilderTemplate = op.fromParam('bindingParam', null, outputCols).remove(op.col("uriNew"));
+        const planBuilderTemplate = op.fromParam('bindingParam', null, outputCols).remove(op.col('uriNew'));
         const temp = {bindingParam: rows};
         db.rows.query(planBuilderTemplate, options, temp).then(res => {
           try {
@@ -127,9 +127,9 @@ describe('optic-update remove tests', function() {
       const options = serverConfiguration.serverVersion <= 11.1 ? null : {'update': true};
       try {
         const rows = [{uri: '/test/optic/remove/doc1.xml'}, {uri: '/test/optic/remove/doc2.xml'}];
-        const outputCols = {"column": "uri", "type": "string", "nullable": false};
+        const outputCols = {'column': 'uri', 'type': 'string', 'nullable': false};
 
-        const planBuilderTemplate = op.fromParam('bindingParam', "myQualifier", outputCols).remove(op.viewCol("myQualifier", "uri"));
+        const planBuilderTemplate = op.fromParam('bindingParam', 'myQualifier', outputCols).remove(op.viewCol('myQualifier', 'uri'));
         const temp = {bindingParam: rows};
         db.rows.query(planBuilderTemplate, options, temp).then(res => {
           try {
@@ -146,7 +146,7 @@ describe('optic-update remove tests', function() {
     });
 
     it('test remove temporal ', function(done) {
-      const uri = "/test/optic/remove/temporalRemove.json";
+      const uri = '/test/optic/remove/temporalRemove.json';
       const tempCollection = 'temporalCollection';
       const options = serverConfiguration.serverVersion <= 11.1 ? null : {'update': true};
       try {
@@ -163,13 +163,13 @@ describe('optic-update remove tests', function() {
           },
         ];
 
-        db.rows.query(op.fromDocDescriptors(docsDescriptor).write(op.docCols(null, ["uri", "doc", "temporalCollection", "permissions"])), options)
+        db.rows.query(op.fromDocDescriptors(docsDescriptor).write(op.docCols(null, ['uri', 'doc', 'temporalCollection', 'permissions'])), options)
           .then(res => {
             checkTemporalDoc(uri, tempCollection, true, done);
           });
         setTimeout(() => {
-          const plan = op.fromDocUris(uri).bind(op.as(op.col("tempColl"), op.xs.string(tempCollection))).remove({
-            temporalCollection: op.col("tempColl"),
+          const plan = op.fromDocUris(uri).bind(op.as(op.col('tempColl'), op.xs.string(tempCollection))).remove({
+            temporalCollection: op.col('tempColl'),
             uri: op.col('uri')
           });
           dbAdmin.rows.query(plan, options)

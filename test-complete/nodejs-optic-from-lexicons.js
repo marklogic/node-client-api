@@ -13,7 +13,7 @@ const testlib = require('../etc/test-lib');
 
 const db = marklogic.createDatabaseClient(connectdef.plan);
 const op = marklogic.planBuilder;
-let serverConfiguration = {};
+const serverConfiguration = {};
 
 describe('Nodejs Optic from lexicons test', function() {
   this.timeout(6000);
@@ -356,7 +356,7 @@ describe('Nodejs Optic from lexicons test', function() {
 
   it('TEST 10 - join inner with joinInnerDoc - with queryAsStream', function(done) {
     let count = 0;
-    let str = '';
+    const str = '';
     const chunks = [];
     const plan1 =
       op.fromLexicons(

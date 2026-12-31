@@ -6,11 +6,11 @@
 
 const assert = require('assert');
 const testlib = require('../etc/test-lib');
-let serverConfiguration = {};
+const serverConfiguration = {};
 const vectorUtil = require('../lib/vector-util');
-const pbb = require("./plan-builder-base");
-const marklogic = require("../lib/marklogic");
-const testconfig = require("../etc/test-config");
+const pbb = require('./plan-builder-base');
+const marklogic = require('../lib/marklogic');
+const testconfig = require('../etc/test-config');
 const vector = [3.14, 1.59, 2.65];
 const delta = 0.0001;
 const p = marklogic.planBuilder;
@@ -62,14 +62,14 @@ describe('tests for vector-util', function() {
 
   it('should encode using server-side vector function and decode using client side', function(done) {
     const vec1 = [0.002];
-    testPlan([""], p.vec.base64Encode(p.vec.subvector(p.vec.vector(vec1), 0)))
+    testPlan([''], p.vec.base64Encode(p.vec.subvector(p.vec.vector(vec1), 0)))
       .then(function(response) {
         const input = response.rows[0].t.value;
         const decoded = vectorUtil.base64Decode(input);
         assert.strictEqual(input, 'AAAAAAEAAABvEgM7');
         assert(Array.isArray(decoded));
         assert.strictEqual(decoded[0], 0.0020000000949949026);
-        assert(Math.abs(decoded[0] - vec1[0]) < delta, `Value mismatch`);
+        assert(Math.abs(decoded[0] - vec1[0]) < delta, 'Value mismatch');
         done();
       }).catch(error => done(error));
   });
@@ -81,6 +81,6 @@ describe('tests for vector-util', function() {
     dbWriter.eval(`vec.base64Decode('${input}')`).result(res => {
       assert.strictEqual(res[0].value, vectorString);
       done();
-    }).catch(error => done(error))
+    }).catch(error => done(error));
   });
 });

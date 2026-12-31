@@ -5,7 +5,7 @@ var should = require('should'),
   testconfig = require('../etc/test-config.js'),
   marklogic = require('../'),
   bunyan = require('bunyan'),
-  intercept = require("intercept-stdout");
+  intercept = require('intercept-stdout');
 
 var dbDefault = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 var dbBunyan  = marklogic.createDatabaseClient(testconfig.restWriterConnection);

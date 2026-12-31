@@ -3,13 +3,13 @@
 */
 'use strict';
 const marklogic = require('../');
-let p = marklogic.planBuilder;
+const p = marklogic.planBuilder;
 
 var testconfig = require('../etc/test-config.js');
 var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-const testlib = require("../etc/test-lib");
-let uris = ['/test/patch-builder.xml', '/test/optic/patchBuilder.json'];
-let serverConfiguration = {};
+const testlib = require('../etc/test-lib');
+const uris = ['/test/patch-builder.xml', '/test/optic/patchBuilder.json'];
+const serverConfiguration = {};
 var assert = require('assert');
 describe('optic patchBuilder tests', function() {
   this.timeout(5000);
@@ -31,7 +31,7 @@ describe('optic patchBuilder tests', function() {
 
     before(function(done) {
 
-      let doc =  {
+      const doc =  {
         uri: uris[0],
         contentType: 'application/xml',
         content: '<?xml version="1.0" encoding="UTF-8"?>\n' +
@@ -101,7 +101,7 @@ describe('optic patchBuilder tests', function() {
       dbWriter.rows.query(plan)
         .then(function(response) {
           assert(response.rows[0].doc.value.toString().includes('<!--Adding xmlComment-->\n' +
-                        '<Citation Status="Completed">'), "xmlComment was not inserted");
+                        '<Citation Status="Completed">'), 'xmlComment was not inserted');
           done();
         })
         .catch(err => done(err));
@@ -116,7 +116,7 @@ describe('optic patchBuilder tests', function() {
       dbWriter.rows.query(plan)
         .then(function(response) {
           assert(response.rows[0].doc.value.toString().includes('</Citation><!--Adding xmlComment-->'),
-            "xmlComment was not inserted");
+            'xmlComment was not inserted');
           done();
         })
         .catch(err => done(err));
@@ -132,7 +132,7 @@ describe('optic patchBuilder tests', function() {
       dbWriter.rows.query(plan)
         .then(function(response) {
           assert(response.rows[0].doc.value.toString().includes('<!--Adding insertChild xmlComment--></Article>'),
-            "xmlComment was not inserted");
+            'xmlComment was not inserted');
           done();
         })
         .catch(err => done(err));
@@ -147,7 +147,7 @@ describe('optic patchBuilder tests', function() {
         );
       dbWriter.rows.query(plan)
         .then(function(response) {
-          assert(response.rows[0].doc.value.person.address === '123', "Address was not added");
+          assert(response.rows[0].doc.value.person.address === '123', 'Address was not added');
           done();
         })
         .catch(err => done(err));
@@ -163,7 +163,7 @@ describe('optic patchBuilder tests', function() {
       dbWriter.rows.query(plan)
         .then(function(response) {
           assert(response.rows[0].doc.value.person.toString().indexOf('firstName') === -1,
-            "firstName element was not deleted");
+            'firstName element was not deleted');
           done();
         })
         .catch(err => done(err));
@@ -209,15 +209,15 @@ describe('optic patchBuilder tests', function() {
         );
       dbWriter.rows.query(plan)
         .then(function(response) {
-          assert(response.rows[0].doc.value.person.lastName === 'newLastName', "lastName was not updated.");
+          assert(response.rows[0].doc.value.person.lastName === 'newLastName', 'lastName was not updated.');
           done();
         })
         .catch(err => done(err));
     });
 
     it('should work with two different instances of PlanBuilder', function(done) {
-      let planBuilder1 = marklogic.planBuilder;
-      let planBuilder2 = marklogic.planBuilder;
+      const planBuilder1 = marklogic.planBuilder;
+      const planBuilder2 = marklogic.planBuilder;
       const plan = planBuilder1.fromDocUris(p.cts.documentQuery(uris[0]))
         .joinDocCols(null, planBuilder1.fragmentIdCol('fragmentId'))
         .patch(planBuilder1.col('doc'),
@@ -246,12 +246,12 @@ describe('optic patchBuilder tests', function() {
             .replaceValue('person/lastName', 'newLastName')
             .replaceValue('person/lastName', 'newLastName-2')
         )
-        .onError("continue", p.col("Error"));
+        .onError('continue', p.col('Error'));
       dbWriter.rows.query(plan)
         .then(function(response) {
-          assert(response.rows[0].doc.value.person.lastName === 'lastname-1', "lastName was updated.");
+          assert(response.rows[0].doc.value.person.lastName === 'lastname-1', 'lastName was updated.');
           assert(response.rows[0].Error.value.name === 'XDMP-CONFLICTINGUPDATES',
-            "should receive error column with value as XDMP-CONFLICTINGUPDATES");
+            'should receive error column with value as XDMP-CONFLICTINGUPDATES');
           done();
         })
         .catch(err => done(err));

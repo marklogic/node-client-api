@@ -11,9 +11,9 @@ const Stream = require('stream');
 const fs = require('fs');
 
 let transformStream = new Stream.PassThrough({objectMode: true});
-let uris = [];
-let transformName = 'WriteBatcherTest_transform';
-let transformPath = './test-basic/data/transformAll_transform.js';
+const uris = [];
+const transformName = 'WriteBatcherTest_transform';
+const transformPath = './test-basic/data/transformAll_transform.js';
 const ctsQb = marklogic.ctsQueryBuilder;
 const q = marklogic.queryBuilder;
 const query = q.where(ctsQb.cts.directoryQuery('/test/dataMovement/requests/transformAll/'));
@@ -29,7 +29,7 @@ describe('data movement transformAll - nodejs-dmsdk-queryToTransformAll', functi
   });
 
   beforeEach(async function() {
-    let readable = new Stream.Readable({objectMode: true});
+    const readable = new Stream.Readable({objectMode: true});
     transformStream = new Stream.PassThrough({objectMode: true});
     for (let i = 0; i < 100; i++) {
       const temp = {
@@ -141,7 +141,7 @@ describe('data movement transformAll - nodejs-dmsdk-queryToTransformAll', functi
         onError: (error) => {
           reject(error);
         }
-      })
+      });
     });
 
     summary.docsTransformedSuccessfully.should.be.equal(100);

@@ -148,8 +148,8 @@ describe('document query', function() {
         search: {
           query: {
             queries: [{
-              "directory-query": {
-                uri: ["/test/query/matchDir/"]
+              'directory-query': {
+                uri: ['/test/query/matchDir/']
               }
             }]
           },
@@ -528,7 +528,7 @@ describe('document query', function() {
       }).stream('object')
         .on('data', chunk => {
           should.fail(JSON.stringify(chunk), [],
-            "unauthorized users should not be able to read files.");
+            'unauthorized users should not be able to read files.');
         })
         .on('error', error => {
           flag = true;

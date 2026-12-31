@@ -13,7 +13,7 @@ const testlib = require('../etc/test-lib');
 
 const db = marklogic.createDatabaseClient(connectdef.plan);
 const op = marklogic.planBuilder;
-let serverConfiguration = {};
+const serverConfiguration = {};
 
 describe('Nodejs Optic from sparql test', function() {
   this.timeout(6000);
@@ -134,7 +134,7 @@ describe('Nodejs Optic from sparql test', function() {
 
   it('TEST 6 - sparql aggregate on count distinct - queryAsStream object', function(done) {
     let count = 0;
-    let str = '';
+    const str = '';
     const chunks = [];
     const output =
       op.fromSPARQL('PREFIX demov: <http://demo/verb#> \

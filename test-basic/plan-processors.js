@@ -98,10 +98,10 @@ describe('processor', function() {
           let valPos = 0;
           for (let i = 0; i < 2; i++) {
             switch (output[0][i].name) {
-            case "id":
+            case 'id':
               idPos = i;
               break;
-            case "val":
+            case 'val':
               valPos = i;
               break;
             default:
@@ -165,13 +165,13 @@ describe('processor', function() {
           let secondsPos = -1;
           for (let i = 0; i < 3; i++) {
             switch (output[0][i].name) {
-            case "id":
+            case 'id':
               idPos = i;
               break;
-            case "val":
+            case 'val':
               valPos = i;
               break;
-            case "seconds":
+            case 'seconds':
               secondsPos = i;
               break;
             default:

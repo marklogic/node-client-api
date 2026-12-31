@@ -13,7 +13,7 @@ const testlib = require('../etc/test-lib');
 
 const db = marklogic.createDatabaseClient(connectdef.plan);
 const op = marklogic.planBuilder;
-let serverConfiguration = {};
+const serverConfiguration = {};
 describe('Nodejs Optic from views test', function() {
   this.timeout(6000);
   before(function(done) {

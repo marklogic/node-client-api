@@ -37,7 +37,7 @@ describe('Transaction with state test', function() {
       })
       .then(function(response) {
         //console.log(JSON.stringify(response, null, 2));
-        response['transaction-status']['host']['host-id'].should.equal(hostId);
+        response['transaction-status'].host['host-id'].should.equal(hostId);
         response['transaction-status']['transaction-id'].should.equal(tid);
         parseInt(response['transaction-status']['time-limit']).should.be.above(27);
         return db.transactions.rollback(tid).result();
@@ -71,7 +71,7 @@ describe('Transaction with state test', function() {
       })
       .then(function(response) {
         //console.log(JSON.stringify(response, null, 2));
-        response['transaction-status']['host']['host-id'].should.equal(hostId);
+        response['transaction-status'].host['host-id'].should.equal(hostId);
         response['transaction-status']['transaction-name'].should.equal('stateTransaction2');
         response['transaction-status']['time-limit'].should.equal('60');
         return db.transactions.commit(tid2).result();

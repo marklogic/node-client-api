@@ -21,7 +21,7 @@ const modDb = marklogic.createDatabaseClient({
 });
 
 describe('call an endpoint proxy', function() {
-  const serviceDecl = {"endpointDirectory": "/ds/test/nodejs/basic/"};
+  const serviceDecl = {'endpointDirectory': '/ds/test/nodejs/basic/'};
   const basicPerms = [
     {'role-name': 'rest-reader', capabilities: ['read']},
     {'role-name': 'rest-writer', capabilities: ['read', 'update']}
@@ -31,63 +31,63 @@ describe('call an endpoint proxy', function() {
     {'role-name': 'rest-writer', capabilities: ['execute', 'read', 'update']}
   ];
   const multiNodeInputMultiOutputDecl = {
-    "functionName": "multiNodeInputMultiOutput",
-    "params": [{
-      "name": "input",
-      "datatype": "jsonDocument",
-      "multiple": true,
-      "nullable": true
+    'functionName': 'multiNodeInputMultiOutput',
+    'params': [{
+      'name': 'input',
+      'datatype': 'jsonDocument',
+      'multiple': true,
+      'nullable': true
     }],
-    "return": {
-      "datatype": "jsonDocument",
-      "multiple": true,
-      "nullable": true
+    'return': {
+      'datatype': 'jsonDocument',
+      'multiple': true,
+      'nullable': true
     }
   };
   const multiAtomicInputMultiOutputDecl = {
-    "functionName": "multiAtomicInputMultiOutput",
-    "params": [{
-      "name": "input",
-      "datatype": "string",
-      "multiple": true,
-      "nullable": true
+    'functionName': 'multiAtomicInputMultiOutput',
+    'params': [{
+      'name': 'input',
+      'datatype': 'string',
+      'multiple': true,
+      'nullable': true
     }],
-    "return": {
-      "datatype": "string",
-      "multiple": true,
-      "nullable": true
+    'return': {
+      'datatype': 'string',
+      'multiple': true,
+      'nullable': true
     }
   };
   const singleNodeInputSingleOutputDecl = {
-    "functionName": "singleNodeInputSingleOutput",
-    "params": [{
-      "name": "input",
-      "datatype": "jsonDocument",
-      "multiple": false,
-      "nullable": true
+    'functionName': 'singleNodeInputSingleOutput',
+    'params': [{
+      'name': 'input',
+      'datatype': 'jsonDocument',
+      'multiple': false,
+      'nullable': true
     }],
-    "return": {
-      "datatype": "jsonDocument",
-      "multiple": false,
-      "nullable": true
+    'return': {
+      'datatype': 'jsonDocument',
+      'multiple': false,
+      'nullable': true
     }
   };
   const singleAtomicInputSingleOutputDecl = {
-    "functionName": "singleAtomicInputSingleOutput",
-    "params": [{
-      "name": "input",
-      "datatype": "int",
-      "multiple": false,
-      "nullable": true
+    'functionName': 'singleAtomicInputSingleOutput',
+    'params': [{
+      'name': 'input',
+      'datatype': 'int',
+      'multiple': false,
+      'nullable': true
     }],
-    "return": {
-      "datatype": "int",
-      "multiple": false,
-      "nullable": true
+    'return': {
+      'datatype': 'int',
+      'multiple': false,
+      'nullable': true
     }
   };
   const emptyInputEmptyOutputDecl = {
-    "functionName": "emptyAtomicInputEmptyOutput"
+    'functionName': 'emptyAtomicInputEmptyOutput'
   };
   const multiNodeInputMultiOutputAPIUri     = serviceDecl.endpointDirectory + multiNodeInputMultiOutputDecl.functionName + '.api';
   const multiAtomicInputMultiOutputAPIUri   = serviceDecl.endpointDirectory + multiAtomicInputMultiOutputDecl.functionName + '.api';

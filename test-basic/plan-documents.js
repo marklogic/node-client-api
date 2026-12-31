@@ -43,24 +43,24 @@ describe('documents', function() {
       execPlan(
         p.fromLiterals([
 
-          {"r": 1, "c1": "a", "c2": 1, "c3": "m"},
-          {"r": 2, "c1": "b", "c2": 1},
-          {"r": 3, "c1": "a", "c3": "n"},
-          {"r": 4, "c2": 3, "c3": 0},
-          {"r": 5, "c1": "b"},
-          {"r": 6, "c2": 5},
-          {"r": 7, "c3": "p"},
-          {"r": 8, "c1": "b", "c2": 1, "c3": "q"}
+          {'r': 1, 'c1': 'a', 'c2': 1, 'c3': 'm'},
+          {'r': 2, 'c1': 'b', 'c2': 1},
+          {'r': 3, 'c1': 'a', 'c3': 'n'},
+          {'r': 4, 'c2': 3, 'c3': 0},
+          {'r': 5, 'c1': 'b'},
+          {'r': 6, 'c2': 5},
+          {'r': 7, 'c3': 'p'},
+          {'r': 8, 'c1': 'b', 'c2': 1, 'c3': 'q'}
 
         ])
           .groupToArrays(
-            p.bucketGroup("rBucket", p.col("r"), [2, 4]),
-            p.count("numRows")
+            p.bucketGroup('rBucket', p.col('r'), [2, 4]),
+            p.count('numRows')
           )
       )
         .then(function(response) {
           const output = getResults(response);
-          should(output[0]['rBucket']['value'].length).equal(3);
+          should(output[0].rBucket.value.length).equal(3);
           done();
         })
         .catch(done);
@@ -69,24 +69,24 @@ describe('documents', function() {
       execPlan(
         p.fromLiterals([
 
-          {"r": 1, "c1": "a", "c2": 1, "c3": "m"},
-          {"r": 2, "c1": "b", "c2": 1},
-          {"r": 3, "c1": "a", "c3": "n"},
-          {"r": 4, "c2": 3, "c3": 0},
-          {"r": 5, "c1": "b"},
-          {"r": 6, "c2": 5},
-          {"r": 7, "c3": "p"},
-          {"r": 8, "c1": "b", "c2": 1, "c3": "q"}
+          {'r': 1, 'c1': 'a', 'c2': 1, 'c3': 'm'},
+          {'r': 2, 'c1': 'b', 'c2': 1},
+          {'r': 3, 'c1': 'a', 'c3': 'n'},
+          {'r': 4, 'c2': 3, 'c3': 0},
+          {'r': 5, 'c1': 'b'},
+          {'r': 6, 'c2': 5},
+          {'r': 7, 'c3': 'p'},
+          {'r': 8, 'c1': 'b', 'c2': 1, 'c3': 'q'}
 
         ])
           .groupToArrays(
-            p.bucketGroup("rBucket", p.col("r"), [0, 7]),
-            p.count("numRows")
+            p.bucketGroup('rBucket', p.col('r'), [0, 7]),
+            p.count('numRows')
           )
       )
         .then(function(response) {
           const output = getResults(response);
-          should(output[0]['rBucket']['value'].length).equal(2);
+          should(output[0].rBucket.value.length).equal(2);
           done();
         })
         .catch(done);

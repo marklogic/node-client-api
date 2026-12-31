@@ -10,8 +10,8 @@ const restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnectio
 const Stream = require('stream');
 let readable = new Stream.Readable({objectMode: true});
 let uris = [];
-let should = require('should');
-let fs = require('fs');
+const should = require('should');
+const fs = require('fs');
 
 describe('data movement writeAll', function() {
   this.timeout(20000);
@@ -218,7 +218,7 @@ describe('data movement writeAll', function() {
 
   it('should writeAll documents with defaultMetadata', function(done) {
 
-    let defaultMetadataUris = [];
+    const defaultMetadataUris = [];
     readable = new Stream.Readable({objectMode: true});
     for (let i = 0; i < 400; i++) {
       const temp = {
@@ -251,8 +251,8 @@ describe('data movement writeAll', function() {
   });
 
   it('should writeAll documents with transform', function(done) {
-    let xqyTransformName = 'flagParam';
-    let xqyTransformPath = './test-basic/data/flagTransform.xqy';
+    const xqyTransformName = 'flagParam';
+    const xqyTransformPath = './test-basic/data/flagTransform.xqy';
     restAdminDB.config.transforms.write(xqyTransformName, 'xquery', fs.createReadStream(xqyTransformPath))
       .result(function(response) {
         dbWriter.documents.writeAll(readable, {
@@ -281,7 +281,7 @@ function readDocsWithMetadata(defaultMetadataUris, done) {
     .result(function(documents) {
       documents.length.should.equal(400);
       for (let i = 0; i < documents.length; i++) {
-        let document = documents[i];
+        const document = documents[i];
 
         document.should.have.property('metadataValues');
         document.metadataValues.metadataKey1.should.equal('metadataValue 1');

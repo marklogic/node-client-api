@@ -9,7 +9,7 @@ const p = marklogic.planBuilder;
 const pbb = require('./plan-builder-base');
 const assert = require('assert');
 const testlib = require('../etc/test-lib');
-let serverConfiguration = {};
+const serverConfiguration = {};
 const execPlan = pbb.execPlan;
 
 describe('tests for annTopK', function() {
@@ -44,7 +44,7 @@ describe('tests for annTopK', function() {
     const response = await execPlan(p
       .fromView('vectors', 'persons', '')
       .annTopK(10, p.col('embedding'), p.vec.vector([1.1, 2.2, 3.3]), p.col('distance'),
-        ['onlyIndex', "maxDistance=0.15", "searchFactor=1.0"])
+        ['onlyIndex', 'maxDistance=0.15', 'searchFactor=1.0'])
       .orderBy(p.col('name'))
     );
     verifyResults(response.rows);
@@ -52,8 +52,8 @@ describe('tests for annTopK', function() {
 
   it('annTopK with PlanAnnTopKOptions as a map', async function() {
     const planAnnTopKOptionsMap = new Map();
-    planAnnTopKOptionsMap.set("maxDistance", 0.158454656600952);
-    planAnnTopKOptionsMap.set("searchFactor", 10.0);
+    planAnnTopKOptionsMap.set('maxDistance', 0.158454656600952);
+    planAnnTopKOptionsMap.set('searchFactor', 10.0);
     const response = await execPlan(p
       .fromView('vectors', 'persons', '')
       .annTopK(10, p.col('embedding'), p.vec.vector([1.1, 2.2, 3.3]), p.col('distance'),

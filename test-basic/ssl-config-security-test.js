@@ -11,36 +11,36 @@
  *      (self-signed-ca.pem exists).  Tests are skipped with a clear message otherwise.
  */
 
-"use strict";
+'use strict';
 
-var fs   = require("fs");
-var path = require("path");
-var should = require("should");
-var marklogic = require("../");
-var testlib = require("../etc/test-lib");
+var fs   = require('fs');
+var path = require('path');
+var should = require('should');
+var marklogic = require('../');
+var testlib = require('../etc/test-lib');
 
 // Path where generateAndInstallSslCertificate writes the CA PEM after mlDeploy
-var CA_PATH    = path.join(__dirname, "../test-app/src/main/ml-config/self-signed-ca.pem");
+var CA_PATH    = path.join(__dirname, '../test-app/src/main/ml-config/self-signed-ca.pem');
 var caDeployed = fs.existsSync(CA_PATH);
 
 // All three test-config files that previously contained rejectUnauthorized: false
 var configs = [
-  {label: "test-config.js",        module: require("../etc/test-config.js")},
-  {label: "test-config-qa-ssl.js", module: require("../etc/test-config-qa-ssl.js")},
-  {label: "test-config-qa.js",     module: require("../etc/test-config-qa.js")}
+  {label: 'test-config.js',        module: require('../etc/test-config.js')},
+  {label: 'test-config-qa-ssl.js', module: require('../etc/test-config-qa-ssl.js')},
+  {label: 'test-config-qa.js',     module: require('../etc/test-config-qa.js')}
 ];
 var mainTestConfig = configs[0].module;
 
 // SSL-enabled connection objects expected in each config
 var sslConnectionKeys = {
-  "test-config.js": ["restSslConnection", "restConnectionForTls"],
-  "test-config-qa-ssl.js": ["restSslConnection"],
-  "test-config-qa.js": ["restSslConnection"]
+  'test-config.js': ['restSslConnection', 'restConnectionForTls'],
+  'test-config-qa-ssl.js': ['restSslConnection'],
+  'test-config-qa.js': ['restSslConnection']
 };
 
 // Non-SSL connections that previously carried the stray property
 var nonSslConnectionKeys = {
-  "test-config.js": ["testConnection", "tdeConnection"]
+  'test-config.js': ['testConnection', 'tdeConnection']
 };
 
 function looksLikeTlsVerifyError(message) {
@@ -50,7 +50,7 @@ function looksLikeTlsVerifyError(message) {
   return /self signed|unable to verify|certificate verify failed|DEPTH_ZERO_SELF_SIGNED_CERT|SELF_SIGNED_CERT_IN_CHAIN|UNABLE_TO_VERIFY_LEAF_SIGNATURE|SSL routines/i.test(message);
 }
 
-describe("SSL connection config security guard", function() {
+describe('SSL connection config security guard', function() {
 
   configs.forEach(function(cfgEntry) {
     var label = cfgEntry.label;
@@ -62,66 +62,66 @@ describe("SSL connection config security guard", function() {
       sslKeys.forEach(function(key) {
 
         // Tier 1: always enforce -- no MarkLogic needed
-        it(key + " must not set rejectUnauthorized: false", function() {
+        it(key + ' must not set rejectUnauthorized: false', function() {
           var conn = cfg[key];
-          should.exist(conn, key + " should exist in " + label);
+          should.exist(conn, key + ' should exist in ' + label);
           should(conn.rejectUnauthorized).not.equal(false,
-            key + ".rejectUnauthorized must not be false -- use a ca bundle instead");
+            key + '.rejectUnauthorized must not be false -- use a ca bundle instead');
         });
 
         // Tier 2: CA presence -- only meaningful after mlDeploy has run
-        it(key + " must provide a ca certificate Buffer (requires mlDeploy)", function() {
+        it(key + ' must provide a ca certificate Buffer (requires mlDeploy)', function() {
           if (!caDeployed) {
             return this.skip(
-              "self-signed-ca.pem not found -- run gradle mlDeploy first to " +
-                            "extract the CA certificate from MarkLogic");
+              'self-signed-ca.pem not found -- run gradle mlDeploy first to ' +
+                            'extract the CA certificate from MarkLogic');
           }
           var conn = cfg[key];
-          should.exist(conn, key + " should exist in " + label);
+          should.exist(conn, key + ' should exist in ' + label);
           should.exist(conn.ca,
-            key + ".ca must be set -- self-signed-ca.pem exists but ca is undefined");
+            key + '.ca must be set -- self-signed-ca.pem exists but ca is undefined');
           Buffer.isBuffer(conn.ca).should.be.true(
-            key + ".ca should be a Buffer loaded from the PEM file");
-          conn.ca.length.should.be.greaterThan(0, key + ".ca buffer must not be empty");
-          conn.ca.toString("utf8").should.containEql("-----BEGIN CERTIFICATE-----");
+            key + '.ca should be a Buffer loaded from the PEM file');
+          conn.ca.length.should.be.greaterThan(0, key + '.ca buffer must not be empty');
+          conn.ca.toString('utf8').should.containEql('-----BEGIN CERTIFICATE-----');
         });
       });
 
       // Non-SSL connections must not carry the stray property
       var nonSslKeys = nonSslConnectionKeys[label] || [];
       nonSslKeys.forEach(function(key) {
-        it(key + " (non-SSL) must not set rejectUnauthorized: false", function() {
+        it(key + ' (non-SSL) must not set rejectUnauthorized: false', function() {
           var conn = cfg[key];
-          should.exist(conn, key + " should exist in " + label);
+          should.exist(conn, key + ' should exist in ' + label);
           should(conn.rejectUnauthorized).not.equal(false,
-            key + ".rejectUnauthorized: false has no effect on non-SSL connections -- remove it");
+            key + '.rejectUnauthorized: false has no effect on non-SSL connections -- remove it');
         });
       });
     });
   });
 
   // CA file sanity check -- skipped pre-deploy, validates post-deploy
-  describe("self-signed-ca.pem (generated by generateAndInstallSslCertificate task)", function() {
+  describe('self-signed-ca.pem (generated by generateAndInstallSslCertificate task)', function() {
 
-    it("CA file exists at the well-known path after mlDeploy", function() {
+    it('CA file exists at the well-known path after mlDeploy', function() {
       if (!caDeployed) {
-        return this.skip("Run gradle mlDeploy to generate self-signed-ca.pem");
+        return this.skip('Run gradle mlDeploy to generate self-signed-ca.pem');
       }
-      fs.existsSync(CA_PATH).should.be.true("CA file not found at " + CA_PATH);
+      fs.existsSync(CA_PATH).should.be.true('CA file not found at ' + CA_PATH);
     });
 
-    it("CA file contains a valid PEM certificate", function() {
+    it('CA file contains a valid PEM certificate', function() {
       if (!caDeployed) {
-        return this.skip("Run gradle mlDeploy to generate self-signed-ca.pem");
+        return this.skip('Run gradle mlDeploy to generate self-signed-ca.pem');
       }
-      var content = fs.readFileSync(CA_PATH, "utf8");
-      content.should.containEql("-----BEGIN CERTIFICATE-----");
-      content.should.containEql("-----END CERTIFICATE-----");
+      var content = fs.readFileSync(CA_PATH, 'utf8');
+      content.should.containEql('-----BEGIN CERTIFICATE-----');
+      content.should.containEql('-----END CERTIFICATE-----');
     });
   });
 
   // Live-server integration check: verification must fail when CA is not provided.
-  describe("SSL certificate enforcement (negative)", function() {
+  describe('SSL certificate enforcement (negative)', function() {
     this.timeout(15000);
 
     var serverConfiguration = {};
@@ -133,13 +133,13 @@ describe("SSL connection config security guard", function() {
       }, 3000);
     });
 
-    it("fails TLS handshake when CA is intentionally omitted", function(done) {
+    it('fails TLS handshake when CA is intentionally omitted', function(done) {
       if (serverConfiguration.serverVersion < 12) {
         return this.skip();
       }
       if (!caDeployed || !mainTestConfig.restConnectionForTls || !Buffer.isBuffer(mainTestConfig.restConnectionForTls.ca)) {
         return this.skip(
-          "CA not deployed/loaded -- run gradle mlDeploy first so restConnectionForTls includes a CA before running this integration check");
+          'CA not deployed/loaded -- run gradle mlDeploy first so restConnectionForTls includes a CA before running this integration check');
       }
 
       // Clone the known-good TLS connection and intentionally remove CA trust.
@@ -147,15 +147,15 @@ describe("SSL connection config security guard", function() {
       delete insecureConn.ca;
       var dbNoCa = marklogic.createDatabaseClient(insecureConn);
 
-      dbNoCa.documents.read({uris: "/does-not-matter-for-tls-check.json"})
+      dbNoCa.documents.read({uris: '/does-not-matter-for-tls-check.json'})
         .result(function() {
-          done(new Error("Expected TLS handshake failure when CA is omitted, but request succeeded"));
+          done(new Error('Expected TLS handshake failure when CA is omitted, but request succeeded'));
         })
         .catch(function(error) {
           should.exist(error);
           should.exist(error.message);
           looksLikeTlsVerifyError(error.message).should.be.true(
-            "Expected TLS/certificate verification failure, got: " + error.message
+            'Expected TLS/certificate verification failure, got: ' + error.message
           );
           done();
         });

@@ -38,7 +38,7 @@ describe('Binary documents test', function() {
 
   it('should write, read using stream, verify and delete the binary content', async function() {
 
-    let readableBinary = new ValueStream(binaryValue);
+    const readableBinary = new ValueStream(binaryValue);
     try {
       const response = await dbWriter.documents.write({
         uri: uri,
@@ -85,7 +85,7 @@ describe('Binary documents test', function() {
       await dbAdmin.documents.remove(uri).result();
 
     } catch (error) {
-      console.error("Error writing document: ", error);
+      console.error('Error writing document: ', error);
       throw error;
     }
   });

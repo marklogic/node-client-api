@@ -19,8 +19,8 @@ var memStore = {};
 var uriStream = new stream.Readable();
 var dbWriter = marklogic.createDatabaseClient(testconfig.dmsdkrestWriterConnection);
 var dbWriterUpd = marklogic.createDatabaseClient(testconfig.dmsdkrestWriterConnection);
-let inputJsonUris = [];
-let inputContents = [];
+const inputJsonUris = [];
+const inputContents = [];
 
 function requireDocumentContent(document) {
   if (document === null || document === undefined ||
@@ -247,12 +247,12 @@ describe('ReadAll with Snapshot and Update doc during read', function() {
                             documents[0] === null || documents[0] === undefined) {
               throw new Error('document read returned no results');
             }
-            for (let key in requireDocumentContent(documents[0])) {
+            for (const key in requireDocumentContent(documents[0])) {
               key.valueOf().should.be.equal('a');
             }
           })
           .then(function(documents) {
-            let inputStream = new stream.PassThrough({objectMode: true});
+            const inputStream = new stream.PassThrough({objectMode: true});
             inputStream.push('/data/dmsdk/upd-readall/1.json');
             inputStream.push(null);
             streamToArray(dbWriter.documents.readAll(inputStream, {
@@ -269,7 +269,7 @@ describe('ReadAll with Snapshot and Update doc during read', function() {
                 return;
               }
               arr.forEach(item => {
-                for (let key in requireDocumentContent(item)) {
+                for (const key in requireDocumentContent(item)) {
                   key.valueOf().should.be.equal('key1');
                 }
               });

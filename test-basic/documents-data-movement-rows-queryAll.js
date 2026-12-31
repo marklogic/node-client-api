@@ -11,7 +11,7 @@ const Stream = require('stream');
 const streamToArray = require('stream-to-array');
 const p = marklogic.planBuilder;
 const fs = require('fs');
-const testlib = require("../etc/test-lib");
+const testlib = require('../etc/test-lib');
 const tdeWriter = marklogic.createDatabaseClient({
   database: 'unittest-nodeapi-modules',
   host: 'localhost',
@@ -21,10 +21,10 @@ const tdeWriter = marklogic.createDatabaseClient({
   authType: 'DIGEST'
 });
 
-let uris = new Set();
+const uris = new Set();
 let result = [];
 const planFromBuilderTemplate = p.fromView('soccer', 'matches', '');
-let serverConfiguration = {};
+const serverConfiguration = {};
 
 describe('data movement rows-queryAll', function() {
   this.timeout(15000);
@@ -239,9 +239,9 @@ function setUp(done) {
     }];
   tdeWriter.documents.write(view)
     .result(function(response) {
-      let readable = new Stream.Readable({objectMode: true});
+      const readable = new Stream.Readable({objectMode: true});
       for (let i = 1; i <= 50;i++) {
-        let temp = {
+        const temp = {
           uri: '/test/dataMovement/requests/exporting-rows/' + i + '.xml',
           contentType: 'application/xml',
           content: '<?xml version="1.0" encoding="UTF-8"?>\n' +

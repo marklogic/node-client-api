@@ -76,7 +76,7 @@ describe('patch-builder', function() {
       p.replace('/the/select', p.multiplyBy(7)),
       {replace: {
         select: '/the/select',
-        content: [{"$value": 7}],
+        content: [{'$value': 7}],
         apply: 'ml.multiply'
       }}
     );
@@ -84,7 +84,7 @@ describe('patch-builder', function() {
       p.replace('/the/select', p.apply('functionName', 'the content')),
       {replace: {
         select: '/the/select',
-        content: [{"$value": "the content"}],
+        content: [{'$value': 'the content'}],
         apply: 'functionName'
       }}
     );
@@ -92,7 +92,7 @@ describe('patch-builder', function() {
       p.replace('/the/select', p.apply('functionName', new Date('2014-09-05T00:00:00.000Z'))),
       {replace: {
         select: '/the/select',
-        content: [{"$value": "2014-09-05T00:00:00.000Z", "$datatype": "xs:datetime"}],
+        content: [{'$value': '2014-09-05T00:00:00.000Z', '$datatype': 'xs:datetime'}],
         apply: 'functionName'
       }}
     );
@@ -100,7 +100,7 @@ describe('patch-builder', function() {
       p.replace('/the/select', p.apply('functionName', p.datatype('long'), '9223372036854775807')),
       {replace: {
         select: '/the/select',
-        content: [{"$value": "9223372036854775807", "$datatype": "xs:long"}],
+        content: [{'$value': '9223372036854775807', '$datatype': 'xs:long'}],
         apply: 'functionName'
       }}
     );
@@ -108,7 +108,7 @@ describe('patch-builder', function() {
       p.replace('/the/select', p.concatBefore('the content')),
       {replace: {
         select: '/the/select',
-        content: [{"$value": "the content"}],
+        content: [{'$value': 'the content'}],
         apply: 'ml.concat-before'
       }}
     );
@@ -167,7 +167,7 @@ describe('patch-builder', function() {
         select: '/the/select',
         context: '/the/context',
         position: 'last-child',
-        content: [{"$value": "the content"}],
+        content: [{'$value': 'the content'}],
         apply: 'functionName'
       }}
     );

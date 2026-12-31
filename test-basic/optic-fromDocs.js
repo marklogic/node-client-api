@@ -14,10 +14,10 @@ const execPlan = pbb.execPlan;
 const getResults = pbb.getResults;
 var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 const Stream = require('stream');
-const testlib = require("../etc/test-lib");
-let result = new Set();
-let uris = [];
-let serverConfiguration = {};
+const testlib = require('../etc/test-lib');
+const result = new Set();
+const uris = [];
+const serverConfiguration = {};
 
 describe('optic-update fromDocs tests', function() {
   // NOTE: op.fromDocs() with op.columnBuilder() is only supported in MarkLogic 12.1.0 and later.
@@ -49,10 +49,10 @@ describe('optic-update fromDocs tests', function() {
           contentType: 'application/json',
           content: {
             artist: {
-              firstName: "Charlie",
-              lastName: "Parker",
+              firstName: 'Charlie',
+              lastName: 'Parker',
               // birthDate is missing - will test default value
-              instrument: "saxophone"
+              instrument: 'saxophone'
               // genre is missing - will test default value
             }
           }
@@ -62,7 +62,7 @@ describe('optic-update fromDocs tests', function() {
           contentType: 'application/json',
           content: {
             product: {
-              name: "Widget",
+              name: 'Widget',
               price: 25.50,
               quantity: 100
             }
@@ -74,9 +74,9 @@ describe('optic-update fromDocs tests', function() {
           collections: ['fromDocs'],
           content: {
             location: {
-              city: "Seattle",
-              point: "47.61, -122.33",
-              description: "Emerald City"
+              city: 'Seattle',
+              point: '47.61, -122.33',
+              description: 'Emerald City'
             }
           }
         },
@@ -88,9 +88,9 @@ describe('optic-update fromDocs tests', function() {
           collections: ['fromDocs'],
           content: {
             location: {
-              city: "Portland",
-              point: "45.52, -122.68",
-              description: "City of Roses"
+              city: 'Portland',
+              point: '45.52, -122.68',
+              description: 'City of Roses'
             }
           }
         },
@@ -100,9 +100,9 @@ describe('optic-update fromDocs tests', function() {
           collections: ['fromDocs'],
           content: {
             location: {
-              city: "San Francisco",
-              point: "37.77, -122.42",
-              description: "City by the Bay"
+              city: 'San Francisco',
+              point: '37.77, -122.42',
+              description: 'City by the Bay'
             }
           }
         },
@@ -112,9 +112,9 @@ describe('optic-update fromDocs tests', function() {
           collections: ['fromDocs'],
           content: {
             location: {
-              city: "New York",
-              point: "40.71, -74.01",
-              description: "The Big Apple"
+              city: 'New York',
+              point: '40.71, -74.01',
+              description: 'The Big Apple'
             }
           }
         },
@@ -124,8 +124,8 @@ describe('optic-update fromDocs tests', function() {
           contentType: 'application/json',
           content: {
             person: {
-              name: "Donald",
-              summary: "Bad Donald",
+              name: 'Donald',
+              summary: 'Bad Donald',
               embedding: [
                 -1.1,
                 -2.2,
@@ -136,7 +136,7 @@ describe('optic-update fromDocs tests', function() {
         }
       ];
 
-      let readable = new Stream.Readable({objectMode: true});
+      const readable = new Stream.Readable({objectMode: true});
       testDocs.forEach(doc => {
         readable.push(doc);
         uris.push(doc.uri);
@@ -167,7 +167,7 @@ describe('optic-update fromDocs tests', function() {
           .addColumn('firstName').xpath('./firstName').type('string')
           .addColumn('dob').xpath('./dob').type('string')
           .addColumn('instrument').xpath('./instrument').type('string'),
-        "MyView"
+        'MyView'
       );
       execPlan(plan).then(function(response) {
         const output = getResults(response);
@@ -190,7 +190,7 @@ describe('optic-update fromDocs tests', function() {
           .addColumn('birthDate').xpath('./birthDate').type('string').default('Unknown')
           .addColumn('instrument').xpath('./instrument').type('string')
           .addColumn('genre').xpath('./genre').type('string').default('Jazz'),
-        "ArtistView"
+        'ArtistView'
       );
       execPlan(plan).then(function(response) {
         const output = getResults(response);
@@ -215,7 +215,7 @@ describe('optic-update fromDocs tests', function() {
           .addColumn('twoToTheThirdPower').nullable(true)
           .expr(op.math.pow(2, 3))
           .type('integer'),
-        "ProductView"
+        'ProductView'
       );
       execPlan(plan).then(function(response) {
         const output = getResults(response);
@@ -243,7 +243,7 @@ describe('optic-update fromDocs tests', function() {
           )
           )
           .type('decimal'),
-        "ProductView"
+        'ProductView'
       );
       execPlan(plan).then(function(response) {
         const output = getResults(response);
@@ -268,7 +268,7 @@ describe('optic-update fromDocs tests', function() {
           .addColumn('city').xpath('./city').type('string')
           .addColumn('location-wgs84').xpath('./point').type('point').coordinateSystem('wgs84')
           .addColumn('description').xpath('./description').type('string'),
-        "LocationView"
+        'LocationView'
       )
         .where(
           op.cts.jsonPropertyGeospatialQuery(
@@ -315,7 +315,7 @@ describe('optic-update fromDocs tests', function() {
               , 4)
           ).type('double')
         ,
-        "PersonView"
+        'PersonView'
       ).where(
         op.lt(
           op.vec.cosineDistance(

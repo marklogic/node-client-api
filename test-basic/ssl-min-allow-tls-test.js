@@ -2,14 +2,14 @@
 * Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
 
-let testconfig = require('../etc/test-config.js');
-let should = require('should');
-let marklogic = require('../');
+const testconfig = require('../etc/test-config.js');
+const should = require('should');
+const marklogic = require('../');
 const {exec} = require('child_process');
-const testlib = require("../etc/test-lib");
+const testlib = require('../etc/test-lib');
 let db = marklogic.createDatabaseClient(testconfig.restConnectionForTls);
-let serverConfiguration = {};
-let host  = testconfig.testHost;
+const serverConfiguration = {};
+const host  = testconfig.testHost;
 
 describe('document write and read using min tls', function() {
   this.timeout(12000);
@@ -71,9 +71,9 @@ describe('document write and read using min tls', function() {
       }).result(() => done(new Error('Document write should fail when user uses 1.2 and server needs min TLS version as 1.3'))
       ).catch(error => {
         // TLS handshake error.
-        error.message.should.containEql("SSL routines")
+        error.message.should.containEql('SSL routines');
         done();
-      })
+      });
     }).catch(error => done(error));
   });
 
@@ -137,7 +137,7 @@ describe('document write and read using min tls', function() {
       }).catch(error => done(error));
     }).catch(error => done(error));
   });
-})
+});
 
 function updateTlsVersion(tlsVersion) {
   return new Promise((resolve, reject) => {

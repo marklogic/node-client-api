@@ -7,10 +7,10 @@ const testconfig = require('../etc/test-config.js');
 const marklogic = require('../');
 const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 const Stream = require('stream');
-const testlib = require("../etc/test-lib");
+const testlib = require('../etc/test-lib');
 const op = marklogic.planBuilder;
 let removeStream = new Stream.PassThrough({objectMode: true});
-let serverConfiguration = {};
+const serverConfiguration = {};
 let transformDoc;
 let transformDocWithTwoParams;
 
@@ -36,12 +36,12 @@ describe('optic-update transformDoc tests', function() {
         '/optic/test/transformDoc-test-forServerVersion12.mjs';
       transformDocWithTwoParams = serverConfiguration.serverVersion < 12 ? '/optic/test/transformDoc-test-two-params.mjs' :
         '/optic/test/transformDoc-test-two-params-forServerVersion12.mjs';
-      let readable = new Stream.Readable({objectMode: true});
+      const readable = new Stream.Readable({objectMode: true});
       removeStream = new Stream.PassThrough({objectMode: true});
       const musician = {
         uri: '/test/optic/transformDoc/data1.json',
         contentType: 'application/json',
-        content: {"animal": "duck"}
+        content: {'animal': 'duck'}
       };
       readable.push(musician);
       removeStream.push(musician.uri);
@@ -61,7 +61,7 @@ describe('optic-update transformDoc tests', function() {
       if (serverConfiguration.serverVersion < 11) {
         done();
       } else {
-        db.documents.remove("/test/optic/transformDoc/data1.json")
+        db.documents.remove('/test/optic/transformDoc/data1.json')
           .result(function(response) {
             done();
           })
@@ -73,13 +73,13 @@ describe('optic-update transformDoc tests', function() {
     it('test mjs transform basic', function(done) {
       try {
         const plan = op.fromDocUris('/test/optic/transformDoc/data1.json')
-          .joinDoc(op.col("doc"), op.col("uri"))
-          .transformDoc('doc', {"path": transformDoc})
+          .joinDoc(op.col('doc'), op.col('uri'))
+          .transformDoc('doc', {'path': transformDoc})
           .orderBy(op.col('uri'));
 
         db.rows.query(plan).then(res => {
           const row = res.rows[0];
-          row.uri.value.should.containEql("/test/optic/transformDoc/data1.json");
+          row.uri.value.should.containEql('/test/optic/transformDoc/data1.json');
           row.doc.value.should.deepEqual({hello: 'world', theDoc: {animal: 'duck'}});
           done();
         }).catch(e => done(e));
@@ -91,13 +91,13 @@ describe('optic-update transformDoc tests', function() {
     it('test mjs transform without param', function(done) {
       try {
         const plan = op.fromDocUris('/test/optic/transformDoc/data1.json')
-          .joinDoc(op.col("doc"), op.col("uri"))
-          .transformDoc('doc', {"path": transformDoc, kind: "mjs"})
+          .joinDoc(op.col('doc'), op.col('uri'))
+          .transformDoc('doc', {'path': transformDoc, kind: 'mjs'})
           .orderBy(op.col('uri'));
 
         db.rows.query(plan).then(res => {
           const row = res.rows[0];
-          row.uri.value.should.containEql("/test/optic/transformDoc/data1.json");
+          row.uri.value.should.containEql('/test/optic/transformDoc/data1.json');
           row.doc.value.should.deepEqual({hello: 'world', theDoc: {animal: 'duck'}});
           done();
         }).catch(e => done(e));
@@ -109,17 +109,17 @@ describe('optic-update transformDoc tests', function() {
     it('test mjs transform with param', function(done) {
       try {
         const plan = op.fromDocUris('/test/optic/transformDoc/data1.json')
-          .joinDoc(op.col("doc"), op.col("uri"))
+          .joinDoc(op.col('doc'), op.col('uri'))
           .transformDoc('doc', {
-            "path": transformDoc,
-            kind: "mjs",
+            'path': transformDoc,
+            kind: 'mjs',
             params: {myParam: 'my new content'}
           })
           .orderBy(op.col('uri'));
 
         db.rows.query(plan).then(res => {
           const row = res.rows[0];
-          row.uri.value.should.containEql("/test/optic/transformDoc/data1.json");
+          row.uri.value.should.containEql('/test/optic/transformDoc/data1.json');
           row.doc.value.should.deepEqual({
             hello: 'world',
             yourParam: 'my new content',
@@ -135,17 +135,17 @@ describe('optic-update transformDoc tests', function() {
     it('test mjs transform with wrong param name', function(done) {
       try {
         const plan = op.fromDocUris('/test/optic/transformDoc/data1.json')
-          .joinDoc(op.col("doc"), op.col("uri"))
+          .joinDoc(op.col('doc'), op.col('uri'))
           .transformDoc('doc', {
-            "path": transformDoc,
-            kind: "mjs",
+            'path': transformDoc,
+            kind: 'mjs',
             params: {wrongParamName: 'my new content'}
           })
           .orderBy(op.col('uri'));
 
         db.rows.query(plan).then(res => {
           const row = res.rows[0];
-          row.uri.value.should.containEql("/test/optic/transformDoc/data1.json");
+          row.uri.value.should.containEql('/test/optic/transformDoc/data1.json');
           row.doc.value.should.deepEqual({
             hello: 'world',
             theDoc: {animal: 'duck'}
@@ -172,7 +172,7 @@ describe('optic-update transformDoc tests', function() {
           },
           {
             uri: '/optic/update/write8.json',
-            doc: {"desc": "write8"},
+            doc: {'desc': 'write8'},
             collections: ['write', 'write8'],
             metadata: [{'operation': 'write8'}],
             permissions: [{'role-name': 'rest-reader', capabilities: ['read']}, {
@@ -184,18 +184,18 @@ describe('optic-update transformDoc tests', function() {
         ];
         const plan = op.fromDocDescriptors(docsDescriptor)
           .transformDoc('doc', {
-            "path": transformDoc,
-            kind: "mjs",
+            'path': transformDoc,
+            kind: 'mjs',
             params: {myParam: 'my new content'}
           })
           .orderBy(op.col('uri'));
 
         db.rows.query(plan).then(res => {
           const firstDoc = res.rows[0];
-          firstDoc.uri.value.should.containEql("/optic/update/write7.json");
+          firstDoc.uri.value.should.containEql('/optic/update/write7.json');
           firstDoc.doc.value.should.deepEqual({hello: 'world', yourParam: 'my new content', theDoc: null});
           const secondDoc = res.rows[1];
-          secondDoc.uri.value.should.containEql("/optic/update/write8.json");
+          secondDoc.uri.value.should.containEql('/optic/update/write8.json');
           secondDoc.doc.value.should.deepEqual({
             hello: 'world',
             yourParam: 'my new content',
@@ -213,7 +213,7 @@ describe('optic-update transformDoc tests', function() {
         const docsDescriptor = [
           {
             uri: '/optic/update/write8.xml',
-            doc: "<doc>write8</doc>",
+            doc: '<doc>write8</doc>',
             collections: ['write', 'write8'],
             metadata: [{'operation': 'write8'}],
             permissions: [{'role-name': 'rest-reader', capabilities: ['read']}, {
@@ -235,13 +235,13 @@ describe('optic-update transformDoc tests', function() {
         const options = serverConfiguration.serverVersion <= 11.1 ? null :
           {'update': true};
         db.rows.query(plan, options).then(res => {
-          const transformPlan = op.fromDocUris(op.cts.documentQuery("/optic/update/write8.xml"))
-            .joinDoc(op.col("doc"), op.col('uri'))
-            .transformDoc(op.col("doc"), {"path": "/optic/test/transformDoc-test.xslt", "kind": "xslt"});
+          const transformPlan = op.fromDocUris(op.cts.documentQuery('/optic/update/write8.xml'))
+            .joinDoc(op.col('doc'), op.col('uri'))
+            .transformDoc(op.col('doc'), {'path': '/optic/test/transformDoc-test.xslt', 'kind': 'xslt'});
           db.rows.query(transformPlan).then(res => {
             const row = res.rows[0];
-            row.uri.value.should.containEql("/optic/update/write8.xml");
-            row.doc.value.should.deepEqual("<result>&lt;doc&gt;write8&lt;/doc&gt;<hello>world</hello><yourParam/></result>");
+            row.uri.value.should.containEql('/optic/update/write8.xml');
+            row.doc.value.should.deepEqual('<result>&lt;doc&gt;write8&lt;/doc&gt;<hello>world</hello><yourParam/></result>');
             done();
           }).catch(e => done(e));
         }).catch(e => done(e));
@@ -252,17 +252,17 @@ describe('optic-update transformDoc tests', function() {
 
     it('test xslt transform with param', function(done) {
       try {
-        const transformPlan = op.fromDocUris(op.cts.documentQuery("/optic/update/write8.xml"))
-          .joinDoc(op.col("doc"), op.col('uri'))
-          .transformDoc(op.col("doc"), {
-            "path": "/optic/test/transformDoc-test.xslt",
-            "kind": "xslt",
+        const transformPlan = op.fromDocUris(op.cts.documentQuery('/optic/update/write8.xml'))
+          .joinDoc(op.col('doc'), op.col('uri'))
+          .transformDoc(op.col('doc'), {
+            'path': '/optic/test/transformDoc-test.xslt',
+            'kind': 'xslt',
             params: {myParam: 'content'}
           });
         db.rows.query(transformPlan).then(res => {
           const row = res.rows[0];
-          row.uri.value.should.containEql("/optic/update/write8.xml");
-          row.doc.value.should.deepEqual("<result>&lt;doc&gt;write8&lt;/doc&gt;<hello>world</hello><yourParam>content</yourParam></result>");
+          row.uri.value.should.containEql('/optic/update/write8.xml');
+          row.doc.value.should.deepEqual('<result>&lt;doc&gt;write8&lt;/doc&gt;<hello>world</hello><yourParam>content</yourParam></result>');
           done();
         }).catch(e => done(e));
       } catch (e) {
@@ -273,14 +273,14 @@ describe('optic-update transformDoc tests', function() {
     it('test transform mjs with op.col as parameter', function(done) {
       try {
         const rows = [
-          {id: 1, doc: {"doc": 1}, uri: '/optic/update/write11.json'},
-          {id: 2, doc: {"doc": 2}, uri: '/optic/update/write12.json'},
-          {id: 3, doc: {"doc": 3}, uri: '/optic/update/write13.json'}
+          {id: 1, doc: {'doc': 1}, uri: '/optic/update/write11.json'},
+          {id: 2, doc: {'doc': 2}, uri: '/optic/update/write12.json'},
+          {id: 3, doc: {'doc': 3}, uri: '/optic/update/write13.json'}
         ];
         const colTypes = [
-          {"column": "id", "type": "integer", "nullable": false},
-          {"column": "doc", "type": "none", "nullable": false},
-          {"column": "uri", "type": "string", "nullable": false},
+          {'column': 'id', 'type': 'integer', 'nullable': false},
+          {'column': 'doc', 'type': 'none', 'nullable': false},
+          {'column': 'uri', 'type': 'string', 'nullable': false},
         ];
 
         const fromParam = op.fromParam('bindings', null, colTypes);
@@ -292,14 +292,14 @@ describe('optic-update transformDoc tests', function() {
           .joinInner(fromLiteral)
           .orderBy('id')
           .transformDoc('doc', {
-            "path": transformDocWithTwoParams, kind: "mjs",
+            'path': transformDocWithTwoParams, kind: 'mjs',
             params: {patch1: op.col('id'), patch2: op.col('val')}
           })
           .write({uri: 'uri', doc: 'doc'});
         const options = serverConfiguration.serverVersion <= 11.1 ? null : {update: true, structure: 'object'};
         db.rows.query(plan, options, {bindings: rows}).then(res => {
           const row = res.rows[0];
-          row.uri.value.should.containEql("/optic/update/write11.json");
+          row.uri.value.should.containEql('/optic/update/write11.json');
           row.doc.value.should.deepEqual({
             hello: 'world',
             Patch1: 1,

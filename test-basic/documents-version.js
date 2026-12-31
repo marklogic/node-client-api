@@ -179,7 +179,7 @@ describe('document versions', function() {
           done();
         }, function(error) {
           try {
-            console.log(typeof error)
+            console.log(typeof error);
             error.body.errorResponse.messageCode.should.equal('RESTAPI-CONTENTWRONGVERSION');
             done();
           } catch (error) {
