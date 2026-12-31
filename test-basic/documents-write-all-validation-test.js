@@ -20,7 +20,9 @@ describe('documents.writeAll validation errors', function() {
     server = http.createServer(function(request, response) {
       let body = '';
       request.setEncoding('utf8');
-      request.on('data', chunk => { body += chunk; });
+      request.on('data', chunk => {
+        body += chunk;
+      });
       request.on('end', function() {
         response.setHeader('Content-Type', 'application/json');
         if (request.url === '/v1/internal/forestinfo') {

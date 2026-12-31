@@ -18,53 +18,53 @@ describe('literals', function() {
     it('as objects', function(done) {
       execPlan(
         p.fromLiterals([
-                {orderId: 1, orderExtra: 'First extra'},
-                {orderId: 2, orderExtra: 'Second extra'}
-            ],
-            'lit')
-        )
-      .then(function(response) {
-        const output = getResults(response);
-        should(output[0]['lit.orderId'].value).equal(1);
-        should(output[0]['lit.orderExtra'].value).equal('First extra');
-        should(output[1]['lit.orderId'].value).equal(2);
-        should(output[1]['lit.orderExtra'].value).equal('Second extra');
-        done();
-      })
-    .catch(done);
+          {orderId: 1, orderExtra: 'First extra'},
+          {orderId: 2, orderExtra: 'Second extra'}
+        ],
+        'lit')
+      )
+        .then(function(response) {
+          const output = getResults(response);
+          should(output[0]['lit.orderId'].value).equal(1);
+          should(output[0]['lit.orderExtra'].value).equal('First extra');
+          should(output[1]['lit.orderId'].value).equal(2);
+          should(output[1]['lit.orderExtra'].value).equal('Second extra');
+          done();
+        })
+        .catch(done);
     });
     it('as arrays', function(done) {
       execPlan(
         p.fromLiterals({
-            columnNames: ['orderId', 'orderExtra'],
-            rowValues:   [
-                [1, 'First extra'],
-                [2, 'Second extra']
-                ]
-            })
-        )
-      .then(function(response) {
-        const output = getResults(response);
-        should(output.length).equal(2);
-        should(output[0].orderId.value).equal(1);
-        should(output[0].orderExtra.value).equal('First extra');
-        should(output[1].orderId.value).equal(2);
-        should(output[1].orderExtra.value).equal('Second extra');
-        done();
-      })
-    .catch(done);
+          columnNames: ['orderId', 'orderExtra'],
+          rowValues: [
+            [1, 'First extra'],
+            [2, 'Second extra']
+          ]
+        })
+      )
+        .then(function(response) {
+          const output = getResults(response);
+          should(output.length).equal(2);
+          should(output[0].orderId.value).equal(1);
+          should(output[0].orderExtra.value).equal('First extra');
+          should(output[1].orderId.value).equal(2);
+          should(output[1].orderExtra.value).equal('Second extra');
+          done();
+        })
+        .catch(done);
     });
     it('having col method', function(done) {
       const accessor = p.fromLiterals([
-            {orderId: 1, orderExtra: 'First extra'}
-            ],
-            'lit');
+        {orderId: 1, orderExtra: 'First extra'}
+      ],
+      'lit');
       const colPlan = accessor.select(accessor.col('orderId'));
       const value = colPlan.export();
       should(value.$optic.args.length).equal(2);
       should(value.$optic.args[1].args.length).equal(1);
       should(value.$optic.args[1].args[0]).deepEqual(
-        {ns:'op', fn:'view-col', args:['lit', 'orderId']}
+        {ns: 'op', fn: 'view-col', args: ['lit', 'orderId']}
       );
       execPlan(
         colPlan

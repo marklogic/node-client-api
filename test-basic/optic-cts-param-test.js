@@ -4,12 +4,12 @@
 
 /**
  * Integration test for cts.param support in Optic plan builder.
- * 
+ *
  * This test requires a running MarkLogic server with:
  * - Documents in the /optic/test collection
  * - TDE views under the opticUnitTest schema, including master and musician
  * - Connection configured via testconfig or environment
- * 
+ *
  * Run with: npx mocha test-basic/optic-cts-param-test.js
  */
 
@@ -55,8 +55,10 @@ describe('cts.param integration tests', function() {
   before(function(done) {
     try {
       testlib.findServerConfiguration(serverConfiguration);
-      setTimeout(() => { done(); }, 3000);
-    } catch(error) {
+      setTimeout(() => {
+        done();
+      }, 3000);
+    } catch (error) {
       done(error);
     }
   });
@@ -69,7 +71,7 @@ describe('cts.param integration tests', function() {
 
   // ──────────────────────────────────────────────────────────────────────────────
   // MLE-27883 op.cts.param() support in Optic plan builder
-  // 
+  //
   // Test: collectionQuery with cts.param binding
   // ──────────────────────────────────────────────────────────────────────────────
 
@@ -80,10 +82,10 @@ describe('cts.param integration tests', function() {
         .fromView('opticUnitTest', 'master')
         .where(op.cts.collectionQuery(op.cts.param('collection')))
         .select(['id', 'name']);
-      
+
       should.exist(plan, 'plan should exist');
       should.exist(plan.export, 'plan should have export method');
-      
+
       const exported = plan.export();
       should.exist(exported, 'exported plan should exist');
       valcheck.isObject(exported).should.equal(true);
@@ -95,10 +97,10 @@ describe('cts.param integration tests', function() {
         .fromView('opticUnitTest', 'master')
         .where(op.cts.collectionQuery(op.cts.param('collection')))
         .select(['id', 'name']);
-      
+
       const exported = plan.export();
       const serialized = JSON.stringify(exported);
-      
+
       // Verify cts.param is present with correct namespace
       should(serialized).containEql('"param"');
       should(serialized).containEql('"cts"');
@@ -114,29 +116,29 @@ describe('cts.param integration tests', function() {
         .fromView('opticUnitTest', 'master')
         .where(op.cts.collectionQuery(op.cts.param('collection')))
         .select(['id', 'name', 'date']);
-      
+
       return db.rows.query(plan, {
         bindings: {
-          collection: { value: '/optic/test', type: 'string' }
+          collection: {value: '/optic/test', type: 'string'}
         }
       })
-      .then(function(response) {
-        should.exist(response, 'response should exist');
-        valcheck.isObject(response).should.equal(true);
-        response.should.have.property('columns');
-        response.should.have.property('rows');
-        
-        // Verify structure
-        const columns = response.columns;
-        should.exist(columns, 'response should have columns');
-        valcheck.isArray(columns).should.equal(true);
-        columns.length.should.be.above(0);
-        
-        // Verify data was returned
-        const rows = response.rows;
-        should.exist(rows, 'response should have rows');
-        rows.length.should.be.above(0);
-      });
+        .then(function(response) {
+          should.exist(response, 'response should exist');
+          valcheck.isObject(response).should.equal(true);
+          response.should.have.property('columns');
+          response.should.have.property('rows');
+
+          // Verify structure
+          const columns = response.columns;
+          should.exist(columns, 'response should have columns');
+          valcheck.isArray(columns).should.equal(true);
+          columns.length.should.be.above(0);
+
+          // Verify data was returned
+          const rows = response.rows;
+          should.exist(rows, 'response should have rows');
+          rows.length.should.be.above(0);
+        });
     });
 
     it('should support multiple cts.param bindings in a single plan', function() {
@@ -149,10 +151,10 @@ describe('cts.param integration tests', function() {
           ])
         )
         .select(['lastName', 'firstName']);
-      
+
       const exported = plan.export();
       const serialized = JSON.stringify(exported);
-      
+
       // Should contain at least 2 cts.param references
       const paramMatches = serialized.match(/"fn":"param"/g);
       should.exist(paramMatches, 'should have param function references');
@@ -172,10 +174,10 @@ describe('cts.param integration tests', function() {
         .fromView('opticUnitTest', 'musician')
         .where(op.cts.jsonPropertyWordQuery('instrument', op.cts.param('searchTerm')))
         .select(['lastName', 'firstName']);
-      
+
       const exported = plan.export();
       should.exist(exported);
-      
+
       const serialized = JSON.stringify(exported);
       should(serialized).containEql('"json-property-word-query"');
       should(serialized).containEql('"param"');
@@ -191,10 +193,10 @@ describe('cts.param integration tests', function() {
           )
         )
         .select(['lastName', 'firstName']);
-      
+
       const exported = plan.export();
       should.exist(exported);
-      
+
       const serialized = JSON.stringify(exported);
       should(serialized).containEql('"json-property-value-query"');
       should(serialized).containEql('"param"');
@@ -206,10 +208,10 @@ describe('cts.param integration tests', function() {
         .where(op.cts.collectionQuery(op.cts.param('col')))
         .select(['id', 'name', 'date'])
         .orderBy('id');
-      
+
       const exported = plan.export();
       should.exist(exported);
-      
+
       const serialized = JSON.stringify(exported);
       should(serialized).containEql('"collection-query"');
       should(serialized).containEql('"param"');
@@ -221,14 +223,14 @@ describe('cts.param integration tests', function() {
 
       return db.rows.query(plan, {
         bindings: {
-          searchWord: { value: 'trumpet', type: 'string' }
+          searchWord: {value: 'trumpet', type: 'string'}
         }
       })
-      .then(function(response) {
-        should.exist(response, 'response should exist');
-        response.should.have.property('rows');
-        assertTrumpetMusiciansRows(response);
-      });
+        .then(function(response) {
+          should.exist(response, 'response should exist');
+          response.should.have.property('rows');
+          assertTrumpetMusiciansRows(response);
+        });
     });
 
   });
@@ -270,20 +272,26 @@ describe('cts.param integration tests', function() {
         .fromView('opticUnitTest', 'master')
         .where(op.cts.collectionQuery(op.cts.param('collection')))
         .select(['id', 'name']);
-      
+
       const exported = plan.export();
-      
+
       // Traverse the exported plan to find the param node and verify its namespace
       function findNode(obj, fnName) {
-        if (!obj || typeof obj !== 'object') { return null; }
-        if (obj.fn === fnName) { return obj; }
+        if (!obj || typeof obj !== 'object') {
+          return null;
+        }
+        if (obj.fn === fnName) {
+          return obj;
+        }
         for (const val of Object.values(obj)) {
           const found = findNode(val, fnName);
-          if (found) { return found; }
+          if (found) {
+            return found;
+          }
         }
         return null;
       }
-      
+
       const paramNode = findNode(exported, 'param');
       if (!paramNode) {
         throw new Error('should find a param node in the exported plan');
@@ -301,7 +309,7 @@ describe('cts.param integration tests', function() {
 
   describe('cts.param as direct child of orQuery', function() {
 
-        it('orQuery with literal string is accepted by the server', function() {
+    it('orQuery with literal string is accepted by the server', function() {
       const plan = op
         .fromSearchDocs(op.cts.orQuery([
           'saxophone',
@@ -310,9 +318,11 @@ describe('cts.param integration tests', function() {
         .select(['uri']);
 
       return db.rows.query(plan)
-      .then(function(response) {
-        if (response && response.rows) { assertAllMusiciansRows(response); }
-      });
+        .then(function(response) {
+          if (response && response.rows) {
+            assertAllMusiciansRows(response);
+          }
+        });
     });
 
     it('orQuery with literal string and cts.param bound to string is accepted by the server', function() {
@@ -325,12 +335,14 @@ describe('cts.param integration tests', function() {
 
       return db.rows.query(plan, {
         bindings: {
-          searchWord: { value: 'trumpet', type: 'string' }
+          searchWord: {value: 'trumpet', type: 'string'}
         }
       })
-      .then(function(response) {
-        if (response && response.rows) { assertAllMusiciansRows(response); }
-      });
+        .then(function(response) {
+          if (response && response.rows) {
+            assertAllMusiciansRows(response);
+          }
+        });
     });
 
     it('orQuery with wordQuery and cts.param bound to string is accepted by the server', function() {
@@ -343,12 +355,14 @@ describe('cts.param integration tests', function() {
 
       return db.rows.query(plan, {
         bindings: {
-          searchWord: { value: 'trumpet', type: 'string' }
+          searchWord: {value: 'trumpet', type: 'string'}
         }
       })
-      .then(function(response) {
-        if (response && response.rows) { assertAllMusiciansRows(response); }
-      });
+        .then(function(response) {
+          if (response && response.rows) {
+            assertAllMusiciansRows(response);
+          }
+        });
     });
 
     it('orQuery with wordQuery and cts.param bound to CtsQuery via options.bindings', function() {
@@ -359,9 +373,11 @@ describe('cts.param integration tests', function() {
         ]))
         .select(['uri']);
 
-      return db.rows.query(plan, { bindings: { query: op.cts.wordQuery('trumpet') } })
+      return db.rows.query(plan, {bindings: {query: op.cts.wordQuery('trumpet')}})
         .then(function(response) {
-          if (response && response.rows) { assertAllMusiciansRows(response); }
+          if (response && response.rows) {
+            assertAllMusiciansRows(response);
+          }
         });
     });
 
@@ -381,9 +397,11 @@ describe('cts.param integration tests', function() {
         .fromSearchDocs(op.param('q'))
         .select(['uri', 'doc']);
 
-      return db.rows.query(plan, { bindings: { q: op.cts.wordQuery('trumpet') } })
+      return db.rows.query(plan, {bindings: {q: op.cts.wordQuery('trumpet')}})
         .then(function(response) {
-          if (response && response.rows) { assertTrumpetMusiciansRows(response); }
+          if (response && response.rows) {
+            assertTrumpetMusiciansRows(response);
+          }
         });
     });
 
@@ -392,9 +410,11 @@ describe('cts.param integration tests', function() {
         .fromSearchDocs(op.cts.param('q'))
         .select(['uri', 'doc']);
 
-      return db.rows.query(plan, { bindings: { q: op.cts.wordQuery('trumpet') } })
+      return db.rows.query(plan, {bindings: {q: op.cts.wordQuery('trumpet')}})
         .then(function(response) {
-          if (response && response.rows) { assertTrumpetMusiciansRows(response); }
+          if (response && response.rows) {
+            assertTrumpetMusiciansRows(response);
+          }
         });
     });
 
@@ -404,9 +424,11 @@ describe('cts.param integration tests', function() {
         .where(op.cts.param('query'))
         .select(['uri', 'doc']);
 
-      return db.rows.query(plan, { bindings: { query: op.cts.wordQuery('trumpet') } })
+      return db.rows.query(plan, {bindings: {query: op.cts.wordQuery('trumpet')}})
         .then(function(response) {
-          if (response && response.rows) { assertTrumpetMusiciansRows(response); }
+          if (response && response.rows) {
+            assertTrumpetMusiciansRows(response);
+          }
         });
     });
 
@@ -422,9 +444,11 @@ describe('cts.param integration tests', function() {
           query: op.cts.wordQuery('trumpet')
         }
       })
-      .then(function(response) {
-        if (response && response.rows) { assertTrumpetMusiciansRows(response); }
-      });
+        .then(function(response) {
+          if (response && response.rows) {
+            assertTrumpetMusiciansRows(response);
+          }
+        });
     });
 
   });
@@ -444,16 +468,18 @@ describe('cts.param integration tests', function() {
         .fromSearchDocs(op.param('q'))
         .select(['uri', 'doc']);
 
-      return db.rows.query(plan, null, { q: op.cts.wordQuery('trumpet') })
+      return db.rows.query(plan, null, {q: op.cts.wordQuery('trumpet')})
         .then(function(response) {
-          if (response && response.rows) { assertTrumpetMusiciansRows(response); }
+          if (response && response.rows) {
+            assertTrumpetMusiciansRows(response);
+          }
         });
     });
 
     it('fromSearch(op.param("q")) with collectionQuery binding is accepted by the server', function() {
       const plan = op.fromSearch(op.param('q'));
 
-      return db.rows.query(plan, null, { q: op.cts.collectionQuery('/optic/test') })
+      return db.rows.query(plan, null, {q: op.cts.collectionQuery('/optic/test')})
         .then(function(response) {
           // response may be null when /optic/test collection has no documents
           if (response && response.rows) {
@@ -468,7 +494,7 @@ describe('cts.param integration tests', function() {
         .where(op.param('q'))
         .select(['uri', 'doc']);
 
-      return db.rows.query(plan, null, { q: op.cts.wordQuery('trumpet') })
+      return db.rows.query(plan, null, {q: op.cts.wordQuery('trumpet')})
         .then(function(response) {
           if (response && response.rows) {
             response.rows.length.should.be.above(0);
@@ -485,9 +511,11 @@ describe('cts.param integration tests', function() {
         .where(op.cts.param('query'))
         .select(['uri', 'doc']);
 
-      return db.rows.query(plan, null, { searchWord: 'trumpet', query: op.cts.wordQuery('trumpet') })
+      return db.rows.query(plan, null, {searchWord: 'trumpet', query: op.cts.wordQuery('trumpet')})
         .then(function(response) {
-          if (response && response.rows) { assertTrumpetMusiciansRows(response); }
+          if (response && response.rows) {
+            assertTrumpetMusiciansRows(response);
+          }
         });
     });
 
@@ -499,7 +527,7 @@ describe('cts.param integration tests', function() {
         .fromSearchDocs(op.param('q'))
         .select(['uri']);
 
-      return db.rows.query(plan, null, { q: { notAQuery: true } })
+      return db.rows.query(plan, null, {q: {notAQuery: true}})
         .then(function() {
           should.fail('expected the server to reject the malformed binding');
         })

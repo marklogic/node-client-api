@@ -15,36 +15,36 @@ describe('rest server properties', function() {
     var propKey = 'validate-queries';
     var origVal = null;
     db.config.serverprops.read()
-    .result(function(props) {
-      valcheck.isNullOrUndefined(props).should.equal(false);
-      origVal = props[propKey];
-      valcheck.isNullOrUndefined(origVal).should.equal(false);
-      props[propKey] = !origVal;
-      return db.config.serverprops.write(props).result();
+      .result(function(props) {
+        valcheck.isNullOrUndefined(props).should.equal(false);
+        origVal = props[propKey];
+        valcheck.isNullOrUndefined(origVal).should.equal(false);
+        props[propKey] = !origVal;
+        return db.config.serverprops.write(props).result();
       })
-    .then(function(response) {
-      response.should.equal(true);
-      return db.config.serverprops.read().result();
+      .then(function(response) {
+        response.should.equal(true);
+        return db.config.serverprops.read().result();
       })
-    .then(function(props) {
-      valcheck.isNullOrUndefined(props).should.equal(false);
-      var modVal = props[propKey];
-      valcheck.isNullOrUndefined(modVal).should.equal(false);
-      modVal.should.equal(!origVal);
-      var sparseProps = {};
-      sparseProps[propKey] = origVal;
-      return db.config.serverprops.write(sparseProps).result();
+      .then(function(props) {
+        valcheck.isNullOrUndefined(props).should.equal(false);
+        var modVal = props[propKey];
+        valcheck.isNullOrUndefined(modVal).should.equal(false);
+        modVal.should.equal(!origVal);
+        var sparseProps = {};
+        sparseProps[propKey] = origVal;
+        return db.config.serverprops.write(sparseProps).result();
       })
-    .then(function(response) {
-      return db.config.serverprops.read().result();
+      .then(function(response) {
+        return db.config.serverprops.read().result();
       })
-    .then(function(props) {
-      valcheck.isNullOrUndefined(props).should.equal(false);
-      var revertVal = props[propKey];
-      valcheck.isNullOrUndefined(revertVal).should.equal(false);
-      revertVal.should.equal(origVal);
-      done();
+      .then(function(props) {
+        valcheck.isNullOrUndefined(props).should.equal(false);
+        var revertVal = props[propKey];
+        valcheck.isNullOrUndefined(revertVal).should.equal(false);
+        revertVal.should.equal(origVal);
+        done();
       })
-    .catch(done);
+      .catch(done);
   });
 });

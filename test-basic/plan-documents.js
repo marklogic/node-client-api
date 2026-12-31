@@ -23,7 +23,7 @@ describe('documents', function() {
           .joinDocUri('musicianDocUri', p.fragmentIdCol('musicianDocId'))
           .orderBy(p.desc('lastName'))
           .select(null, '')
-          )
+      )
         .then(function(response) {
           const output = getResults(response);
           should(output.length).equal(2);
@@ -35,88 +35,88 @@ describe('documents', function() {
           should(output[1].musicianDocUri.value).equal('/optic/test/musician3.json');
           done();
         })
-      .catch(done);
+        .catch(done);
     });
   });
-    describe('group-bucket', function() {
-        it('group-bucket-1', function (done) {
-            execPlan(
-                p.fromLiterals([
+  describe('group-bucket', function() {
+    it('group-bucket-1', function(done) {
+      execPlan(
+        p.fromLiterals([
 
-                    {"r": 1, "c1": "a", "c2": 1, "c3": "m"},
-                    {"r": 2, "c1": "b", "c2": 1},
-                    {"r": 3, "c1": "a", "c3": "n"},
-                    {"r": 4, "c2": 3, "c3": 0},
-                    {"r": 5, "c1": "b"},
-                    {"r": 6, "c2": 5},
-                    {"r": 7, "c3": "p"},
-                    {"r": 8, "c1": "b", "c2": 1, "c3": "q"}
+          {"r": 1, "c1": "a", "c2": 1, "c3": "m"},
+          {"r": 2, "c1": "b", "c2": 1},
+          {"r": 3, "c1": "a", "c3": "n"},
+          {"r": 4, "c2": 3, "c3": 0},
+          {"r": 5, "c1": "b"},
+          {"r": 6, "c2": 5},
+          {"r": 7, "c3": "p"},
+          {"r": 8, "c1": "b", "c2": 1, "c3": "q"}
 
-                ])
-                    .groupToArrays(
-                        p.bucketGroup("rBucket", p.col("r"), [2, 4]),
-                        p.count("numRows")
-                    )
-            )
-                .then(function (response) {
-                    const output = getResults(response);
-                    should(output[0]['rBucket']['value'].length).equal(3);
-                    done();
-                })
-                .catch(done);
-        });
-        it('group-bucket-2', function (done) {
-            execPlan(
-                p.fromLiterals([
-
-                    {"r": 1, "c1": "a", "c2": 1, "c3": "m"},
-                    {"r": 2, "c1": "b", "c2": 1},
-                    {"r": 3, "c1": "a", "c3": "n"},
-                    {"r": 4, "c2": 3, "c3": 0},
-                    {"r": 5, "c1": "b"},
-                    {"r": 6, "c2": 5},
-                    {"r": 7, "c3": "p"},
-                    {"r": 8, "c1": "b", "c2": 1, "c3": "q"}
-
-                ])
-                    .groupToArrays(
-                        p.bucketGroup("rBucket", p.col("r"), [0, 7]),
-                        p.count("numRows")
-                    )
-            )
-                .then(function (response) {
-                    const output = getResults(response);
-                    should(output[0]['rBucket']['value'].length).equal(2);
-                    done();
-                })
-                .catch(done);
-        });
+        ])
+          .groupToArrays(
+            p.bucketGroup("rBucket", p.col("r"), [2, 4]),
+            p.count("numRows")
+          )
+      )
+        .then(function(response) {
+          const output = getResults(response);
+          should(output[0]['rBucket']['value'].length).equal(3);
+          done();
+        })
+        .catch(done);
     });
+    it('group-bucket-2', function(done) {
+      execPlan(
+        p.fromLiterals([
 
-    describe('sample by', function() {
+          {"r": 1, "c1": "a", "c2": 1, "c3": "m"},
+          {"r": 2, "c1": "b", "c2": 1},
+          {"r": 3, "c1": "a", "c3": "n"},
+          {"r": 4, "c2": 3, "c3": 0},
+          {"r": 5, "c1": "b"},
+          {"r": 6, "c2": 5},
+          {"r": 7, "c3": "p"},
+          {"r": 8, "c1": "b", "c2": 1, "c3": "q"}
+
+        ])
+          .groupToArrays(
+            p.bucketGroup("rBucket", p.col("r"), [0, 7]),
+            p.count("numRows")
+          )
+      )
+        .then(function(response) {
+          const output = getResults(response);
+          should(output[0]['rBucket']['value'].length).equal(2);
+          done();
+        })
+        .catch(done);
+    });
+  });
+
+  describe('sample by', function() {
     it('sample by limit 2 number', function(done) {
       execPlan(
         p.fromView('opticUnitTest', 'musician', null, p.fragmentIdCol('musicianDocId'))
-          .sampleBy({limit:2})
-          )
+          .sampleBy({limit: 2})
+      )
         .then(function(response) {
           const output = getResults(response);
           should(output.length).equal(2);
           done();
         })
-      .catch(done);
+        .catch(done);
     });
     it('sample by no arguments', function(done) {
-       execPlan(
+      execPlan(
         p.fromView('opticUnitTest', 'musician', null, p.fragmentIdCol('musicianDocId'))
           .sampleBy({})
-          )
+      )
         .then(function(response) {
           const output = getResults(response);
           should(output.length).equal(4);
           done();
         })
-      .catch(done);
+        .catch(done);
     });
   });
   describe('join content', function() {
@@ -128,7 +128,7 @@ describe('documents', function() {
           .joinDoc('musicianDoc', p.fragmentIdCol('musicianDocId'))
           .orderBy(p.desc('lastName'))
           .select(null, '')
-          )
+      )
         .then(function(response) {
           const output = getResults(response);
           should(output.length).equal(2);
@@ -142,7 +142,7 @@ describe('documents', function() {
           should(output[1].musicianDoc.value.musician.instrument[0]).equal('saxophone');
           done();
         })
-      .catch(done);
+        .catch(done);
     });
     it('with xpath', function(done) {
       execPlan(
@@ -152,7 +152,7 @@ describe('documents', function() {
           .joinDoc('musicianDoc', p.fragmentIdCol('musicianDocId'))
           .orderBy(p.desc('lastName'))
           .select(['lastName', 'firstName', p.as('nodes', p.xpath('musicianDoc', '/musician/(dob|instrument)'))], '')
-          )
+      )
         .then(function(response) {
           const output = getResults(response);
           should(output.length).equal(2);
@@ -168,7 +168,7 @@ describe('documents', function() {
           should(output[1].nodes.value[1]).equal('saxophone');
           done();
         })
-      .catch(done);
+        .catch(done);
     });
     it('with collections', function(done) {
       execPlan(
@@ -178,7 +178,7 @@ describe('documents', function() {
           .joinDoc('musicianDoc', p.fragmentIdCol('musicianDocId'))
           .orderBy(p.desc('lastName'))
           .select(['lastName', 'firstName', p.as('tag', p.xdmp.nodeCollections(p.col('musicianDoc')))], '')
-          )
+      )
         .then(function(response) {
           const output = getResults(response);
           should(output.length).equal(2);
@@ -192,18 +192,18 @@ describe('documents', function() {
           should(output[1].tag.value).containEql('/optic/music');
           done();
         })
-      .catch(done);
+        .catch(done);
     });
     it('with document uri', function(done) {
       execPlan(
         p.fromLiterals([
-              {id:1, val: 2, musicianDocUri:'/optic/test/musician4.json'},
-              {id:2, val: 4, musicianDocUri:'/optic/test/not/a/real/doc.nada'},
-              {id:3, val: 6, musicianDocUri:'/optic/test/musician3.json'}
-          ])
+          {id: 1, val: 2, musicianDocUri: '/optic/test/musician4.json'},
+          {id: 2, val: 4, musicianDocUri: '/optic/test/not/a/real/doc.nada'},
+          {id: 3, val: 6, musicianDocUri: '/optic/test/musician3.json'}
+        ])
           .joinDoc('musicianDoc', p.col('musicianDocUri'))
           .orderBy('id')
-          )
+      )
         .then(function(response) {
           const output = getResults(response);
           should(output.length).equal(2);
@@ -219,7 +219,7 @@ describe('documents', function() {
           should(output[1].musicianDoc.value.musician.firstName).equal('John');
           done();
         })
-      .catch(done);
+        .catch(done);
     });
   });
 });

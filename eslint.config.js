@@ -24,7 +24,7 @@ module.exports = [
     },
     rules: {
       // Spacing and formatting
-      "indent": "off", // TODO: Fix indentation in separate PR
+      "indent": ["error", 2],
       "linebreak-style": ["error", "unix"],
       "quotes": ["error", "single"],
       "semi": ["error", "always"],
@@ -39,7 +39,36 @@ module.exports = [
       "prefer-const": "error", // Use const for variables never reassigned
       "no-var": "warn", // TODO: Fix remaining var declarations in follow-up PR
 
-      // Spacing rules (disabled for initial setup - TODO: Fix in separate PR)
+      // Spacing rules
+      "arrow-spacing": "error",
+      "space-before-blocks": "error",
+      "space-before-function-paren": ["error", "never"],
+      "space-in-parens": "error",
+      "object-curly-spacing": ["error", "never"],
+      "keyword-spacing": "error",
+      "comma-spacing": "error",
+      "key-spacing": "error",
+      "space-infix-ops": "error",
+
+      // Style rules
+      "array-bracket-spacing": "error",
+      "block-spacing": "error",
+      "brace-style": "error",
+      "func-call-spacing": "error",
+      "no-trailing-spaces": "error",
+
+      // Disable console errors for this project
+      "no-console": "off",
+
+      // Bracket notation preference
+      "dot-notation": "error"
+    }
+  },
+  {
+    // Formatting is controlled by the generators rather than hand-edited.
+    files: ["lib/plan-builder-generated.js", "lib/server-types-generated.js"],
+    rules: {
+      "indent": "off",
       "arrow-spacing": "off",
       "space-before-blocks": "off",
       "space-before-function-paren": "off",
@@ -49,19 +78,11 @@ module.exports = [
       "comma-spacing": "off",
       "key-spacing": "off",
       "space-infix-ops": "off",
-
-      // Style rules (disabled for initial setup - TODO: Fix in separate PR)
       "array-bracket-spacing": "off",
       "block-spacing": "off",
       "brace-style": "off",
       "func-call-spacing": "off",
-      "no-trailing-spaces": "off",
-
-      // Disable console errors for this project
-      "no-console": "off",
-
-      // Bracket notation preference
-      "dot-notation": "error"
+      "no-trailing-spaces": "off"
     }
   },
   {

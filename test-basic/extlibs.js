@@ -14,127 +14,139 @@ var q = marklogic.queryBuilder;
 var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 var restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
-describe('extension libraries', function(){
+describe('extension libraries', function() {
   var dbDir    = '/marklogic/query/custom/';
   var dbModule = 'directoryConstraint.xqy';
-  var dbPath   = dbDir+dbModule;
+  var dbPath   = dbDir + dbModule;
   var fsPath   = './test-basic/data/directoryConstraint.xqy';
   describe('when configuring an extension library', function() {
-    it('should write the extension library', function(done){
+    it('should write the extension library', function(done) {
       this.timeout(3000);
       restAdminDB.config.extlibs.write(dbPath, [
-          {'role-name':'app-user',    capabilities:['execute']},
-          {'role-name':'app-builder', capabilities:['execute', 'read', 'update']}
-        ], 'application/xquery', fs.createReadStream(fsPath))
-      .result(function(response){done();})
-      .catch(done);
+        {'role-name': 'app-user',    capabilities: ['execute']},
+        {'role-name': 'app-builder', capabilities: ['execute', 'read', 'update']}
+      ], 'application/xquery', fs.createReadStream(fsPath))
+        .result(function(response) {
+          done();
+        })
+        .catch(done);
     });
-    it('should read the extension library', function(done){
+    it('should read the extension library', function(done) {
       restAdminDB.config.extlibs.read(dbPath)
-      .result(function(source){
-        (!valcheck.isNullOrUndefined(source)).should.equal(true);
-        done();
+        .result(function(source) {
+          (!valcheck.isNullOrUndefined(source)).should.equal(true);
+          done();
         })
-      .catch(done);
+        .catch(done);
     });
-    it('should list the extension libraries', function(done){
+    it('should list the extension libraries', function(done) {
       restAdminDB.config.extlibs.list(dbDir)
-      .result(function(response){
-        response.should.have.property('assets');
-        response.assets.length.should.be.greaterThan(0);
-        done();
+        .result(function(response) {
+          response.should.have.property('assets');
+          response.assets.length.should.be.greaterThan(0);
+          done();
         })
-      .catch(done);
+        .catch(done);
     });
     it('should delete the extension library', function(done) {
       restAdminDB.config.extlibs.remove(dbPath)
-      .result(function(response){done();})
-      .catch(done);
+        .result(function(response) {
+          done();
+        })
+        .catch(done);
     });
     // TODO: test streaming of source and list
   });
 
   describe('when configuring a custom query', function() {
-    it('should write the custom query', function(done){
+    it('should write the custom query', function(done) {
       this.timeout(3000);
       restAdminDB.config.query.custom.write(dbModule, [
-          {'role-name':'app-user',    capabilities:['execute']},
-          {'role-name':'app-builder', capabilities:['execute', 'read', 'update']}
-        ], fs.createReadStream(fsPath))
-      .result(function(response){done();})
-      .catch(done);
+        {'role-name': 'app-user',    capabilities: ['execute']},
+        {'role-name': 'app-builder', capabilities: ['execute', 'read', 'update']}
+      ], fs.createReadStream(fsPath))
+        .result(function(response) {
+          done();
+        })
+        .catch(done);
     });
-    it('should read the custom query', function(done){
+    it('should read the custom query', function(done) {
       restAdminDB.config.query.custom.read(dbModule)
-      .result(function(source){
-        (!valcheck.isNullOrUndefined(source)).should.equal(true);
-        done();
+        .result(function(source) {
+          (!valcheck.isNullOrUndefined(source)).should.equal(true);
+          done();
         })
-      .catch(done);
+        .catch(done);
     });
-    it('should list the custom queries', function(done){
+    it('should list the custom queries', function(done) {
       restAdminDB.config.query.custom.list()
-      .result(function(response){
-        response.should.have.property('assets');
-        response.assets.length.should.be.greaterThan(0);
-        done();
+        .result(function(response) {
+          response.should.have.property('assets');
+          response.assets.length.should.be.greaterThan(0);
+          done();
         })
-      .catch(done);
+        .catch(done);
     });
     it('should delete the custom query', function(done) {
       restAdminDB.config.query.custom.remove(dbModule)
-      .result(function(response){done();})
-      .catch(done);
+        .result(function(response) {
+          done();
+        })
+        .catch(done);
     });
   });
 
   describe('when using', function() {
-    before(function(done){
+    before(function(done) {
       this.timeout(3000);
       restAdminDB.config.query.custom.write(dbModule, fs.createReadStream(fsPath))
-      .result(function(response) {
-        return db.documents.write({
-          uri: '/test/extlib/queryDoc1.json',
-          collections: ['constraintList'],
-          contentType: 'application/json',
-          content: {
-            rangeKey1:         'constraintValue',
-            constraintQueryKey:'constraint query value'
+        .result(function(response) {
+          return db.documents.write({
+            uri: '/test/extlib/queryDoc1.json',
+            collections: ['constraintList'],
+            contentType: 'application/json',
+            content: {
+              rangeKey1: 'constraintValue',
+              constraintQueryKey: 'constraint query value'
             }
           }).result();
         })
-      .then(function(response){done();})
-      .catch(done);
+        .then(function(response) {
+          done();
+        })
+        .catch(done);
     });
     after(function(done) {
       restAdminDB.config.query.custom.remove(dbModule)
-      .result(function(response){done();})
-      .catch(done);
+        .result(function(response) {
+          done();
+        })
+        .catch(done);
     });
-    it('a custom constraint to parse', function(done){
+    it('a custom constraint to parse', function(done) {
       db.documents.query(
         q.where(
           q.parsedFrom('dirs:/test/',
             q.parseBindings(
               q.parseFunction('directoryConstraint.xqy', q.bind('dirs'))
-              ))
-          )
+            ))
         )
-      .result(function(documents) {
-        documents.should.be.ok;
-        documents.length.should.be.greaterThan(0);
-        done();
+      )
+        .result(function(documents) {
+          documents.should.be.ok;
+          documents.length.should.be.greaterThan(0);
+          done();
         })
-      .catch(done);
+        .catch(done);
     });
-    it('a custom constraint for facet calculation', function(done){
+    it('a custom constraint for facet calculation', function(done) {
       db.documents.query(
-          q.where().
+        q.where().
           calculate(
-              q.facet('directories', q.calculateFunction('directoryConstraint.xqy'))
-              ).
+            q.facet('directories', q.calculateFunction('directoryConstraint.xqy'))
+          ).
           slice(0, 0)
-          )
+      )
         .result(function(response) {
           response.length.should.equal(1);
           response[0].should.have.property('facets');
@@ -142,25 +154,25 @@ describe('extension libraries', function(){
           response[0].facets.directories.should.have.property('facetValues');
           response[0].facets.directories.facetValues.length.should.be.greaterThan(0);
           done();
-          })
+        })
         .catch(done);
     });
     it('should merge constraints', function(done) {
       db.documents.query(
-          q.where(
-              q.parsedFrom('range:constraintValue dirs:/test/',
-                q.parseBindings(
-                  q.range('rangeKey1', q.bind('range'),
-                      q.rangeOptions('max-occurs=10')),
-                  q.parseFunction('directoryConstraint.xqy', q.bind('dirs'))
-                  ))
-              ).
+        q.where(
+          q.parsedFrom('range:constraintValue dirs:/test/',
+            q.parseBindings(
+              q.range('rangeKey1', q.bind('range'),
+                q.rangeOptions('max-occurs=10')),
+              q.parseFunction('directoryConstraint.xqy', q.bind('dirs'))
+            ))
+        ).
           calculate(
-              q.facet('range', 'rangeKey1', q.facetOptions('item-frequency')),
-              q.facet('dirs', q.calculateFunction('directoryConstraint.xqy'))
-              ).
+            q.facet('range', 'rangeKey1', q.facetOptions('item-frequency')),
+            q.facet('dirs', q.calculateFunction('directoryConstraint.xqy'))
+          ).
           slice(0, 0)
-          )
+      )
         .result(function(response) {
           response.length.should.equal(1);
           response[0].should.have.property('facets');
@@ -171,7 +183,7 @@ describe('extension libraries', function(){
           response[0].facets.range.should.have.property('facetValues');
           response[0].facets.range.facetValues.length.should.be.greaterThan(0);
           done();
-          })
+        })
         .catch(done);
       // TODO: mix of implicit bindings for facets and explicit bindings
     });
@@ -180,100 +192,112 @@ describe('extension libraries', function(){
   var replaceModuleXQY = 'objectify.xqy';
   var replaceFSPathXQY = './test-basic/data/objectify.xqy';
   describe('when configuring a replacement library', function() {
-    it('should write the replacement library', function(done){
+    it('should write the replacement library', function(done) {
       this.timeout(3000);
       restAdminDB.config.patch.replace.write(replaceModuleXQY, [
-          {'role-name':'app-user',    capabilities:['execute']},
-          {'role-name':'app-builder', capabilities:['execute', 'read', 'update']}
-        ], fs.createReadStream(replaceFSPathXQY))
-      .result(function(response){done();})
-      .catch(done);
+        {'role-name': 'app-user',    capabilities: ['execute']},
+        {'role-name': 'app-builder', capabilities: ['execute', 'read', 'update']}
+      ], fs.createReadStream(replaceFSPathXQY))
+        .result(function(response) {
+          done();
+        })
+        .catch(done);
     });
-    it('should read the replacement library', function(done){
+    it('should read the replacement library', function(done) {
       restAdminDB.config.patch.replace.read(replaceModuleXQY)
-      .result(function(source){
-        (!valcheck.isNullOrUndefined(source)).should.equal(true);
-        done();
+        .result(function(source) {
+          (!valcheck.isNullOrUndefined(source)).should.equal(true);
+          done();
         })
-      .catch(done);
+        .catch(done);
     });
-    it('should list the replacement libraries', function(done){
+    it('should list the replacement libraries', function(done) {
       restAdminDB.config.patch.replace.list()
-      .result(function(response){
-        response.should.have.property('assets');
-        response.assets.length.should.be.greaterThan(0);
-        done();
+        .result(function(response) {
+          response.should.have.property('assets');
+          response.assets.length.should.be.greaterThan(0);
+          done();
         })
-      .catch(done);
+        .catch(done);
     });
     it('should delete the replacement library', function(done) {
       restAdminDB.config.patch.replace.remove(replaceModuleXQY)
-      .result(function(response){
-        done();
+        .result(function(response) {
+          done();
         })
-      .catch(done);
+        .catch(done);
     });
   });
 
   var patchDoc = '/test/extlib/patchDoc1.json';
   describe('when using an XQuery replacement library', function() {
-    before(function(done){
+    before(function(done) {
       this.timeout(3000);
       restAdminDB.config.patch.replace.write(replaceModuleXQY, fs.createReadStream(replaceFSPathXQY))
-      .result(function(response) {
-        return db.documents.write({
-          uri: patchDoc,
-          contentType: 'application/json',
-          content: {
-            targetKey:'existing value'
+        .result(function(response) {
+          return db.documents.write({
+            uri: patchDoc,
+            contentType: 'application/json',
+            content: {
+              targetKey: 'existing value'
             }
           }).result();
         })
-      .then(function(response){done();})
-      .catch(done);
+        .then(function(response) {
+          done();
+        })
+        .catch(done);
     });
     after(function(done) {
       restAdminDB.config.query.custom.remove(replaceModuleXQY)
-      .result(function(response){done();})
-      .catch(done);
+        .result(function(response) {
+          done();
+        })
+        .catch(done);
     });
-    it('should apply', function(done){
+    it('should apply', function(done) {
       var p = marklogic.patchBuilder;
       db.documents.patch(patchDoc,
-          p.library(replaceModuleXQY),
-          p.replace('/targetKey', p.apply('value', {paramKey: 'parameter value'}))
-          )
-      .result(function(response){
-        return db.documents.read(patchDoc).result();
+        p.library(replaceModuleXQY),
+        p.replace('/targetKey', p.apply('value', {paramKey: 'parameter value'}))
+      )
+        .result(function(response) {
+          return db.documents.read(patchDoc).result();
         })
-      .then(function(documents) {
-        documents.length.should.equal(1);
-        var document = documents[0];
-        document.should.have.property('content');
-        document.content.should.have.property('targetKey');
-        document.content.targetKey.should.have.property('value');
-        document.content.targetKey.value.should.equal('existing value');
-        document.content.targetKey.should.have.property('paramKey');
-        document.content.targetKey.paramKey.should.equal('parameter value');
-        done();
+        .then(function(documents) {
+          documents.length.should.equal(1);
+          var document = documents[0];
+          document.should.have.property('content');
+          document.content.should.have.property('targetKey');
+          document.content.targetKey.should.have.property('value');
+          document.content.targetKey.value.should.equal('existing value');
+          document.content.targetKey.should.have.property('paramKey');
+          document.content.targetKey.paramKey.should.equal('parameter value');
+          done();
         })
-      .catch(done);
+        .catch(done);
     });
   });
 
   describe('when handling path encoding security', function() {
     it('should throw a user-facing Error (not TypeError) when a non-string path is passed to read()', function() {
-      (function() { restAdminDB.config.extlibs.read(42); }).should.throw(/must be a string/);
-      (function() { restAdminDB.config.extlibs.read({}); }).should.throw(/must be a string/);
+      (function() {
+        restAdminDB.config.extlibs.read(42);
+      }).should.throw(/must be a string/);
+      (function() {
+        restAdminDB.config.extlibs.read({});
+      }).should.throw(/must be a string/);
     });
 
     it('should throw a user-facing Error (not TypeError) when a non-string path is passed to remove()', function() {
-      (function() { restAdminDB.config.extlibs.remove(42); }).should.throw(/must be a string/);
+      (function() {
+        restAdminDB.config.extlibs.remove(42);
+      }).should.throw(/must be a string/);
     });
 
     it('should throw a user-facing Error (not TypeError) when a non-string path is passed to write()', function() {
       (function() {
-        restAdminDB.config.extlibs.write({ path: 42, contentType: 'application/xquery', source: Buffer.from('') });
+        restAdminDB.config.extlibs.write({path: 42, contentType: 'application/xquery', source: Buffer.from('')});
       }).should.throw(/must be a string/);
     });
 
@@ -314,13 +338,19 @@ describe('extension libraries', function(){
     it('should produce a correctly percent-encoded path when a name contains a space', function(done) {
       var spacedPath = 'my lib/module.xqy';
       restAdminDB.config.extlibs.read(spacedPath)
-        .result(function() { done(); },
-                function(err) {
-                  // A 404/403 response from MarkLogic is acceptable — it confirms that
-                  // the percent-encoded URL was sent and understood by the server.
-                  // A client-side URL construction error is a different failure class.
-                  if (err && (err.statusCode === 404 || err.statusCode === 403)) { done(); } else { done(err); }
-                });
+        .result(function() {
+          done();
+        },
+        function(err) {
+          // A 404/403 response from MarkLogic is acceptable — it confirms that
+          // the percent-encoded URL was sent and understood by the server.
+          // A client-side URL construction error is a different failure class.
+          if (err && (err.statusCode === 404 || err.statusCode === 403)) {
+            done();
+          } else {
+            done(err);
+          }
+        });
     });
 
     it('should produce the same encoded path for all three input forms', function(done) {

@@ -40,60 +40,63 @@ describe('temporal document', function() {
   it('should write and read temporal documents', function(done) {
     db.documents.write({
       temporalCollection: 'temporalCollection',
-      documents:[{
-          uri:         uri1,
-          contentType: 'application/json',
-          content: {
-            property1:       'belief 1',
-            systemStartTime: '1111-11-11T11:11:11Z',
-            systemEndTime:   '9999-12-31T23:59:59Z',
-            validStartTime:  validStart,
-            validEndTime:    validEnd
-          }
-        },{
-          uri:         uri2,
-          contentType: 'application/json',
-          content: {
-            property1:       'belief 2',
-            systemStartTime: '1111-11-11T11:11:11Z',
-            systemEndTime:   '9999-12-31T23:59:59Z',
-            validStartTime:  validStart,
-            validEndTime:    validEnd
-            }
-        }]})
-    .result(function(response){
-      var documents = response.documents;
-      documents.should.have.property('length');
-      documents.length.should.equal(2);
-      response.should.have.property('systemTime');
-      var uris = documents.map(function(document){return document.uri;});
-      return db.documents.read(uris).result();
+      documents: [{
+        uri: uri1,
+        contentType: 'application/json',
+        content: {
+          property1: 'belief 1',
+          systemStartTime: '1111-11-11T11:11:11Z',
+          systemEndTime: '9999-12-31T23:59:59Z',
+          validStartTime: validStart,
+          validEndTime: validEnd
+        }
+      }, {
+        uri: uri2,
+        contentType: 'application/json',
+        content: {
+          property1: 'belief 2',
+          systemStartTime: '1111-11-11T11:11:11Z',
+          systemEndTime: '9999-12-31T23:59:59Z',
+          validStartTime: validStart,
+          validEndTime: validEnd
+        }
+      }]})
+      .result(function(response) {
+        var documents = response.documents;
+        documents.should.have.property('length');
+        documents.length.should.equal(2);
+        response.should.have.property('systemTime');
+        var uris = documents.map(function(document) {
+          return document.uri;
+        });
+        return db.documents.read(uris).result();
       })
-    .then(function(documents){
-      documents.should.have.property('length');
-      documents.length.should.equal(2);
-      var latestNow = Date.now();
-      for (var i=0; i < 2; i++) {
-        var document = documents[i];
-        document.should.have.property('content');
-        document.content.should.have.property('systemStartTime');
-        var documentStart = new Date(document.content.systemStartTime).getTime();
-        latestNow.should.be.greaterThan(documentStart);
-      }
-      done();})
-    .catch(done);
+      .then(function(documents) {
+        documents.should.have.property('length');
+        documents.length.should.equal(2);
+        var latestNow = Date.now();
+        for (var i = 0; i < 2; i++) {
+          var document = documents[i];
+          document.should.have.property('content');
+          document.content.should.have.property('systemStartTime');
+          var documentStart = new Date(document.content.systemStartTime).getTime();
+          latestNow.should.be.greaterThan(documentStart);
+        }
+        done();
+      })
+      .catch(done);
   });
   it('should advance the LSQT', function(done) {
     restAdminDB.documents.advanceLsqt('temporalCollection', 60)
-    .result(function(response) {
-      response.should.have.property('lsqt');
-      var parsed = Date.parse(response['lsqt']);
-      valcheck.isNumber(parsed).should.equal(true);
-      done();
+      .result(function(response) {
+        response.should.have.property('lsqt');
+        var parsed = Date.parse(response['lsqt']);
+        valcheck.isNumber(parsed).should.equal(true);
+        done();
       })
-    .catch(done);
+      .catch(done);
   });
-/* TODO: requires a REST interface to temporal:advance-lsqt() to create the collection LSQT document
+  /* TODO: requires a REST interface to temporal:advance-lsqt() to create the collection LSQT document
   it('should query temporal documents relative to lsqt', function(done) {
     db.documents.query(q.where(
         q.lsqtQuery('temporalCollection')
@@ -114,73 +117,73 @@ describe('temporal document', function() {
   it('should query a range of temporal documents', function(done) {
     db.documents.query(q.where(
       q.periodRange('validTime', 'aln_contained_by', q.period(rangeStart, rangeEnd))
-      ))
-    .result(function(documents) {
-      documents.should.have.property('length');
-      documents.length.should.equal(2);
-      var checked = documents.filter(function(document){
-        return document.uri === uri1 || document.uri === uri2;
+    ))
+      .result(function(documents) {
+        documents.should.have.property('length');
+        documents.length.should.equal(2);
+        var checked = documents.filter(function(document) {
+          return document.uri === uri1 || document.uri === uri2;
         });
-      checked.should.have.property('length');
-      checked.length.should.equal(2);
-      done();
+        checked.should.have.property('length');
+        checked.length.should.equal(2);
+        done();
       })
-    .catch(done);
+      .catch(done);
   });
   it('should remove temporal documents', function(done) {
     var delUri1 = '/test/temporal/deletableDoc1.json';
     db.documents.write({
       temporalCollection: 'temporalCollection',
-      documents:[{
-          uri: delUri1,
-          contentType: 'application/json',
-          content: {
-            property1:       'deletable belief',
-            systemStartTime: '1111-11-11T11:11:11Z',
-            systemEndTime:   '9999-12-31T23:59:59Z',
-            validStartTime:  validStart,
-            validEndTime:    validEnd
-          }
-        }]})
-    .result(function(response) {
-      response.should.have.property('systemTime');
-      return db.documents.remove({
-        temporalCollection: 'temporalCollection',
-        uris: delUri1
+      documents: [{
+        uri: delUri1,
+        contentType: 'application/json',
+        content: {
+          property1: 'deletable belief',
+          systemStartTime: '1111-11-11T11:11:11Z',
+          systemEndTime: '9999-12-31T23:59:59Z',
+          validStartTime: validStart,
+          validEndTime: validEnd
+        }
+      }]})
+      .result(function(response) {
+        response.should.have.property('systemTime');
+        return db.documents.remove({
+          temporalCollection: 'temporalCollection',
+          uris: delUri1
         }).result();
       })
-    .then(function(response) {
-      response.should.have.property('systemTime');
-      return db.documents.query(q.where(
+      .then(function(response) {
+        response.should.have.property('systemTime');
+        return db.documents.query(q.where(
           q.document(delUri1),
           q.periodRange('validTime', 'aln_contained_by', q.period(rangeStart, rangeEnd))
         )).result();
       })
-    .then(function(documents) {
-      documents.should.have.property('length');
-      documents.length.should.equal(1);
-      var latestNow = Date.now();
-      var document = documents[0];
-      document.should.have.property('content');
-      document.content.should.have.property('systemEndTime');
-      var documentEnd = new Date(document.content.systemEndTime).getTime();
-      latestNow.should.be.greaterThan(documentEnd);
-      done();
+      .then(function(documents) {
+        documents.should.have.property('length');
+        documents.length.should.equal(1);
+        var latestNow = Date.now();
+        var document = documents[0];
+        document.should.have.property('content');
+        document.content.should.have.property('systemEndTime');
+        var documentEnd = new Date(document.content.systemEndTime).getTime();
+        latestNow.should.be.greaterThan(documentEnd);
+        done();
       })
-    .catch(done);
+      .catch(done);
   });
 });
 
 function getBaseSeconds(date) {
   var seconds = date.getSeconds();
 
-  var floor=0;
+  var floor = 0;
   while (floor < 50) {
     var ceiling = floor + 10;
     if (seconds < ceiling) {
       break;
     }
-    floor=ceiling;
+    floor = ceiling;
   }
   seconds = floor;
 

@@ -16,20 +16,20 @@ const testlib = require("../etc/test-lib");
 let serverConfiguration = {};
 
 describe('search', function() {
-  before(function (done) {
+  before(function(done) {
     this.timeout(6000);
     try {
       testlib.findServerConfiguration(serverConfiguration);
-      setTimeout(()=>done(), 3000);
-    } catch(error){
+      setTimeout(() => done(), 3000);
+    } catch (error) {
       done(error);
     }
   });
   describe('accessors', function() {
     it('basic', function(done) {
       execPlan(
-          p.fromSearch(p.cts.wordQuery('trumpet'))
-           .orderBy(p.desc('score'))
+        p.fromSearch(p.cts.wordQuery('trumpet'))
+          .orderBy(p.desc('score'))
       ).then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -41,8 +41,8 @@ describe('search', function() {
     });
     it('query shortcut', function(done) {
       execPlan(
-          p.fromSearch('trumpet')
-           .orderBy(p.desc('score'))
+        p.fromSearch('trumpet')
+          .orderBy(p.desc('score'))
       ).then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -55,8 +55,8 @@ describe('search', function() {
     it('columns', function(done) {
       this.timeout(5000)
       execPlan(
-          p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'),
-                  ['fragmentId', p.col('confidence'), 'fitness', p.as('weight', p.col('quality'))])
+        p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'),
+          ['fragmentId', p.col('confidence'), 'fitness', p.as('weight', p.col('quality'))])
       ).then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -71,8 +71,8 @@ describe('search', function() {
     });
     it('qualifier', function(done) {
       execPlan(
-          p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'), null, 'relevance')
-           .orderBy(p.desc('score'))
+        p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'), null, 'relevance')
+          .orderBy(p.desc('score'))
       ).then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -84,9 +84,9 @@ describe('search', function() {
     });
     it('qualified columns', function(done) {
       execPlan(
-          p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'),
-              ['fragmentId', p.col('confidence'), 'fitness', p.as('weight', p.col('quality'))],
-              'relevance')
+        p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'),
+          ['fragmentId', p.col('confidence'), 'fitness', p.as('weight', p.col('quality'))],
+          'relevance')
       ).then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -101,8 +101,8 @@ describe('search', function() {
     });
     it('columns with options', function(done) {
       execPlan(
-          p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'),
-                  ['score', 'quality'], null, {scoreMethod:'simple', qualityWeight:0})
+        p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'),
+          ['score', 'quality'], null, {scoreMethod: 'simple', qualityWeight: 0})
       ).then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -115,9 +115,9 @@ describe('search', function() {
     });
     it('with fragment id column', function(done) {
       execPlan(
-          p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'))
-           .limit(1)
-           .select(p.as('fragmentIdCheck', p.isDefined(p.col('fragmentId'))))
+        p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'))
+          .limit(1)
+          .select(p.as('fragmentIdCheck', p.isDefined(p.col('fragmentId'))))
       ).then(function(response) {
         const output = getResults(response);
         should(output.length).equal(1);
@@ -129,8 +129,8 @@ describe('search', function() {
   describe('convenience', function() {
     it('basic', function(done) {
       execPlan(
-          p.fromSearchDocs('trumpet')
-           .orderBy(p.desc('score'))
+        p.fromSearchDocs('trumpet')
+          .orderBy(p.desc('score'))
       ).then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -150,8 +150,8 @@ describe('search', function() {
     });
     it('qualified', function(done) {
       execPlan(
-          p.fromSearchDocs(p.cts.wordQuery('trumpet'), 'relevance')
-           .orderBy(p.desc('score'))
+        p.fromSearchDocs(p.cts.wordQuery('trumpet'), 'relevance')
+          .orderBy(p.desc('score'))
       ).then(function(response) {
         const output = getResults(response);
         should(output.length).equal(2);
@@ -169,12 +169,12 @@ describe('search', function() {
         done();
       }).catch(error => done(error));
     });
-// console.log(JSON.stringify(output, null, 2));
+    // console.log(JSON.stringify(output, null, 2));
   });
 
   describe('tests for new scoring methods - bm25, random and zero using fromSearch.', function() {
-    before(function (done) {
-      if(serverConfiguration.serverVersion < 12) {
+    before(function(done) {
+      if (serverConfiguration.serverVersion < 12) {
         this.skip();
       }
       done();
@@ -182,8 +182,8 @@ describe('search', function() {
 
     it('should search documents with bm25', function(done) {
       execPlan(
-          p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'),
-              ['score', 'quality'], null, { scoreMethod: 'bm25', bm25LengthWeight: 0.25 })
+        p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'),
+          ['score', 'quality'], null, {scoreMethod: 'bm25', bm25LengthWeight: 0.25})
       ).then(function(response) {
         assert(response.columns != null);
         assert(response.rows != null);
@@ -193,13 +193,13 @@ describe('search', function() {
 
     it('should throw error with invalid bm25LengthWeight', function(done) {
       execPlan(
-          p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'),
-              ['score', 'quality'], null, { scoreMethod: 'bm25', bm25LengthWeight: 99 })
+        p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'),
+          ['score', 'quality'], null, {scoreMethod: 'bm25', bm25LengthWeight: 99})
       ).catch(error => {
-        try{
+        try {
           assert(error.body.errorResponse.message.toString().includes('Invalid option "bm25-length-weight=99'));
           done();
-        } catch(error){
+        } catch (error) {
           done(error);
         }
       });
@@ -208,10 +208,10 @@ describe('search', function() {
     it('should throw error with string values for bm25LengthWeight', function(done) {
       try {
         execPlan(
-            p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'),
-                ['score', 'quality'], null, { scoreMethod: 'bm25', bm25LengthWeight: 'abc' })
+          p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'),
+            ['score', 'quality'], null, {scoreMethod: 'bm25', bm25LengthWeight: 'abc'})
         );
-      } catch(error){
+      } catch (error) {
         assert(error.message.toString().includes('bm25LengthWeight must be a number'));
         done();
       }
@@ -219,12 +219,12 @@ describe('search', function() {
 
     it('should search documents with zero scoring method', function(done) {
       execPlan(
-          p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'),
-              ['score', 'quality'], null, { scoreMethod: 'zero'})
+        p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'),
+          ['score', 'quality'], null, {scoreMethod: 'zero'})
       ).then(function(response) {
         assert(response.columns != null);
         assert(response.rows != null);
-        for(let i=0; i<response.rows.length; i++){
+        for (let i = 0; i < response.rows.length; i++) {
           assert(response.rows[i].score.value == 0)
         }
         done();
@@ -233,8 +233,8 @@ describe('search', function() {
 
     it('should search documents with random scoring method', function(done) {
       execPlan(
-          p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'),
-              ['score', 'quality'], null, { scoreMethod: 'random'})
+        p.fromSearch(p.cts.jsonPropertyValueQuery('instrument', 'trumpet'),
+          ['score', 'quality'], null, {scoreMethod: 'random'})
       ).then(function(response) {
         assert(response.columns != null);
         assert(response.rows != null);
@@ -244,8 +244,8 @@ describe('search', function() {
   });
 
   describe('tests for new scoring methods - bm25, random and zero using fromSearchDocs', function() {
-    before(function (done) {
-      if(serverConfiguration.serverVersion < 12) {
+    before(function(done) {
+      if (serverConfiguration.serverVersion < 12) {
         this.skip();
       }
       done();
@@ -253,7 +253,7 @@ describe('search', function() {
 
     it('should search documents with bm25', function(done) {
       execPlan(
-          p.fromSearchDocs('Armstrong', null, {scoreMethod:'bm25', bm25LengthWeight:0.75})
+        p.fromSearchDocs('Armstrong', null, {scoreMethod: 'bm25', bm25LengthWeight: 0.75})
       ).then(function(response) {
         assert(response.columns != null);
         assert(response.rows != null);
@@ -263,12 +263,12 @@ describe('search', function() {
 
     it('should throw error with invalid bm25LengthWeight', function(done) {
       execPlan(
-          p.fromSearchDocs('Armstrong', null, {scoreMethod:'bm25', bm25LengthWeight:87})
+        p.fromSearchDocs('Armstrong', null, {scoreMethod: 'bm25', bm25LengthWeight: 87})
       ).catch(error => {
-        try{
+        try {
           assert(error.body.errorResponse.message.toString().includes('Invalid option "bm25-length-weight=87'));
           done();
-        } catch(error){
+        } catch (error) {
           done(error);
         }
       });
@@ -277,9 +277,9 @@ describe('search', function() {
     it('should throw error with string values for bm25LengthWeight', function(done) {
       try {
         execPlan(
-            p.fromSearchDocs('Armstrong', null, {scoreMethod:'bm25', bm25LengthWeight: 'abc'})
+          p.fromSearchDocs('Armstrong', null, {scoreMethod: 'bm25', bm25LengthWeight: 'abc'})
         );
-      } catch(error){
+      } catch (error) {
         assert(error.message.toString().includes('bm25LengthWeight must be a number'));
         done();
       }
@@ -287,11 +287,11 @@ describe('search', function() {
 
     it('should search documents with zero scoring method', function(done) {
       execPlan(
-          p.fromSearchDocs('Armstrong', null, { scoreMethod: 'zero'})
+        p.fromSearchDocs('Armstrong', null, {scoreMethod: 'zero'})
       ).then(function(response) {
         assert(response.columns != null);
         assert(response.rows != null);
-        for(let i=0; i<response.rows.length; i++){
+        for (let i = 0; i < response.rows.length; i++) {
           assert(response.rows[i].score.value == 0);
         }
         done();
@@ -300,7 +300,7 @@ describe('search', function() {
 
     it('should search documents with random scoring method', function(done) {
       execPlan(
-          p.fromSearchDocs('Armstrong', null, { scoreMethod: 'random'})
+        p.fromSearchDocs('Armstrong', null, {scoreMethod: 'random'})
       ).then(function(response) {
         assert(response.columns != null);
         assert(response.rows != null);
@@ -367,9 +367,9 @@ describe('search', function() {
         p.fromSearch(
           p.cts.wordQuery('dog')
         )
-        .joinDocAndUri('doc', 'uri', p.fragmentIdCol('fragmentId'))
-        .orderBy('uri')
-        .select(['uri', 'doc'])
+          .joinDocAndUri('doc', 'uri', p.fragmentIdCol('fragmentId'))
+          .orderBy('uri')
+          .select(['uri', 'doc'])
       ).then(function(response) {
         const output = getResults(response);
         assert(output.length === 1, 'Expected exactly 1 document containing "dog" with default fragment');
@@ -384,7 +384,7 @@ describe('search', function() {
     it('TC0b: should throw error for invalid fragment value', function() {
       assert.throws(function() {
         p.fromSearch(
-          p.cts.wordQuery('dog'), null, null, { fragment: 'unknown' }
+          p.cts.wordQuery('dog'), null, null, {fragment: 'unknown'}
         );
       }, /fragment can only be/);
     });
@@ -394,11 +394,11 @@ describe('search', function() {
       execPlan(
         p.fromSearch(
           p.cts.locksFragmentQuery(p.cts.wordQuery('dog')),
-          null, null, { fragment: 'locks' }
+          null, null, {fragment: 'locks'}
         )
-        .joinDocAndUri('doc', 'uri', p.fragmentIdCol('fragmentId'))
-        .orderBy('uri')
-        .select(['uri', 'doc'])
+          .joinDocAndUri('doc', 'uri', p.fragmentIdCol('fragmentId'))
+          .orderBy('uri')
+          .select(['uri', 'doc'])
       ).then(function(response) {
         const output = getResults(response);
         assert(output.length === 1, 'Expected exactly 1 result from locks fragment');
@@ -414,11 +414,11 @@ describe('search', function() {
       execPlan(
         p.fromSearch(
           p.cts.wordQuery('opticfragmentpropvalue'),
-          null, null, { fragment: 'properties' }
+          null, null, {fragment: 'properties'}
         )
-        .joinDocAndUri('doc', 'uri', p.fragmentIdCol('fragmentId'))
-        .orderBy('uri')
-        .select(['uri', 'doc'])
+          .joinDocAndUri('doc', 'uri', p.fragmentIdCol('fragmentId'))
+          .orderBy('uri')
+          .select(['uri', 'doc'])
       ).then(function(response) {
         const output = getResults(response);
         assert(output.length === 1, 'Expected exactly 1 result from properties fragment');
@@ -434,11 +434,11 @@ describe('search', function() {
       execPlan(
         p.fromSearch(
           p.cts.locksFragmentQuery(p.cts.wordQuery('dog')),
-          null, null, { fragment: 'any' }
+          null, null, {fragment: 'any'}
         )
-        .joinDocAndUri('doc', 'uri', p.fragmentIdCol('fragmentId'))
-        .orderBy('uri')
-        .select(['uri', 'doc'])
+          .joinDocAndUri('doc', 'uri', p.fragmentIdCol('fragmentId'))
+          .orderBy('uri')
+          .select(['uri', 'doc'])
       ).then(function(response) {
         const output = getResults(response);
         assert(output.length > 1, 'Expected multiple rows (all fragment types) with fragment:any');
@@ -454,11 +454,11 @@ describe('search', function() {
       execPlan(
         p.fromSearch(
           p.cts.wordQuery('dog'),
-          null, null, { fragment: 'document' }
+          null, null, {fragment: 'document'}
         )
-        .joinDocAndUri('doc', 'uri', p.fragmentIdCol('fragmentId'))
-        .orderBy('uri')
-        .select(['uri', 'doc'])
+          .joinDocAndUri('doc', 'uri', p.fragmentIdCol('fragmentId'))
+          .orderBy('uri')
+          .select(['uri', 'doc'])
       ).then(function(response) {
         const output = getResults(response);
         assert(output.length === 1, 'Expected exactly 1 document containing "dog"');
@@ -475,11 +475,11 @@ describe('search', function() {
     it('TC5: explain() on a locks fragment plan should return a valid plan structure', function(done) {
       const plan = p.fromSearch(
         p.cts.locksFragmentQuery(p.cts.wordQuery('dog')),
-        null, null, { fragment: 'locks' }
+        null, null, {fragment: 'locks'}
       )
-      .joinDocAndUri('doc', 'uri', p.fragmentIdCol('fragmentId'))
-      .orderBy('uri')
-      .select(['uri', 'doc']);
+        .joinDocAndUri('doc', 'uri', p.fragmentIdCol('fragmentId'))
+        .orderBy('uri')
+        .select(['uri', 'doc']);
 
       pbb.explainPlan(plan)
         .then(function(output) {
@@ -496,10 +496,10 @@ describe('search', function() {
         p.fromSearchDocs(
           p.cts.locksFragmentQuery(p.cts.wordQuery('dog')),
           null,
-          { fragment: 'locks' }
+          {fragment: 'locks'}
         )
-        .orderBy('uri')
-        .select(['uri', 'doc'])
+          .orderBy('uri')
+          .select(['uri', 'doc'])
       ).then(function(response) {
         const output = getResults(response);
         assert(output.length === 1, 'Expected exactly 1 result from fromSearchDocs with fragment:locks');

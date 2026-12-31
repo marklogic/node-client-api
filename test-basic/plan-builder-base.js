@@ -14,36 +14,36 @@ const planBuilder = marklogic.planBuilder;
 
 const rowMgr = dbReader.rows;
 
-const lit = planBuilder.fromLiterals({rowId:1});
+const lit = planBuilder.fromLiterals({rowId: 1});
 
 function makeInput(values) {
-    if (values === void 0) {
-        return lit;
-    }
-    return lit.select(values.map((value, i) => planBuilder.as(String(i + 1), value)));
+  if (values === void 0) {
+    return lit;
+  }
+  return lit.select(values.map((value, i) => planBuilder.as(String(i + 1), value)));
 }
 function makeTest(input, expression) {
-    return input.select(planBuilder.as('t', expression));
+  return input.select(planBuilder.as('t', expression));
 }
 function execPlan(query, bindings, output) {
   const plan = JSON.stringify(query.export());
-// console.log(plan);
+  // console.log(plan);
   const rowOutput = (output === void 0 || output === null) ? 'object' : output;
   if (bindings === void 0 || bindings === null) {
     return rowMgr.query(plan, {format: 'json', structure: rowOutput});
   }
-  return rowMgr.query(plan, {format: 'json', structure: rowOutput, bindings:bindings});
+  return rowMgr.query(plan, {format: 'json', structure: rowOutput, bindings: bindings});
 }
 function explainPlan(query, format) {
   const plan = JSON.stringify(query.export());
   return rowMgr.explain(plan, (format === void 0 || format === null) ? 'json' : format);
 }
 function generateViewPlan(query, schema, view, queryType) {
-    const plan = JSON.stringify(query.export());
-    return rowMgr.generateView(plan, schema, view, queryType);
+  const plan = JSON.stringify(query.export());
+  return rowMgr.generateView(plan, schema, view, queryType);
 }
 function testPlan(values, expression) {
-    return execPlan(makeTest(makeInput(values), expression));
+  return execPlan(makeTest(makeInput(values), expression));
 }
 function getResults(response) {
   if (response.statusCode >= 500) {
@@ -68,24 +68,24 @@ function makeSelectCall(list) {
   return lit.select(list);
 }
 function makeSelectExport(list) {
-  return {$optic:{ns:'op', fn:'operators', args:[
-    {ns:'op', fn:'from-literals', args:[[{rowId:1}]]},
-    {ns:'op', fn:'select', args: Array.isArray(list) ? list : [list] }
+  return {$optic: {ns: 'op', fn: 'operators', args: [
+    {ns: 'op', fn: 'from-literals', args: [[{rowId: 1}]]},
+    {ns: 'op', fn: 'select', args: Array.isArray(list) ? list : [list]}
   ]}};
 }
 
 module.exports = {
-    dbReader:         dbReader,
-    dbWriter:         dbWriter,
-    planBuilder:      planBuilder,
-    execPlan:         execPlan,
-    explainPlan:      explainPlan,
-    getResult:        getResult,
-    getResults:       getResults,
-    makeInput:        makeInput,
-    makeSelectCall:   makeSelectCall,
-    makeSelectExport: makeSelectExport,
-    makeTest:         makeTest,
-    testPlan:         testPlan,
-    generateViewPlan: generateViewPlan
+  dbReader: dbReader,
+  dbWriter: dbWriter,
+  planBuilder: planBuilder,
+  execPlan: execPlan,
+  explainPlan: explainPlan,
+  getResult: getResult,
+  getResults: getResults,
+  makeInput: makeInput,
+  makeSelectCall: makeSelectCall,
+  makeSelectExport: makeSelectExport,
+  makeTest: makeTest,
+  testPlan: testPlan,
+  generateViewPlan: generateViewPlan
 };

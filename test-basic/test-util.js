@@ -15,5 +15,5 @@ ValueStream.prototype._read = function() {
 };
 
 module.exports = {
-    ValueStream: ValueStream
+  ValueStream: ValueStream
 };

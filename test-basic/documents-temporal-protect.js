@@ -11,11 +11,11 @@ describe('temporal protect', function() {
   var DEFAULT_LEVEL = 'noDelete';
   var archiveFile = __dirname + '/temp.txt';
   var content = {
-    property1:       'original',
+    property1: 'original',
     systemStartTime: '1111-11-11T11:11:11Z',
-    systemEndTime:   '9999-12-31T23:59:59Z',
-    validStartTime:  '1111-11-11T11:11:11Z',
-    validEndTime:    '9999-12-31T23:59:59Z'
+    systemEndTime: '9999-12-31T23:59:59Z',
+    validStartTime: '1111-11-11T11:11:11Z',
+    validEndTime: '9999-12-31T23:59:59Z'
   };
   it('should protect a temporal document with duration and default level', function(done) {
     db.documents.write({
@@ -24,7 +24,7 @@ describe('temporal protect', function() {
         content: content
       },
       temporalCollection: 'temporalCollection'
-    }).result(function(response){
+    }).result(function(response) {
       return db.documents.protect({
         uri: 'tempDoc1.json',
         temporalCollection: 'temporalCollection',
@@ -38,7 +38,7 @@ describe('temporal protect', function() {
         uris: 'tempDoc1.json',
         categories: 'metadataValues'
       }).result();
-    }).then(function(response){
+    }).then(function(response) {
       var m = response[0];
       m.should.have.property('metadataValues');
       m.metadataValues.should.have.property('temporalDocURI');
@@ -50,7 +50,7 @@ describe('temporal protect', function() {
         uri: 'tempDoc1.json',
         temporalCollection: 'temporalCollection'
       }).result();
-    }).then(function(response){
+    }).then(function(response) {
       done();
     }).catch(done);
   });
@@ -61,7 +61,7 @@ describe('temporal protect', function() {
         content: content
       },
       temporalCollection: 'temporalCollection'
-    }).result(function(response){
+    }).result(function(response) {
       return db.documents.protect({
         uri: 'tempDoc2.json',
         temporalCollection: 'temporalCollection',
@@ -76,7 +76,7 @@ describe('temporal protect', function() {
         uris: 'tempDoc2.json',
         categories: 'metadataValues'
       }).result();
-    }).then(function(response){
+    }).then(function(response) {
       var m = response[0];
       m.should.have.property('metadataValues');
       m.metadataValues.should.have.property('temporalDocURI');
@@ -91,7 +91,7 @@ describe('temporal protect', function() {
         uri: 'tempDoc2.json',
         temporalCollection: 'temporalCollection'
       }).result();
-    }).then(function(response){
+    }).then(function(response) {
       done();
     }).catch(done);
   });
@@ -105,14 +105,14 @@ describe('temporal protect', function() {
         content: content
       },
       temporalCollection: 'temporalCollection'
-    }).result(function(response){
+    }).result(function(response) {
       return db.documents.protect({
         uri: 'tempDoc3.json',
         temporalCollection: 'temporalCollection',
         duration: 'PT0S',
         archivePath: archiveFile
       }).result();
-    }).then(function(response){
+    }).then(function(response) {
       response.uri.should.equal('tempDoc3.json');
       response.temporalCollection.should.equal('temporalCollection');
       response.level.should.equal(DEFAULT_LEVEL);
@@ -120,7 +120,7 @@ describe('temporal protect', function() {
         uris: 'tempDoc3.json',
         categories: 'metadataValues'
       }).result();
-    }).then(function(response){
+    }).then(function(response) {
       var m = response[0];
       m.should.have.property('metadataValues');
       m.metadataValues.should.have.property('temporalDocURI');
@@ -134,7 +134,7 @@ describe('temporal protect', function() {
         uri: 'tempDoc3.json',
         temporalCollection: 'temporalCollection'
       }).result();
-    }).then(function(response){
+    }).then(function(response) {
       fs.unlinkSync(archiveFile);
       done();
     }).catch(done);
@@ -146,14 +146,14 @@ describe('temporal protect', function() {
         content: content
       },
       temporalCollection: 'temporalCollection'
-    }).result(function(response){
+    }).result(function(response) {
       return db.documents.protect({
         uri: 'tempDoc4.json',
         temporalCollection: 'temporalCollection',
         expireTime: '2016-01-01T12:34:56.7890-07:00',
         level: 'noUpdate'
       }).result();
-    }).then(function(response){
+    }).then(function(response) {
       response.uri.should.equal('tempDoc4.json');
       response.temporalCollection.should.equal('temporalCollection');
       response.level.should.equal('noUpdate');
@@ -163,7 +163,7 @@ describe('temporal protect', function() {
         expireTime: '2016-01-01T12:34:56.7890-07:00',
         level: 'noUpdate'
       }).result();
-    }).then(function(response){
+    }).then(function(response) {
       response.uri.should.equal('tempDoc4.json');
       response.temporalCollection.should.equal('temporalCollection');
       response.level.should.equal('noUpdate');
@@ -171,7 +171,7 @@ describe('temporal protect', function() {
         uri: 'tempDoc4.json',
         temporalCollection: 'temporalCollection'
       }).result();
-    }).then(function(response){
+    }).then(function(response) {
       done();
     }).catch(done);
   });
