@@ -1,26 +1,26 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
-var valcheck = require('core-util-is');
+const fs = require('fs');
+const valcheck = require('core-util-is');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('merge stream graph test', function() {
-  var graphUri   = 'marklogic.com/stream/merge/people';
-  var graphPath1  = __dirname + '/data/people3.ttl';
-  var graphPath2  = __dirname + '/data/people4.ttl';
-  var sparqlPath = __dirname + '/data/people.rq';
+  const graphUri   = 'marklogic.com/stream/merge/people';
+  const graphPath1  = __dirname + '/data/people3.ttl';
+  const graphPath2  = __dirname + '/data/people4.ttl';
+  const sparqlPath = __dirname + '/data/people.rq';
 
   it('should write the first graph with stream', function(done) {
     this.timeout(10000);
-    var ws = db.graphs.createWriteStream(graphUri, 'text/turtle');
+    const ws = db.graphs.createWriteStream(graphUri, 'text/turtle');
     ws.result(function(response) {
       //console.log(JSON.stringify(response, null, 4));
       response.should.have.property('graph');
@@ -32,7 +32,7 @@ describe('merge stream graph test', function() {
 
   it('should merge the second graph with stream', function(done) {
     this.timeout(10000);
-    var ws = db.graphs.createMergeStream(graphUri, 'text/turtle');
+    const ws = db.graphs.createMergeStream(graphUri, 'text/turtle');
     ws.result(function(response) {
       //console.log(JSON.stringify(response, null, 4));
       response.should.have.property('graph');
@@ -53,7 +53,7 @@ describe('merge stream graph test', function() {
     db.graphs.read(graphUri, 'text/n3').stream('chunked').
       on('data', function(data) {
         (!valcheck.isNullOrUndefined(data)).should.equal(true);
-        var strData = data.toString();
+        const strData = data.toString();
         //console.log(strData);
         strData.should.containEql('p0:person1      a               p0:Person ;');
         strData.should.containEql('                foaf:knows      p0:person2 ;');
@@ -100,7 +100,7 @@ describe('merge stream graph test', function() {
         response.head.vars[1].should.equal('personName2');
         response.should.have.property('results');
         response.results.should.have.property('bindings');
-        var strResponse = JSON.stringify(response);
+        const strResponse = JSON.stringify(response);
         //console.log(strResponse);
         strResponse.should.containEql('Person 2');
         strResponse.should.containEql('Person 12');

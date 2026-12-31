@@ -1,18 +1,18 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
 
-var valcheck     = require('core-util-is');
+const valcheck     = require('core-util-is');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 //var testutil   = require('./test-util.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
+const marklogic = require('../');
+const q = marklogic.queryBuilder;
 
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('quick path', function() {
   before(function(done) {
@@ -171,7 +171,7 @@ describe('quick path', function() {
       });
   });
   it('should remove a document', function(done) {
-    var docUri = ['/test/query/matchDir/doc3.json'];
+    const docUri = ['/test/query/matchDir/doc3.json'];
     dbWriter.remove(docUri).
       result(function(uri) {
         docUri.should.eql(uri);
@@ -244,7 +244,7 @@ describe('quick path', function() {
   });
 
   it('should remove matchCollectionNew', function(done) {
-    var collectionUri = '/matchCollectionNew';
+    const collectionUri = '/matchCollectionNew';
     this.timeout(10000);
     dbWriter.removeCollection(collectionUri).
       result(function(collection) {
@@ -258,7 +258,7 @@ describe('quick path', function() {
   });
 
   it('should remove a collection', function(done) {
-    var collectionUri = '/matchCollection1';
+    const collectionUri = '/matchCollection1';
     this.timeout(10000);
     dbWriter.removeCollection(collectionUri).
       result(function(collection) {

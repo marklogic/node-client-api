@@ -157,7 +157,7 @@ describe('Nodejs Optic cts queries test', function() {
   });
 
   it('TEST 5 - setup for tripleRangeQuery on fromTriples', function(done) {
-    var src =
+    const src =
      `declareUpdate();
      var sem = require("/MarkLogic/semantics.xqy");
 
@@ -232,7 +232,7 @@ describe('Nodejs Optic cts queries test', function() {
   });
 
   it('TEST 7 - cleanup for tripleRangeQuery on fromTriples', function(done) {
-    var src =
+    const src =
      `declareUpdate();
       var sem = require("/MarkLogic/semantics.xqy");
       sem.graphDelete(sem.iri("opticRdfTest"))`;

@@ -1,16 +1,16 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
+const marklogic = require('../');
+const q = marklogic.queryBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('document query sort test', function() {
   before(function(done) {
@@ -99,7 +99,7 @@ describe('document query sort test', function() {
       ).
         orderBy(q.sort('popularity', 'descending'))
     ).result(function(response) {
-      var document = response[0];
+      const document = response[0];
       response.length.should.equal(5);
       //console.log(JSON.stringify(response, null, 4));
       document.content.popularity.should.equal(5);
@@ -114,7 +114,7 @@ describe('document query sort test', function() {
       ).
         orderBy(q.sort('popularity', 'ascending'))
     ).result(function(response) {
-      var document = response[0];
+      const document = response[0];
       response.length.should.equal(5);
       //console.log(JSON.stringify(response, null, 4));
       document.content.popularity.should.equal(3);

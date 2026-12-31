@@ -1,21 +1,21 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
-var fs = require('fs');
+const should = require('should');
+const fs = require('fs');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const marklogic = require('../');
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('Graphs transaction remove test', function() {
-  var graphUri   = 'marklogic.com/tx/peoplerem';
-  var graphPath  = __dirname + '/data/people3.ttl';
-  var graphPath2 = __dirname + '/data/people4.ttl';
+  const graphUri   = 'marklogic.com/tx/peoplerem';
+  const graphPath  = __dirname + '/data/people3.ttl';
+  const graphPath2 = __dirname + '/data/people4.ttl';
 
-  var tid = 0;
-  var tid2 = 0;
+  let tid = 0;
+  let tid2 = 0;
 
   it('should do graph transaction remove combo', function(done) {
     db.transactions.open({transactionName: 'sparqlTx', timeLimit: 30})
@@ -59,7 +59,7 @@ describe('Graphs transaction remove test', function() {
       .then(function(response) {
         //console.log('Read graph metadata transaction 1');
         //console.log(JSON.stringify(response, null, 2));
-        var permissionsFound = 0;
+        let permissionsFound = 0;
         response.permissions.forEach(function(permission) {
           switch (permission['role-name']) {
           case 'app-user':
@@ -150,7 +150,7 @@ describe('Graphs transaction remove test', function() {
       .then(function(response) {
         //console.log('Read graph permissions transaction 2');
         //console.log(JSON.stringify(response, null, 2));
-        var permissionsFound = 0;
+        let permissionsFound = 0;
         response.permissions.forEach(function(permission) {
           switch (permission['role-name']) {
           case 'app-user':

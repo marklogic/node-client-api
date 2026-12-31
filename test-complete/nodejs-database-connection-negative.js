@@ -1,11 +1,11 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
+const marklogic = require('../');
+const q = marklogic.queryBuilder;
 
 
 describe('Database connection negative test', function() {
@@ -99,7 +99,7 @@ describe('Database connection negative test', function() {
   it('Verify release client error message', function(done) {
     try {
 
-      var db = marklogic.createDatabaseClient({
+      const db = marklogic.createDatabaseClient({
         host: 'localhost',
         port: '8015',
         user: 'admin',

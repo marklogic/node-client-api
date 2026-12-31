@@ -9,10 +9,10 @@ const marklogic = require('../');
 const op = marklogic.planBuilder;
 
 const pbb = require('./plan-builder-base');
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 const execPlan = pbb.execPlan;
 const getResults = pbb.getResults;
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 const Stream = require('stream');
 const testlib = require('../etc/test-lib');
 const uris = [];

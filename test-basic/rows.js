@@ -317,7 +317,7 @@ describe('rows', function() {
     });
 
     it('of JSON objects', function(done) {
-      var count = 0;
+      let count = 0;
       db.rows.queryAsStream(planFromJSON, 'object', {format: 'json'})
         .on('data', function(obj) {
         //console.log(obj);
@@ -332,7 +332,7 @@ describe('rows', function() {
     });
 
     it('of JSON objects with attachments inline', function(done) {
-      var count = 0;
+      let count = 0;
       db.rows.queryAsStream(planFromJSONAttachments, 'object', {
         format: 'json',
         nodeColumns: 'inline'
@@ -350,7 +350,7 @@ describe('rows', function() {
     });
 
     it('of JSON objects with attachments reference', function(done) {
-      var count = 0;
+      let count = 0;
       db.rows.queryAsStream(planFromJSONAttachments, 'object', {
         format: 'json',
         complexValues: 'reference'
@@ -368,7 +368,7 @@ describe('rows', function() {
     });
 
     it('of JSON objects with binary attachments reference', function(done) {
-      var count = 0;
+      let count = 0;
       db.rows.queryAsStream(planFromJSONBinaryAttachments, 'object', {
         format: 'json',
         complexValues: 'reference'
@@ -386,7 +386,7 @@ describe('rows', function() {
     });
 
     it('of JSON text sequence', function(done) {
-      var count = 0;
+      let count = 0;
       db.rows.queryAsStream(planFromJSON, 'sequence', {format: 'json'})
         .on('data', function(chunk) {
           valcheck.isBuffer(chunk).should.equal(true);

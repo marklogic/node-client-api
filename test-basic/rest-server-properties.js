@@ -1,19 +1,19 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var valcheck = require('core-util-is');
-var marklogic = require('../');
+const valcheck = require('core-util-is');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('rest server properties', function() {
   it('should read and write properties', function(done) {
-    var propKey = 'validate-queries';
-    var origVal = null;
+    const propKey = 'validate-queries';
+    let origVal = null;
     db.config.serverprops.read()
       .result(function(props) {
         valcheck.isNullOrUndefined(props).should.equal(false);
@@ -28,10 +28,10 @@ describe('rest server properties', function() {
       })
       .then(function(props) {
         valcheck.isNullOrUndefined(props).should.equal(false);
-        var modVal = props[propKey];
+        const modVal = props[propKey];
         valcheck.isNullOrUndefined(modVal).should.equal(false);
         modVal.should.equal(!origVal);
-        var sparseProps = {};
+        const sparseProps = {};
         sparseProps[propKey] = origVal;
         return db.config.serverprops.write(sparseProps).result();
       })
@@ -40,7 +40,7 @@ describe('rest server properties', function() {
       })
       .then(function(props) {
         valcheck.isNullOrUndefined(props).should.equal(false);
-        var revertVal = props[propKey];
+        const revertVal = props[propKey];
         valcheck.isNullOrUndefined(revertVal).should.equal(false);
         revertVal.should.equal(origVal);
         done();

@@ -1,20 +1,20 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
-var fs = require('fs');
-var valcheck = require('core-util-is');
+const should = require('should');
+const fs = require('fs');
+const valcheck = require('core-util-is');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Extension library test', function() {
 
-  var dbPath = '/marklogic/snippet/custom/extractFirst.xqy';
-  var fsPath = __dirname + '/data/extractFirst.xqy';
+  const dbPath = '/marklogic/snippet/custom/extractFirst.xqy';
+  const fsPath = __dirname + '/data/extractFirst.xqy';
 
   it('should write the extension library', function(done) {
     this.timeout(10000);

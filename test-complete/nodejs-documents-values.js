@@ -1,17 +1,17 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
-var t = marklogic.valuesBuilder;
+const marklogic = require('../');
+const q = marklogic.queryBuilder;
+const t = marklogic.valuesBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Document tuples test', function() {
   before(function(done) {
@@ -131,7 +131,7 @@ describe('Document tuples test', function() {
         )
     ).result(function(response) {
       //console.log(JSON.stringify(response, null, 4));
-      var strData = JSON.stringify(response);
+      const strData = JSON.stringify(response);
       strData.should.containEql('"frequency":1,"distinct-value":["56.7"]');
       strData.should.containEql('"frequency":1,"distinct-value":["92.45"]');
       done();
@@ -196,7 +196,7 @@ describe('Document tuples test', function() {
         aggregates('sum')
     ).result(function(response) {
       //console.log(JSON.stringify(response, null, 2));
-      var strData = JSON.stringify(response);
+      const strData = JSON.stringify(response);
       strData.should.containEql('"aggregate-result":[{"name":"sum","_value":"149.15"}]');
       done();
     }, done);
@@ -254,7 +254,7 @@ describe('Document tuples test', function() {
         aggregates('sum')
     ).result(function(response) {
       //console.log(JSON.stringify(response, null, 4));
-      var strData = JSON.stringify(response);
+      const strData = JSON.stringify(response);
       strData.should.containEql('"aggregate-result":[{"name":"sum","_value":"149.15"}]');
       done();
     }, done);
@@ -273,7 +273,7 @@ describe('Document tuples test', function() {
         aggregates('correlation', 'covariance')
     ).result(function(response) {
       //console.log(JSON.stringify(response, null, 4));
-      var strData = JSON.stringify(response);
+      const strData = JSON.stringify(response);
       //console.log(strData);
       strData.should.containEql('"name":"correlation","_value":"0.263822426505543"');
       strData.should.containEql(('"name":"covariance","_value":"0.35"') || ('"name":"covariance","_value":"0.349999999999998"'));
@@ -293,7 +293,7 @@ describe('Document tuples test', function() {
         aggregates('max', 'min', 'sum', 'avg')
     ).result(function(response) {
       //console.log(JSON.stringify(response, null, 4));
-      var strData = JSON.stringify(response);
+      const strData = JSON.stringify(response);
       strData.should.containEql('"aggregate-result":[{"name":"max","_value":"5"},{"name":"min","_value":"3"},{"name":"sum","_value":"22"},{"name":"avg","_value":"4.4"}]');
       done();
     }, done);

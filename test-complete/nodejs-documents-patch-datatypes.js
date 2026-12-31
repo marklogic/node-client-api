@@ -1,22 +1,22 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
-var fs = require('fs');
+const should = require('should');
+const fs = require('fs');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
-var p = marklogic.patchBuilder;
+const marklogic = require('../');
+const p = marklogic.patchBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('patch datatypes test', function() {
 
-  var replaceModule = 'objectify.xqy';
-  var replacePath = __dirname + '/data/objectify.xqy';
+  const replaceModule = 'objectify.xqy';
+  const replacePath = __dirname + '/data/objectify.xqy';
 
   it('should write the replacement library for the test', function(done) {
     this.timeout(10000);

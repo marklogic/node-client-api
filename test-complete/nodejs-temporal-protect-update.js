@@ -1,19 +1,19 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testlib    = require('../etc/test-lib.js');
-var testconfig = require('../etc/test-config-qa.js');
+const testlib    = require('../etc/test-lib.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var fs = require('fs');
+const fs = require('fs');
 
 testconfig.manageAdminConnection.user     = 'admin';
 testconfig.manageAdminConnection.password = 'admin';
-var db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 /*
 * Skipping ALL of these tests
@@ -21,8 +21,8 @@ var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 */
 describe.skip('Temporal protect update test', function() {
   this.timeout(10000);
-  var docuri = 'temporalUpdateDoc1.json';
-  var expTime = '2026-11-03T19:56:17.681154-07:00';
+  const docuri = 'temporalUpdateDoc1.json';
+  const expTime = '2026-11-03T19:56:17.681154-07:00';
   const serverConfiguration = {};
 
   before(function(done) {

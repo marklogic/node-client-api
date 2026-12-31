@@ -1,21 +1,21 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
-var t = marklogic.valuesBuilder;
+const marklogic = require('../');
+const t = marklogic.valuesBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Values PITQ Test', function() {
 
-  var oldTimestamp = db.createTimestamp('123');
-  var zeroTimestamp = db.createTimestamp('0');
-  var negativeTimestamp = db.createTimestamp('-1');
+  const oldTimestamp = db.createTimestamp('123');
+  const zeroTimestamp = db.createTimestamp('0');
+  const negativeTimestamp = db.createTimestamp('-1');
 
   before(function(done) {
     this.timeout(10000);
@@ -110,7 +110,7 @@ describe('Values PITQ Test', function() {
   });
 
   it('query document with different timestamp scenarios', function(done) {
-    var timestamp = db.createTimestamp();
+    const timestamp = db.createTimestamp();
     // values read with correct timestamp
     db.values.read(
       t.fromIndexes(
@@ -123,7 +123,7 @@ describe('Values PITQ Test', function() {
     )
       .result(function(response) {
         //console.log(JSON.stringify(document, null, 2));
-        var strData = JSON.stringify(response);
+        const strData = JSON.stringify(response);
         strData.should.containEql('"frequency":1,"distinct-value":["56.7"]');
         strData.should.containEql('"frequency":1,"distinct-value":["92.45"]');
 
@@ -195,7 +195,7 @@ describe('Values PITQ Test', function() {
       .then(function(response) {
         done();
         //console.log(JSON.stringify(response, null, 2));
-        var strData = JSON.stringify(response);
+        const strData = JSON.stringify(response);
         strData.should.containEql('"frequency":1,"distinct-value":["56.7"]');
         strData.should.containEql('"frequency":1,"distinct-value":["92.45"]');
       }, done);

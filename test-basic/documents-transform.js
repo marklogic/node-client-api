@@ -1,22 +1,22 @@
 /*
 * Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
-var valcheck = require('core-util-is');
+const fs = require('fs');
+const valcheck = require('core-util-is');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
+const marklogic = require('../');
+const q = marklogic.queryBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('document transform', function() {
-  var xqyTransformName = 'flagParam';
-  var xqyTransformPath = './test-basic/data/flagTransform.xqy';
+  const xqyTransformName = 'flagParam';
+  const xqyTransformPath = './test-basic/data/flagTransform.xqy';
   describe('when configuring', function() {
     it('should write the transform with positional parameters', function(done) {
       this.timeout(3000);
@@ -96,7 +96,7 @@ describe('document transform', function() {
     // TODO: test streaming of source and list
   });
   describe('when using XQuery', function() {
-    var uri = '/test/write/transformContent1.json';
+    const uri = '/test/write/transformContent1.json';
     before(function(done) {
       this.timeout(3000);
       restAdminDB.config.transforms.write(xqyTransformName, 'xquery', fs.createReadStream(xqyTransformPath))
@@ -155,10 +155,10 @@ describe('document transform', function() {
     });
   });
   describe('when using JavaScript', function() {
-    var jsTransformName = 'timestamp';
-    var jsTransformPath = './test-basic/data/timestampTransform.js';
-    var readUri  = '/test/write/readTransform.json';
-    var writeUri = '/test/write/writeTransform.json';
+    const jsTransformName = 'timestamp';
+    const jsTransformPath = './test-basic/data/timestampTransform.js';
+    const readUri  = '/test/write/readTransform.json';
+    const writeUri = '/test/write/writeTransform.json';
     before(function(done) {
       this.timeout(3000);
       restAdminDB.config.transforms.write(jsTransformName, 'javascript', fs.createReadStream(jsTransformPath))

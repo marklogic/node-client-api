@@ -1,25 +1,25 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
+const fs = require('fs');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('Graphs PITQ Test', function() {
 
-  var graphPath  = __dirname + '/data/people.ttl';
-  var sparqlPath = __dirname + '/data/people.rq';
-  var defGraphUri = 'http://marklogic.com/semantics#default-graph';
+  const graphPath  = __dirname + '/data/people.ttl';
+  const sparqlPath = __dirname + '/data/people.rq';
+  const defGraphUri = 'http://marklogic.com/semantics#default-graph';
 
-  var oldTimestamp = db.createTimestamp('123');
-  var zeroTimestamp = db.createTimestamp('0');
-  var negativeTimestamp = db.createTimestamp('-1');
+  const oldTimestamp = db.createTimestamp('123');
+  const zeroTimestamp = db.createTimestamp('0');
+  const negativeTimestamp = db.createTimestamp('-1');
 
   it('should write the default graph', function(done) {
     this.timeout(10000);
@@ -33,7 +33,7 @@ describe('Graphs PITQ Test', function() {
 
   it('read graphs with different timestamp scenarios', function(done) {
     this.timeout(30000);
-    var timestamp = db.createTimestamp();
+    const timestamp = db.createTimestamp();
     // graphs read with correct timestamp
     db.graphs.read({
       contentType: 'application/json',
@@ -41,7 +41,7 @@ describe('Graphs PITQ Test', function() {
     })
       .result(function(response) {
         //console.log(JSON.stringify(response, null, 2));
-        var strResponse = JSON.stringify(response);
+        const strResponse = JSON.stringify(response);
         strResponse.should.containEql('http://people.org/person15');
 
         // graphs read with negative timestamp
@@ -93,14 +93,14 @@ describe('Graphs PITQ Test', function() {
       .then(function(response) {
         done();
         //console.log(JSON.stringify(response, null, 2));
-        var strResponse = JSON.stringify(response);
+        const strResponse = JSON.stringify(response);
         strResponse.should.containEql('http://people.org/person15');
       }, done);
   });
 
   it('list graphs with different timestamp scenarios', function(done) {
     this.timeout(10000);
-    var timestamp = db.createTimestamp();
+    const timestamp = db.createTimestamp();
     // graphs list with correct timestamp
     db.graphs.list(timestamp)
       .result(function(collections) {
@@ -155,7 +155,7 @@ describe('Graphs PITQ Test', function() {
 
   it('sparql graphs with different timestamp scenarios', function(done) {
     this.timeout(10000);
-    var timestamp = db.createTimestamp();
+    const timestamp = db.createTimestamp();
     // graphs read with correct timestamp
     db.graphs.sparql({
       contentType: 'application/sparql-results+json',
@@ -171,7 +171,7 @@ describe('Graphs PITQ Test', function() {
         response.head.vars[1].should.equal('personName2');
         response.should.have.property('results');
         response.results.should.have.property('bindings');
-        var strResponse = JSON.stringify(response);
+        const strResponse = JSON.stringify(response);
         //console.log(strResponse);
         strResponse.should.containEql('Person 1');
         strResponse.should.containEql('Person 2');
@@ -236,7 +236,7 @@ describe('Graphs PITQ Test', function() {
         response.head.vars[1].should.equal('personName2');
         response.should.have.property('results');
         response.results.should.have.property('bindings');
-        var strResponse = JSON.stringify(response);
+        const strResponse = JSON.stringify(response);
         //console.log(strResponse);
         strResponse.should.containEql('Person 1');
         strResponse.should.containEql('Person 2');

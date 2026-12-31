@@ -1,15 +1,15 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Extension library test', function() {
   before(function(done) {
@@ -29,7 +29,7 @@ describe('Extension library test', function() {
     dbAdmin.config.transforms.read('uninstalledTransform').
       result(function(response) {
         //response.should.equal('SHOULD HAVE FAILED');
-        var strData = JSON.stringify(response);
+        const strData = JSON.stringify(response);
         strData.should.be.equal('[]');
         done();
       }, function(error) {
@@ -38,7 +38,7 @@ describe('Extension library test', function() {
       });
   });
 
-  var uri = '/test/transform/employee.xml';
+  const uri = '/test/transform/employee.xml';
 
   it('should modify during read -- negative with unistalled tranform', function(done) {
     db.read({

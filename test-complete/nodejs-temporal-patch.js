@@ -1,22 +1,22 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
 testconfig.manageAdminConnection.user     = 'admin';
 testconfig.manageAdminConnection.password = 'admin';
 
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var p = marklogic.patchBuilder;
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const p = marklogic.patchBuilder;
 
 describe('Temporal patch test', function() {
 
-  var docuri = 'temporalDoc.json';
+  const docuri = 'temporalDoc.json';
 
   before(function(done) {
     this.timeout(10000);

@@ -157,8 +157,8 @@ describe('Nodejs Optic from sql test', function() {
   });
 
   it('TEST 7 - join cross product - queryAsStream sequence', function(done) {
-    var count = 0;
-    var str = '';
+    let count = 0;
+    let str = '';
     const output =
       op.fromSQL('SELECT opticFunctionalTest.master.name, opticFunctionalTest.master.date, opticFunctionalTest.detail.name, opticFunctionalTest.detail.amount, opticFunctionalTest.detail.color FROM opticFunctionalTest.detail \
         CROSS JOIN opticFunctionalTest.master \
@@ -186,8 +186,8 @@ describe('Nodejs Optic from sql test', function() {
   });
 
   it('TEST 8 - select with empty string qualifier and as - with queryAsStream chunked', function(done) {
-    var count = 0;
-    var str = '';
+    let count = 0;
+    let str = '';
     const output =
       op.fromSQL('SELECT * FROM opticFunctionalTest.detail INNER JOIN opticFunctionalTest.master WHERE opticFunctionalTest.detail.masterId = opticFunctionalTest.master.id')
         .select([op.schemaCol('opticFunctionalTest', 'detail', 'id'),

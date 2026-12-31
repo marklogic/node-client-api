@@ -1,17 +1,17 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
-var fs = require('fs');
-var concatStream = require('concat-stream');
+const should = require('should');
+const fs = require('fs');
+const concatStream = require('concat-stream');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Transform test with null output -- issue #147', function() {
   before(function(done) {
@@ -33,8 +33,8 @@ describe('Transform test with null output -- issue #147', function() {
       }, done);
   });
 
-  var transformName = 'emptyTransform';
-  var transformPath = __dirname + '/data/emptyTransform.js';
+  const transformName = 'emptyTransform';
+  const transformPath = __dirname + '/data/emptyTransform.js';
 
   it('should write the transform', function(done) {
     this.timeout(10000);
@@ -47,8 +47,8 @@ describe('Transform test with null output -- issue #147', function() {
       }));
   });
 
-  var uri1 = '/test/transform/emptyTransform1.json';
-  var uri2 = '/test/transform/emptyTransform2.json';
+  const uri1 = '/test/transform/emptyTransform1.json';
+  const uri2 = '/test/transform/emptyTransform2.json';
 
   it('should return null transform and metadata during read', function(done) {
     db.documents.read({
@@ -91,8 +91,8 @@ describe('Transform test with null output -- issue #147', function() {
       }, done);
   });
 
-  var uri3 = '/test/transform/emptyTransform3.json';
-  var uri4 = '/test/transform/emptyTransform4.json';
+  const uri3 = '/test/transform/emptyTransform3.json';
+  const uri4 = '/test/transform/emptyTransform4.json';
 
   it('should return null content and metadata on read', function(done) {
     db.documents.read({

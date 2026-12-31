@@ -1,17 +1,17 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
-var fs = require('fs');
-var concatStream = require('concat-stream');
+const should = require('should');
+const fs = require('fs');
+const concatStream = require('concat-stream');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Transform test with combination', function() {
   /*before(function(done){
@@ -24,10 +24,10 @@ describe('Transform test with combination', function() {
     result(function(response){done();}, done);
   });*/
 
-  var transformName1 = 'flagParam';
-  var transformPath1 = __dirname + '/data/flagTransform.xqy';
-  var transformName2 = 'timestamp';
-  var transformPath2 = __dirname + '/data/timestampTransform.js';
+  const transformName1 = 'flagParam';
+  const transformPath1 = __dirname + '/data/flagTransform.xqy';
+  const transformName2 = 'timestamp';
+  const transformPath2 = __dirname + '/data/timestampTransform.js';
 
   it('should write the transform', function(done) {
     this.timeout(10000);

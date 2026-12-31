@@ -1,18 +1,18 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('Write Document Test', function() {
 
-  var docuri = '/foo/bar/test1.json';
-  var docuri2 = '/foo/bar/test2.json';
+  const docuri = '/foo/bar/test1.json';
+  const docuri2 = '/foo/bar/test2.json';
 
   before(function(done) {
     this.timeout(10000);
@@ -45,7 +45,7 @@ describe('Write Document Test', function() {
 
   it('should read the document content name', function(done) {
     db.documents.read({uris: docuri}).result(function(documents) {
-      var document = documents[0];
+      const document = documents[0];
       //console.log(JSON.stringify(documents, null, 2));
       document.content.name.should.equal('Jason');
       done();
@@ -54,7 +54,7 @@ describe('Write Document Test', function() {
 
   it('should read the document content id', function(done) {
     db.documents.read({uris: docuri, categories: ['content']}).result(function(documents) {
-      var document = documents[0];
+      const document = documents[0];
       document.content.id.should.equal(12);
       done();
     }, done);
@@ -63,7 +63,7 @@ describe('Write Document Test', function() {
   it('should read the document quality (metadata) and content', function(done) {
     db.documents.read({uris: docuri, categories: ['metadata', 'content']})
       .result(function(documents) {
-        var document = documents[0];
+        const document = documents[0];
         document.content.id.should.equal(12);
         document.quality.should.equal(10);
         document.properties.prop1.should.equal('foo');
@@ -73,10 +73,10 @@ describe('Write Document Test', function() {
 
   it('should read the document collections', function(done) {
     db.documents.read({uris: docuri, categories: ['metadata']}).result(function(documents) {
-      var document = documents[0];
-      var collCount = document.collections.length;
+      const document = documents[0];
+      const collCount = document.collections.length;
       collCount.should.equal(2);
-      for (var i = 0; i < collCount; i++) {
+      for (let i = 0; i < collCount; i++) {
         document.collections[i].should.equal('coll' + i);
       }
       done();
@@ -85,8 +85,8 @@ describe('Write Document Test', function() {
 
   it('should read the document permissions', function(done) {
     db.documents.read({uris: docuri, categories: ['metadata']}).result(function(documents) {
-      var document = documents[0];
-      var permissionsCount = 0;
+      const document = documents[0];
+      let permissionsCount = 0;
       document.permissions.forEach(function(permission) {
         switch (permission['role-name']) {
         case 'app-user':

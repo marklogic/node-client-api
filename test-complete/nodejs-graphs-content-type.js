@@ -1,19 +1,19 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
+const fs = require('fs');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('content type graph test', function() {
-  var graphUri   = 'http://marklogic.com/graphs/content#type';
-  var graphPath  = __dirname + '/data/mlgraph.ttl';
+  const graphUri   = 'http://marklogic.com/graphs/content#type';
+  const graphPath  = __dirname + '/data/mlgraph.ttl';
 
   before('should write the graph', function(done) {
     this.timeout(10000);
@@ -96,7 +96,7 @@ describe('content type graph test', function() {
 
   it('should run SPARQL query with application/sparql-results+xml content type', function(done) {
     this.timeout(10000);
-    var myQuery = 'PREFIX ad: <http://marklogicsparql.com/addressbook#>' +
+    const myQuery = 'PREFIX ad: <http://marklogicsparql.com/addressbook#>' +
                   'SELECT *\n' +
                   'FROM <http://marklogic.com/graphs/content#type>\n' +
                   'WHERE {?s ad:firstName \'John\'}';
@@ -113,7 +113,7 @@ describe('content type graph test', function() {
 
   it('should run SPARQL query with text/csv content type', function(done) {
     this.timeout(10000);
-    var myQuery = 'PREFIX ad: <http://marklogicsparql.com/addressbook#>' +
+    const myQuery = 'PREFIX ad: <http://marklogicsparql.com/addressbook#>' +
                   'SELECT *\n' +
                   'FROM <http://marklogic.com/graphs/content#type>\n' +
                   'WHERE {?s ad:firstName \'John\'}';
@@ -130,7 +130,7 @@ describe('content type graph test', function() {
 
   it('should run SPARQL query with text/html content type', function(done) {
     this.timeout(10000);
-    var myQuery = 'PREFIX ad: <http://marklogicsparql.com/addressbook#>' +
+    const myQuery = 'PREFIX ad: <http://marklogicsparql.com/addressbook#>' +
                   'SELECT *\n' +
                   'FROM <http://marklogic.com/graphs/content#type>\n' +
                   'WHERE {?s ad:firstName \'John\'}';
@@ -148,7 +148,7 @@ describe('content type graph test', function() {
 
   it('should run SPARQL query with n-triples content type', function(done) {
     this.timeout(10000);
-    var myQuery = 'DESCRIBE <http://marklogicsparql.com/id#1111>';
+    const myQuery = 'DESCRIBE <http://marklogicsparql.com/id#1111>';
     db.graphs.sparql({
       contentType: 'application/n-triples',
       query: myQuery
@@ -162,7 +162,7 @@ describe('content type graph test', function() {
 
   it('should run SPARQL query with n-quads content type', function(done) {
     this.timeout(10000);
-    var myQuery = 'DESCRIBE <http://marklogicsparql.com/id#1111>';
+    const myQuery = 'DESCRIBE <http://marklogicsparql.com/id#1111>';
     db.graphs.sparql({
       contentType: 'application/n-quads',
       query: myQuery
@@ -176,7 +176,7 @@ describe('content type graph test', function() {
 
   it('should run SPARQL query with sparql-results+json content type -ve', function(done) {
     this.timeout(10000);
-    var myQuery = 'DESCRIBE <http://marklogicsparql.com/id#1111>';
+    const myQuery = 'DESCRIBE <http://marklogicsparql.com/id#1111>';
     db.graphs.sparql({
       contentType: 'application/sparql-results+json',
       query: myQuery
@@ -193,7 +193,7 @@ describe('content type graph test', function() {
 
   it('should run SPARQL query with rdf+xml content type', function(done) {
     this.timeout(10000);
-    var myQuery = 'DESCRIBE <http://marklogicsparql.com/id#1111>';
+    const myQuery = 'DESCRIBE <http://marklogicsparql.com/id#1111>';
     db.graphs.sparql({
       contentType: 'application/rdf+xml',
       query: myQuery

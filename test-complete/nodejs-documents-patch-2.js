@@ -1,16 +1,16 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
-var p = marklogic.patchBuilder;
+const marklogic = require('../');
+const p = marklogic.patchBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('document patch test 2', function() {
   before(function(done) {
@@ -112,7 +112,7 @@ describe('document patch test 2', function() {
   it('should read the patch', function(done) {
     db.documents.read('/test/query/matchList/doc5.json').
       result(function(response) {
-        var document = response[0];
+        const document = response[0];
         //console.log(JSON.stringify(response, null, 4));
         document.content.relativeReplaceInsert.should.equal('2014-08-26');
         document.content.date.absoluteReplaceInsert.should.equal('2014-08-27');
@@ -153,8 +153,8 @@ describe('document patch test 2', function() {
     ).
       result(function(response) {
         //console.log(response);
-        var document = response[0];
-        var strDoc = JSON.stringify(document);
+        const document = response[0];
+        const strDoc = JSON.stringify(document);
         strDoc.should.containEql('<foo>one</foo>    <bar>added</bar>');
         done();
       }, done);
@@ -193,8 +193,8 @@ describe('document patch test 2', function() {
     ).
       result(function(response) {
         //console.log(response);
-        var document = response[0];
-        var strDoc = JSON.stringify(document);
+        const document = response[0];
+        const strDoc = JSON.stringify(document);
         strDoc.should.containEql('<foo>two</foo>    <bar>added</bar>');
         done();
       }, done);
@@ -233,8 +233,8 @@ describe('document patch test 2', function() {
     ).
       result(function(response) {
         //console.log(response);
-        var document = response[0];
-        var strDoc = JSON.stringify(document);
+        const document = response[0];
+        const strDoc = JSON.stringify(document);
         strDoc.should.containEql('<foo>one</foo>    <bar>added</bar>');
         done();
       }, done);
@@ -273,8 +273,8 @@ describe('document patch test 2', function() {
     ).
       result(function(response) {
         //console.log(response);
-        var document = response[0];
-        var strDoc = JSON.stringify(document);
+        const document = response[0];
+        const strDoc = JSON.stringify(document);
         strDoc.should.not.containEql('<bar>added</bar>');
         done();
       }, done);

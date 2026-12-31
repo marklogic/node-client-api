@@ -94,9 +94,9 @@ describe('Nodejs Optic generate views test', function() {
       .then(function(output) {
         //console.log(JSON.stringify(output, null, 2));
         expect(output.rows.length).to.equal(6);
-	  var row0 = output.rows[0];
-	  var row3 = output.rows[3];
-	  var row5 = output.rows[5];
+	  const row0 = output.rows[0];
+	  const row3 = output.rows[3];
+	  const row5 = output.rows[5];
 
         expect(row0['InnerJoin.keymatch.amount'].value).to.equal(60.06);
         expect(row0['InnerJoin.keymatch.color'].value).to.equal('green');
@@ -148,8 +148,8 @@ describe('Nodejs Optic generate views test', function() {
       .then(function(output) {
         //console.log(JSON.stringify(output, null, 2));
         expect(output.rows.length).to.equal(8);
-	  var row0 = output.rows[0];
-	  var row7 = output.rows[7];
+	  const row0 = output.rows[0];
+	  const row7 = output.rows[7];
 
         expect(row0['sparql.groupmin.country'].value).to.equal('China');
         expect(row0['sparql.groupmin.min_sales'].value).to.equal(8);
@@ -203,8 +203,8 @@ describe('Nodejs Optic generate views test', function() {
       .then(function(output) {
         //console.log(JSON.stringify(output, null, 2));
         expect(output.rows.length).to.equal(4);
-	  var row0 = output.rows[0];
-	  var row3 = output.rows[3];
+	  const row0 = output.rows[0];
+	  const row3 = output.rows[3];
 
         expect(row0['lexicons.orderbyselect.popularity'].value).to.equal(5);
         expect(row0['lexicons.orderbyselect.date'].value).to.equal('1981-11-09');

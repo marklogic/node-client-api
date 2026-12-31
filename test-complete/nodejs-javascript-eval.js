@@ -1,13 +1,13 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var dbEval = marklogic.createDatabaseClient(testconfig.restEvaluatorConnection);
+const dbEval = marklogic.createDatabaseClient(testconfig.restEvaluatorConnection);
 
 describe('Server eval test', function() {
 
@@ -39,7 +39,7 @@ describe('Server eval test', function() {
   });
 
   it('should do javascript eval to call on array', function(done) {
-    var src = 'var mycars = ["volvo", "nissan", "honda", "volvo", "HONDA"];' +
+    const src = 'var mycars = ["volvo", "nissan", "honda", "volvo", "HONDA"];' +
               'fn.distinctValues(xdmp.arrayValues(mycars));';
     dbEval.eval(src).
       result(function(values) {
@@ -58,7 +58,7 @@ describe('Server eval test', function() {
   });
 
   it('should do eval to Documents db -- issue #158', function(done) {
-    var dbDoc = marklogic.createDatabaseClient({
+    const dbDoc = marklogic.createDatabaseClient({
       host: 'localhost',
       port: '8000',
       database: 'Documents',
@@ -74,7 +74,7 @@ describe('Server eval test', function() {
   });
 
   it('should do eval to Modules db -- issue #158', function(done) {
-    var dbMod = marklogic.createDatabaseClient({
+    const dbMod = marklogic.createDatabaseClient({
       host: 'localhost',
       port: '8000',
       database: 'Modules',

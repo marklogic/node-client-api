@@ -1,23 +1,23 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 // NOTE: clears the forest
 describe('document remove all', function() {
   before(function(done) {
-    var types = ['collection', 'directory', 'all'];
-    var max = 2;
-    var docs = [];
+    const types = ['collection', 'directory', 'all'];
+    const max = 2;
+    const docs = [];
     types.forEach(function(type) {
-      var collection = '/removeAll/' + type;
-      for (var i = 0; i < max; i++) {
+      const collection = '/removeAll/' + type;
+      for (let i = 0; i < max; i++) {
         docs.push({
           uri: collection + '/doc' + i + '.txt',
           collections: [collection],

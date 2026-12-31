@@ -390,7 +390,7 @@ describe('Nodejs Optic from lexicons test', function() {
   });
 
   it('TEST 11 - join inner with joinInnerDoc and xpath - with queryAsStream sequence', function(done) {
-    var str = '';
+    let str = '';
     const plan1 =
       op.fromLexicons(
         {
@@ -446,7 +446,7 @@ describe('Nodejs Optic from lexicons test', function() {
   });
 
   it('TEST 12 - join inner with joinInnerDoc and xpath - with queryAsStream chunked', function(done) {
-    var str = '';
+    let str = '';
     const plan1 =
       op.fromLexicons(
         {

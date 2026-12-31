@@ -1,9 +1,9 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var assert = require('assert');
-var should = require('should');
-var p = require('../lib/patch-builder.js');
+const assert = require('assert');
+const should = require('should');
+const p = require('../lib/patch-builder.js');
 
 describe('patch-builder', function() {
   it('should create an insert operation', function() {

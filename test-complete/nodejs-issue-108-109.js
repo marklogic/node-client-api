@@ -1,18 +1,18 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
+const fs = require('fs');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
-var serviceName = 'issue-108-109';
-var servicePath = __dirname + '/data/issue-108-109.sjs';
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const serviceName = 'issue-108-109';
+const servicePath = __dirname + '/data/issue-108-109.sjs';
 
 describe('Issue 108 - 109', function() {
 
@@ -30,8 +30,8 @@ describe('Issue 108 - 109', function() {
     }).result(function(response) {
       response.length.should.equal(3);
 
-      for (var i = 0; i < response.length; ++i) {
-        var resp = response[i];
+      for (let i = 0; i < response.length; ++i) {
+        const resp = response[i];
 
         resp.format.should.equal('json');
         resp.contentType.should.equal('application/json');

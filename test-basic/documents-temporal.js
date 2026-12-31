@@ -1,38 +1,38 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
 
-var valcheck = require('core-util-is');
+const valcheck = require('core-util-is');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
+const marklogic = require('../');
+const q = marklogic.queryBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
-var restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
+const restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 /* ASSUMPTION: this test will not be run more frequently
  * than once every 10 seconds. To run more frequently,
  * adjust the temporal intervals accordingly.
  */
 describe('temporal document', function() {
-  var uri1 = '/test/temporal/doc1.json';
-  var uri2 = '/test/temporal/doc2.json';
+  const uri1 = '/test/temporal/doc1.json';
+  const uri2 = '/test/temporal/doc2.json';
 
-  var rangeStart = new Date();
-  var baseSeconds = getBaseSeconds(rangeStart);
+  const rangeStart = new Date();
+  const baseSeconds = getBaseSeconds(rangeStart);
   rangeStart.setSeconds(baseSeconds);
 
-  var validStart = new Date(rangeStart.getTime());
+  const validStart = new Date(rangeStart.getTime());
   validStart.setSeconds(baseSeconds + 1);
 
-  var validEnd = new Date(rangeStart.getTime());
+  const validEnd = new Date(rangeStart.getTime());
   validEnd.setSeconds(baseSeconds + 5);
 
-  var rangeEnd = new Date(rangeStart.getTime());
+  const rangeEnd = new Date(rangeStart.getTime());
   rangeEnd.setSeconds(baseSeconds + 6);
 
   it('should write and read temporal documents', function(done) {
@@ -60,11 +60,11 @@ describe('temporal document', function() {
         }
       }]})
       .result(function(response) {
-        var documents = response.documents;
+        const documents = response.documents;
         documents.should.have.property('length');
         documents.length.should.equal(2);
         response.should.have.property('systemTime');
-        var uris = documents.map(function(document) {
+        const uris = documents.map(function(document) {
           return document.uri;
         });
         return db.documents.read(uris).result();
@@ -72,12 +72,12 @@ describe('temporal document', function() {
       .then(function(documents) {
         documents.should.have.property('length');
         documents.length.should.equal(2);
-        var latestNow = Date.now();
-        for (var i = 0; i < 2; i++) {
-          var document = documents[i];
+        const latestNow = Date.now();
+        for (let i = 0; i < 2; i++) {
+          const document = documents[i];
           document.should.have.property('content');
           document.content.should.have.property('systemStartTime');
-          var documentStart = new Date(document.content.systemStartTime).getTime();
+          const documentStart = new Date(document.content.systemStartTime).getTime();
           latestNow.should.be.greaterThan(documentStart);
         }
         done();
@@ -88,7 +88,7 @@ describe('temporal document', function() {
     restAdminDB.documents.advanceLsqt('temporalCollection', 60)
       .result(function(response) {
         response.should.have.property('lsqt');
-        var parsed = Date.parse(response.lsqt);
+        const parsed = Date.parse(response.lsqt);
         valcheck.isNumber(parsed).should.equal(true);
         done();
       })
@@ -119,7 +119,7 @@ describe('temporal document', function() {
       .result(function(documents) {
         documents.should.have.property('length');
         documents.length.should.equal(2);
-        var checked = documents.filter(function(document) {
+        const checked = documents.filter(function(document) {
           return document.uri === uri1 || document.uri === uri2;
         });
         checked.should.have.property('length');
@@ -129,7 +129,7 @@ describe('temporal document', function() {
       .catch(done);
   });
   it('should remove temporal documents', function(done) {
-    var delUri1 = '/test/temporal/deletableDoc1.json';
+    const delUri1 = '/test/temporal/deletableDoc1.json';
     db.documents.write({
       temporalCollection: 'temporalCollection',
       documents: [{
@@ -160,11 +160,11 @@ describe('temporal document', function() {
       .then(function(documents) {
         documents.should.have.property('length');
         documents.length.should.equal(1);
-        var latestNow = Date.now();
-        var document = documents[0];
+        const latestNow = Date.now();
+        const document = documents[0];
         document.should.have.property('content');
         document.content.should.have.property('systemEndTime');
-        var documentEnd = new Date(document.content.systemEndTime).getTime();
+        const documentEnd = new Date(document.content.systemEndTime).getTime();
         latestNow.should.be.greaterThan(documentEnd);
         done();
       })
@@ -173,11 +173,11 @@ describe('temporal document', function() {
 });
 
 function getBaseSeconds(date) {
-  var seconds = date.getSeconds();
+  let seconds = date.getSeconds();
 
-  var floor = 0;
+  let floor = 0;
   while (floor < 50) {
-    var ceiling = floor + 10;
+    const ceiling = floor + 10;
     if (seconds < ceiling) {
       break;
     }

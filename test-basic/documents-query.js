@@ -1,19 +1,19 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
+const fs = require('fs');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
-var ctsQb = marklogic.ctsQueryBuilder;
+const marklogic = require('../');
+const q = marklogic.queryBuilder;
+const ctsQb = marklogic.ctsQueryBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('document query', function() {
   before(function(done) {
@@ -111,8 +111,8 @@ describe('document query', function() {
       content: '<container xmlns:abc="http://marklogic.com/test/abc"><target>match</target><abc:elem>word</abc:elem></container>'
     }).result().
       then(function(response) {
-        var dbModule = 'extractFirst.xqy';
-        var fsPath   = './test-basic/data/extractFirst.xqy';
+        const dbModule = 'extractFirst.xqy';
+        const fsPath   = './test-basic/data/extractFirst.xqy';
         restAdminDB.config.query.snippet.write(dbModule, fs.createReadStream(fsPath))
           .result(function(response) {
             done();
@@ -129,7 +129,7 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(1);
-          var document = response[0];
+          const document = response[0];
           document.should.be.ok;
           document.uri.should.equal('/test/query/matchDir/doc1.json');
           document.should.have.property('content');
@@ -139,7 +139,7 @@ describe('document query', function() {
         .catch(done);
     });
     it('should match a directory query using combined query', function(done) {
-      var combined = {
+      const combined = {
         options: {
           'search-option': [
             'unfiltered'
@@ -159,7 +159,7 @@ describe('document query', function() {
       db.documents.query(combined)
         .result(function(response) {
           response.length.should.equal(1);
-          var document = response[0];
+          const document = response[0];
           document.should.be.ok;
           document.uri.should.equal('/test/query/matchDir/doc1.json');
           document.should.have.property('content');
@@ -176,7 +176,7 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(1);
-          var document = response[0];
+          const document = response[0];
           document.should.be.ok;
           document.uri.should.equal('/test/query/matchDir/doc1.json');
           document.should.have.property('content');
@@ -193,7 +193,7 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(1);
-          var document = response[0];
+          const document = response[0];
           document.should.be.ok;
           document.uri.should.equal('/test/query/matchDir/doc1.json');
           document.should.have.property('content');
@@ -210,7 +210,7 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(1);
-          var document = response[0];
+          const document = response[0];
           document.should.be.ok;
           document.uri.should.equal('/test/query/matchDir/doc1.json');
           document.should.have.property('content');
@@ -227,7 +227,7 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.aboveOrEqual(8);
-          var document = response[0];
+          const document = response[0];
           document.should.be.ok;
           done();
         })
@@ -292,9 +292,9 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(6);
-          var order = [1, 3, 2, 4, 5];
-          for (var i = 0; i <= order.length; i++) {
-            var document = response[i];
+          const order = [1, 3, 2, 4, 5];
+          for (let i = 0; i <= order.length; i++) {
+            const document = response[i];
             document.should.be.ok;
             if (i === 0) {
               document.should.have.property('facets');
@@ -348,9 +348,9 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(5);
-          var order = [1, 3, 2, 4, 5];
-          for (var i = 0; i < order.length; i++) {
-            var document = response[i];
+          const order = [1, 3, 2, 4, 5];
+          for (let i = 0; i < order.length; i++) {
+            const document = response[i];
             document.should.be.ok;
             document.should.have.property('content');
             document.content.should.have.property('id');
@@ -369,9 +369,9 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(5);
-          var order = [2, 1, 4, 3, 5];
-          for (var i = 0; i < order.length; i++) {
-            var document = response[i];
+          const order = [2, 1, 4, 3, 5];
+          for (let i = 0; i < order.length; i++) {
+            const document = response[i];
             document.should.be.ok;
             document.should.have.property('content');
             document.content.should.have.property('id');
@@ -393,9 +393,9 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(5);
-          var order = [3, 1, 4, 2, 5];
-          for (var i = 0; i < order.length; i++) {
-            var document = response[i];
+          const order = [3, 1, 4, 2, 5];
+          for (let i = 0; i < order.length; i++) {
+            const document = response[i];
             document.should.be.ok;
             document.should.have.property('content');
             document.content.should.have.property('id');
@@ -417,9 +417,9 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(5);
-          var order = [3, 1, 4, 2, 5];
-          for (var i = 0; i < order.length; i++) {
-            var document = response[i];
+          const order = [3, 1, 4, 2, 5];
+          for (let i = 0; i < order.length; i++) {
+            const document = response[i];
             document.should.be.ok;
             document.should.have.property('content');
             document.content.should.have.property('id');
@@ -438,8 +438,8 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(3);
-          for (var i = 0; i < 3; i++) {
-            var document = response[i];
+          for (let i = 0; i < 3; i++) {
+            const document = response[i];
             document.should.be.ok;
             document.should.have.property('content');
             document.content.should.have.property('id');
@@ -458,8 +458,8 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(2);
-          for (var i = 0; i < 2; i++) {
-            var document = response[i];
+          for (let i = 0; i < 2; i++) {
+            const document = response[i];
             document.should.be.ok;
             document.should.have.property('content');
             document.content.should.have.property('id');
@@ -481,7 +481,7 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(1);
-          var document = response[0];
+          const document = response[0];
           document.should.have.property('content');
           document.content.should.have.property('a1');
           document.content.a1.should.have.property('a2');
@@ -506,10 +506,10 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(1);
-          var document = response[0];
+          const document = response[0];
           document.should.have.property('content');
-          var content = document.content;
-          var assert = require('assert');
+          const content = document.content;
+          const assert = require('assert');
           assert(content.includes('<abc:elem xmlns:abc="http://marklogic.com/test/abc">word</abc:elem>'));
           done();
         })
@@ -517,11 +517,11 @@ describe('document query', function() {
     });
 
     it('should throw error when user is not authorized', function(done) {
-      var config = {host: testconfig.restReaderConnection.host, user: 'valid', password: 'x', port: testconfig.restReaderConnection.port,
+      const config = {host: testconfig.restReaderConnection.host, user: 'valid', password: 'x', port: testconfig.restReaderConnection.port,
         authType: testconfig.restReaderConnection.authType};
-      var db = marklogic.createDatabaseClient(config);
-      var flag = false;
-      var assert = require('assert');
+      const db = marklogic.createDatabaseClient(config);
+      let flag = false;
+      const assert = require('assert');
       db.documents.read({
         uris: '/test-0001.jpg',
         contentType: 'image/jpeg'
@@ -598,18 +598,20 @@ describe('document query', function() {
         .result(function(response) {
           response.length.should.equal(6);
           // TODO: separate the diagnostics from the facets
-          for (var i = 0; i < 6; i++) {
+          for (let i = 0; i < 6; i++) {
             switch (i) {
-            case 0:
-              var summary = response[i];
+            case 0: {
+              const summary = response[i];
               summary.should.be.ok;
               summary.should.have.property('plan');
               break;
-            default:
-              var document = response[i];
+            }
+            default: {
+              const document = response[i];
               document.should.be.ok;
               document.should.have.property('permissions');
               document.should.not.have.property('content');
+            }
             }
           }
           done();
@@ -618,7 +620,7 @@ describe('document query', function() {
     });
     it('should get the query as an object stream with initial summary', function(done) {
       this.timeout(3000);
-      var objects = [];
+      const objects = [];
       db.documents.query(
         q.where(
           q.value('valueKey', 'match value')
@@ -647,7 +649,7 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(1);
-          var document = response[0];
+          const document = response[0];
           document.should.be.ok;
           document.uri.should.equal('/test/query/matchDir/doc1.json');
           document.should.have.property('content');
@@ -683,7 +685,7 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(1);
-          var document = response[0];
+          const document = response[0];
           document.should.be.ok;
           document.uri.should.equal('/test/query/matchDir/doc1.json');
           document.should.have.property('content');
@@ -702,7 +704,7 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(1);
-          var document = response[0];
+          const document = response[0];
           document.should.be.ok;
           document.uri.should.equal('/test/query/matchDir/doc1.json');
           document.should.have.property('content');
@@ -727,9 +729,9 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(6);
-          var order = [1, 3, 2, 4, 5];
-          for (var i = 0; i <= order.length; i++) {
-            var document = response[i];
+          const order = [1, 3, 2, 4, 5];
+          for (let i = 0; i <= order.length; i++) {
+            const document = response[i];
             document.should.be.ok;
             if (i === 0) {
               document.should.have.property('facets');
@@ -764,7 +766,7 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(1);
-          var document = response[0];
+          const document = response[0];
           document.should.be.ok;
           document.uri.should.equal('/test/query/matchDir/doc1.json');
           document.should.have.property('content');
@@ -786,7 +788,7 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(1);
-          var document = response[0];
+          const document = response[0];
           document.should.be.ok;
           document.uri.should.equal('/test/query/extraDir/doc1.xml');
           document.should.have.property('content');
@@ -831,7 +833,7 @@ describe('document query', function() {
       })
         .result(function(response) {
           response.length.should.equal(1);
-          var document = response[0];
+          const document = response[0];
           document.should.be.ok;
           document.uri.should.equal('/test/query/matchDir/doc1.json');
           document.should.have.property('content');
@@ -905,9 +907,9 @@ describe('document query', function() {
       })
         .result(function(response) {
           response.length.should.equal(6);
-          var order = [1, 3, 2, 4, 5];
-          for (var i = 0; i <= order.length; i++) {
-            var document = response[i];
+          const order = [1, 3, 2, 4, 5];
+          for (let i = 0; i <= order.length; i++) {
+            const document = response[i];
             document.should.be.ok;
             if (i === 0) {
               document.should.have.property('facets');
@@ -937,7 +939,7 @@ describe('document query', function() {
       )
         .result(function(response) {
           response.length.should.equal(1);
-          var document = response[0];
+          const document = response[0];
           document.should.be.ok;
           document.uri.should.equal('/test/query/matchDir/doc1.json');
           document.should.have.property('content');

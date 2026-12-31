@@ -1,17 +1,17 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
-var fs = require('fs');
-var concatStream = require('concat-stream');
+const should = require('should');
+const fs = require('fs');
+const concatStream = require('concat-stream');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Transform with params', function() {
   before(function(done) {
@@ -33,8 +33,8 @@ describe('Transform with params', function() {
       }, done);
   });
 
-  var transformName = 'paramTransform';
-  var transformPath = __dirname + '/data/paramTransform.js';
+  const transformName = 'paramTransform';
+  const transformPath = __dirname + '/data/paramTransform.js';
 
   it('should write the transform', function(done) {
     this.timeout(10000);
@@ -47,8 +47,8 @@ describe('Transform with params', function() {
       }));
   });
 
-  var uri1 = '/test/transform/paramTransform1.json';
-  var uri2 = '/test/transform/paramTransform2.json';
+  const uri1 = '/test/transform/paramTransform1.json';
+  const uri2 = '/test/transform/paramTransform2.json';
 
   it('should return transformed content and metadata during read', function(done) {
     db.documents.read({

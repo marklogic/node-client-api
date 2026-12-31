@@ -1,20 +1,20 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
-var fs = require('fs');
+const testconfig = require('../etc/test-config-qa.js');
+const fs = require('fs');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var dbEval = marklogic.createDatabaseClient(testconfig.restEvaluatorConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const dbEval = marklogic.createDatabaseClient(testconfig.restEvaluatorConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Xquery invoke test', function() {
 
-  var fsPath = __dirname + '/data/sourceParams.xqy';
-  var invokePath = '/ext/invokeTest/sourceParams.xqy';
+  const fsPath = __dirname + '/data/sourceParams.xqy';
+  const invokePath = '/ext/invokeTest/sourceParams.xqy';
 
   before(function(done) {
     this.timeout(10000);
@@ -54,7 +54,7 @@ describe('Xquery invoke test', function() {
   });
 
   it('should do xquery invoke with params and transaction', function(done) {
-    var tid = 0;
+    let tid = 0;
 
     dbEval.transactions.open({transactionName: 'invokeXqueryTransaction', timeLimit: 60})
       .result(function(response) {

@@ -1,22 +1,22 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
-var fs = require('fs');
-var concatStream = require('concat-stream');
+const testconfig = require('../etc/test-config-qa.js');
+const fs = require('fs');
+const concatStream = require('concat-stream');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Write Document Stream Test', function() {
   describe('write json stream', function() {
     before(function(done) {
       this.timeout(10000);
-      var writeStream = db.documents.createWriteStream({
+      const writeStream = db.documents.createWriteStream({
         uri: '/test/writestream/writeable1.json',
         contentType: 'application/json'
       });
@@ -38,7 +38,7 @@ describe('Write Document Stream Test', function() {
   describe('write json stream in chunk', function() {
     before(function(done) {
       this.timeout(10000);
-      var writeStream = db.documents.createWriteStream({
+      const writeStream = db.documents.createWriteStream({
         uri: '/test/writestream/writeable2.json',
         contentType: 'application/json'
       });
@@ -61,7 +61,7 @@ describe('Write Document Stream Test', function() {
   describe('write xml stream in chunk', function() {
     before(function(done) {
       this.timeout(10000);
-      var writeStream = db.documents.createWriteStream({
+      const writeStream = db.documents.createWriteStream({
         uri: '/test/writestream/writeable1.xml',
         contentType: 'application/xml'
       });
@@ -84,8 +84,8 @@ describe('Write Document Stream Test', function() {
   describe('write transform for a test', function() {
     before(function(done) {
       this.timeout(10000);
-      var transformName = 'employeeStylesheet';
-      var transformPath = __dirname + '/data/employeeStylesheet.xslt';
+      const transformName = 'employeeStylesheet';
+      const transformPath = __dirname + '/data/employeeStylesheet.xslt';
       fs.createReadStream(transformPath).
         pipe(concatStream({encoding: 'string'}, function(source) {
           dbAdmin.config.transforms.write(transformName, 'xslt', source).
@@ -102,8 +102,8 @@ describe('Write Document Stream Test', function() {
   describe('write stream with transform', function() {
     before(function(done) {
       this.timeout(10000);
-      var transformName = 'employeeStylesheet';
-      var writeStream = db.documents.createWriteStream({
+      const transformName = 'employeeStylesheet';
+      const writeStream = db.documents.createWriteStream({
         uri: '/test/writestream/writestreamtransform.xml',
         contentType: 'application/xml',
         transform: [transformName]
@@ -127,7 +127,7 @@ describe('Write Document Stream Test', function() {
   describe('delete a transform for cleanup', function() {
     before(function(done) {
       this.timeout(10000);
-      var transformName = 'employeeStylesheet';
+      const transformName = 'employeeStylesheet';
       dbAdmin.config.transforms.remove(transformName).
         result(function(response) {
           done();

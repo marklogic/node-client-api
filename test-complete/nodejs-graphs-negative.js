@@ -1,19 +1,19 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
+const fs = require('fs');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('graph negative test', function() {
-  var graphUri   = 'marklogic.com/negative/people';
-  var graphPath  = __dirname + '/data/people.ttl';
+  const graphUri   = 'marklogic.com/negative/people';
+  const graphPath  = __dirname + '/data/people.ttl';
 
   it('should write the graph', function(done) {
     this.timeout(10000);
@@ -126,7 +126,7 @@ describe('graph negative test', function() {
         done();
       }, function(error) {
         //console.log(error.body.errorResponse.message);
-        var eMsg = error.body.errorResponse.message;
+        const eMsg = error.body.errorResponse.message;
         eMsg.should.containEql('Role does not exist: sec:role-name = invalid-role');
         done();
       });

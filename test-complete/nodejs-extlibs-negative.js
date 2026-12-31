@@ -1,19 +1,19 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
-var fs = require('fs');
+const testconfig = require('../etc/test-config-qa.js');
+const fs = require('fs');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Extlib negative test', function() {
-  var fsPath = __dirname + '/data/sourceParams.js';
-  var invokePath = '/ext/invokeTest/sourceParams.sjs';
+  const fsPath = __dirname + '/data/sourceParams.js';
+  const invokePath = '/ext/invokeTest/sourceParams.sjs';
 
   before(function(done) {
     this.timeout(10000);

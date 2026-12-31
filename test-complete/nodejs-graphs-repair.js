@@ -1,21 +1,21 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
-var valcheck = require('core-util-is');
+const fs = require('fs');
+const valcheck = require('core-util-is');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('repair graph test', function() {
-  var graphUri   = 'marklogic.com/repair/people';
-  var graphPath  = __dirname + '/data/people2.ttl';
-  var sparqlPath = __dirname + '/data/people.rq';
+  const graphUri   = 'marklogic.com/repair/people';
+  const graphPath  = __dirname + '/data/people2.ttl';
+  const sparqlPath = __dirname + '/data/people.rq';
 
   it('should write the graph with repair is true', function(done) {
     this.timeout(10000);
@@ -73,7 +73,7 @@ describe('repair graph test', function() {
         response.head.vars[1].should.equal('personName2');
         response.should.have.property('results');
         response.results.should.have.property('bindings');
-        var strResponse = JSON.stringify(response);
+        const strResponse = JSON.stringify(response);
         //console.log(strResponse);
         strResponse.should.containEql('Person 1');
         strResponse.should.containEql('Person 2');

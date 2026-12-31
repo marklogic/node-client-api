@@ -1,20 +1,20 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var mlutil    = require('../lib/mlutil.js');
+const mlutil    = require('../lib/mlutil.js');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('transaction', function() {
   describe('with commit', function() {
     this.timeout(5000);
-    var uri = '/test/txn/commit1.json';
+    const uri = '/test/txn/commit1.json';
     before(function(done) {
       db.documents.probe(uri).result(function(document) {
         if (document.exists) {
@@ -30,7 +30,7 @@ describe('transaction', function() {
         .catch(done);
     });
     it('should read from a write in the same transaction', function(done) {
-      var txn = null;
+      let txn = null;
       db.transactions.open(true)
         .result(function(response) {
           txn = response;
@@ -46,7 +46,7 @@ describe('transaction', function() {
         })
         .then(function(documents) {
           documents.length.should.equal(1);
-          var document = documents[0];
+          const document = documents[0];
           document.should.be.ok;
           document.should.have.property('content');
           document.content.should.have.property('txKey');
@@ -63,7 +63,7 @@ describe('transaction', function() {
         })
         .then(function(documents) {
           documents.length.should.equal(1);
-          var document = documents[0];
+          const document = documents[0];
           document.should.be.ok;
           document.should.have.property('content');
           document.content.should.have.property('txKey');
@@ -84,7 +84,7 @@ describe('transaction', function() {
   });
   describe('with rollback', function() {
     this.timeout(5000);
-    var uri = '/test/txn/rollback1.json';
+    const uri = '/test/txn/rollback1.json';
     before(function(done) {
       db.documents.probe(uri).result(function(document) {
         if (document.exists) {
@@ -100,7 +100,7 @@ describe('transaction', function() {
         .catch(done);
     });
     it('should rollback a write', function(done) {
-      var txn = null;
+      let txn = null;
       db.transactions.open(true)
         .result(function(response) {
           txn = response;
@@ -116,7 +116,7 @@ describe('transaction', function() {
         })
         .then(function(documents) {
           documents.length.should.equal(1);
-          var document = documents[0];
+          const document = documents[0];
           document.should.be.ok;
           document.should.have.property('content');
           document.content.should.have.property('txKey');
@@ -136,7 +136,7 @@ describe('transaction', function() {
   });
   describe('with named transactions', function() {
     this.timeout(5000);
-    var uri = '/test/txn/rollback2.json';
+    const uri = '/test/txn/rollback2.json';
     before(function(done) {
       db.documents.probe(uri).result(function(document) {
         if (document.exists) {
@@ -152,7 +152,7 @@ describe('transaction', function() {
         .catch(done);
     });
     it('should rollback a positional transaction name', function(done) {
-      var txn = null;
+      let txn = null;
       db.transactions.open('firstTxn', true)
         .result(function(response) {
           txn = response;
@@ -173,7 +173,7 @@ describe('transaction', function() {
         .catch(done);
     });
     it('should rollback a named transaction name', function(done) {
-      var txn = null;
+      let txn = null;
       db.transactions.open({transactionName: 'firstTxn', withState: true})
         .result(function(response) {
           txn = response;
@@ -196,9 +196,9 @@ describe('transaction', function() {
   });
   describe('transaction status', function() {
     this.timeout(5000);
-    var uri = '/test/txn/read1.json';
+    const uri = '/test/txn/read1.json';
     it('should read an open transaction', function(done) {
-      var txn = null;
+      let txn = null;
       db.transactions.open(true)
         .result(function(response) {
           txn = response;
@@ -213,8 +213,8 @@ describe('transaction', function() {
           return db.transactions.read(txn).result();
         })
         .then(function(response) {
-          var status = response['transaction-status'];
-          var transactionId = status['transaction-id'];
+          const status = response['transaction-status'];
+          const transactionId = status['transaction-id'];
           txn.txid.should.equal(transactionId);
           return db.transactions.rollback(txn).result();
         })
@@ -226,8 +226,8 @@ describe('transaction', function() {
     });
 
     it('should read the same file as written when using mlutil.convertTransaction', function(done) {
-      var txn = null;
-      var tid = null;
+      let txn = null;
+      let tid = null;
       db.transactions.open(true)
         .result(function(response) {
           txn = response;
@@ -240,14 +240,14 @@ describe('transaction', function() {
         })
         .then(function(response) {
           tid = txn.txid;
-          var  txnRaw = {txid: txn.txid, cookies: txn.cookies};
-          var convertedTransaction = mlutil.convertTransaction(txnRaw);
+          const  txnRaw = {txid: txn.txid, cookies: txn.cookies};
+          const convertedTransaction = mlutil.convertTransaction(txnRaw);
 
           return db.transactions.read(convertedTransaction).result() ;
         })
         .then(function(document) {
-          var status = document['transaction-status'];
-          var transactionId = status['transaction-id'];
+          const status = document['transaction-status'];
+          const transactionId = status['transaction-id'];
 
           tid.should.equal(transactionId);
           return db.transactions.rollback(txn).result();

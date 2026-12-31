@@ -1,22 +1,22 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
-var valcheck = require('core-util-is');
+const fs = require('fs');
+const valcheck = require('core-util-is');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('when executing resource services', function() {
   describe('using XQuery', function() {
-    var xqyServiceName = 'wrapperService';
-    var xqyServicePath = __dirname + '/../test-basic/data/wrapperService.xqy';
+    const xqyServiceName = 'wrapperService';
+    const xqyServicePath = __dirname + '/../test-basic/data/wrapperService.xqy';
     before(function(done) {
       this.timeout(10000);
       restAdminDB.config.resources.write(xqyServiceName, 'xquery', fs.createReadStream(xqyServicePath)).
@@ -38,7 +38,7 @@ describe('when executing resource services', function() {
     });
     it('should get one document with transaction', function(done) {
       this.timeout(10000);
-      var tid = null;
+      let tid = null;
       //console.log('Started');
       db.transactions.open().result().
         then(function(response) {
@@ -85,7 +85,7 @@ describe('when executing resource services', function() {
         }, done);
     });
     it('should get two documents with transaction', function(done) {
-      var tid = null;
+      let tid = null;
 	  db.transactions.open().result().
         then(function(response) {
           //console.log('Tranc Open');
@@ -131,7 +131,7 @@ describe('when executing resource services', function() {
         }, done);
     });
 	 it('should put one typed document with transaction', function(done) {
-	  var tid = null;
+	  let tid = null;
 	  db.transactions.open().result().
         then(function(response) {
           //console.log('Tranc Open');
@@ -177,7 +177,7 @@ describe('when executing resource services', function() {
         }, done);
     });
     it('should put one untyped document with transaction', function(done) {
-      var tid = null;
+      let tid = null;
 	  db.transactions.open().result().
         then(function(response) {
           //console.log('Tranc Open');
@@ -225,7 +225,7 @@ describe('when executing resource services', function() {
         }, done);
     });
     it('should put two typed documents with transaction', function(done) {
-      var tid = null;
+      let tid = null;
       db.transactions.open().result().
         then(function(response) {
           //console.log('Tranc Open');
@@ -284,7 +284,7 @@ describe('when executing resource services', function() {
         }, done);
     });
     it('should post two typed documents with transaction', function(done) {
-	    var tid = null;
+	    let tid = null;
       db.transactions.open().result().
         then(function(response) {
           //console.log('Tranc Open');
@@ -324,7 +324,7 @@ describe('when executing resource services', function() {
     });
     it('should remove one document with transaction', function(done) {
 
-	  var tid = null;
+	  let tid = null;
       db.transactions.open().result().
         then(function(response) {
           //console.log('Tranc Open');

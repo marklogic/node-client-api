@@ -1,16 +1,16 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
-var p = marklogic.patchBuilder;
+const marklogic = require('../');
+const p = marklogic.patchBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('document patch test', function() {
   before(function(done) {
@@ -92,8 +92,8 @@ describe('document patch test', function() {
       }, done);
   });
 
-  var uri1 = '/test/patch/doc5.json';
-  var uri2 = '/test/patch/doc4.json';
+  const uri1 = '/test/patch/doc5.json';
+  const uri2 = '/test/patch/doc4.json';
 
   it('should apply the patch', function(done) {
 
@@ -139,7 +139,7 @@ describe('document patch test', function() {
   it('should read the patch', function(done) {
     db.documents.read('/test/patch/doc5.json').
       result(function(response) {
-        var document = response[0];
+        const document = response[0];
         //console.log(JSON.stringify(response, null, 4));
         document.content.newKey.should.equal('newChild');
         document.content.popularity.should.equal(1);
@@ -168,12 +168,12 @@ describe('document patch test', function() {
   it('should read the metadata patch', function(done) {
     db.documents.read({uris: '/test/patch/doc4.json', categories: ['metadata']}).
       result(function(response) {
-        var document = response[0];
+        const document = response[0];
         //console.log(JSON.stringify(response, null, 4));
         document.collections[0].should.equal('addedCollection');
         document.quality.should.equal(24);
         document.properties.newPropKey.should.equal('newPropValue');
-        var foundAppBuilder = false;
+        let foundAppBuilder = false;
         document.permissions.forEach(function(permission) {
           switch (permission['role-name']) {
           case 'app-builder':
@@ -206,12 +206,12 @@ describe('document patch test', function() {
   it('should read the metadata patch after modified', function(done) {
     db.documents.read({uris: '/test/patch/doc4.json', categories: ['metadata']}).
       result(function(response) {
-        var document = response[0];
+        const document = response[0];
         //console.log(JSON.stringify(response, null, 4));
         document.collections[0].should.equal('modifiedCollection');
         document.quality.should.equal(42);
         document.properties.anotherPropKey.should.equal('anotherPropValue');
-        var foundAppBuilder = false;
+        let foundAppBuilder = false;
         document.permissions.forEach(function(permission) {
           switch (permission['role-name']) {
           case 'app-builder':

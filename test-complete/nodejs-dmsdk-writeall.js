@@ -1,35 +1,35 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs     = require('fs');
+const fs     = require('fs');
 const path = require('path');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
 const stream = require('stream');
 const {expect} = require('chai');
 
-var transformuris = [];
-var batchuris = [];
+const transformuris = [];
+const batchuris = [];
 
-var db = marklogic.createDatabaseClient(testconfig.dmsdkrestReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.dmsdkrestWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.dmsdkrestAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.dmsdkrestReaderConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.dmsdkrestWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.dmsdkrestAdminConnection);
 describe('DMSDK writeAll-tests', function() {
-  var transformName = 'dmsdk-timestamp';
+  const transformName = 'dmsdk-timestamp';
   before(function(done) {
     this.timeout(10000);
-    var transformPath = __dirname + '/data/dmsdk/transform/write-transform.sjs';
+    const transformPath = __dirname + '/data/dmsdk/transform/write-transform.sjs';
 
     dbAdmin.config.transforms.write({
       name: transformName, format: 'javascript', source: fs.createReadStream(transformPath)
     }).result(function(response) {
       db.config.transforms.list().result(function(response) {
-        var installedTransforms = JSON.stringify(response, null, 2);
+        const installedTransforms = JSON.stringify(response, null, 2);
         expect(installedTransforms).to.have.string(transformName);
       }, function(error) {
         done(error);
@@ -42,29 +42,29 @@ describe('DMSDK writeAll-tests', function() {
     this.timeout(10000);
     const selectFiles = [];
 
-    var multiDocreadable = new stream.Readable({objectMode: true});
+    const multiDocreadable = new stream.Readable({objectMode: true});
     // Handle only .json, .xml and .txt files
-    var allowedFiles = ['.json', '.xml', '.txt'];
+    const allowedFiles = ['.json', '.xml', '.txt'];
 
     const dirPath = path.join(__dirname, '/data/dmsdk/writeall/');
 
     function includeFile(fName) {
-      var fileExt = path.extname(fName);
+      const fileExt = path.extname(fName);
       return allowedFiles.includes(fileExt);
     }
 
-    var files = fs.readdirSync(dirPath).filter(includeFile);
+    const files = fs.readdirSync(dirPath).filter(includeFile);
     files.forEach(file => {
       const fileStat = fs.statSync(dirPath + '/' + file).isDirectory();
       if (!fileStat) {
         selectFiles.push(file);
       }
     });
-    for (var file of selectFiles) {
-      var fileTobeRead = dirPath + file;
-      var data = fs.readFileSync(fileTobeRead, {encoding: 'utf8'});
-      var findCType = path.extname(fileTobeRead);
-      var jsonFN1 = {
+    for (const file of selectFiles) {
+      const fileTobeRead = dirPath + file;
+      const data = fs.readFileSync(fileTobeRead, {encoding: 'utf8'});
+      const findCType = path.extname(fileTobeRead);
+      const jsonFN1 = {
         uri: file,
         contentType: findCType === '.json' ? 'application/json' : findCType === '.xml' ? 'application/xml' : 'application/text',
         collections: ['qatestsText'],
@@ -99,10 +99,10 @@ describe('DMSDK writeAll-tests', function() {
   // write binary doc
   it('writeAll binary format', function(done) {
     this.timeout(10000);
-    var multiDocreadable = new stream.Readable({objectMode: true});
-    var filename = __dirname + '/data/121-GIF-Image-GIF-gif_sample1.gif';
+    const multiDocreadable = new stream.Readable({objectMode: true});
+    const filename = __dirname + '/data/121-GIF-Image-GIF-gif_sample1.gif';
 
-    var data = fs.readFileSync(filename);
+    const data = fs.readFileSync(filename);
 
     const jsonFN1 = {
       uri: '/data/121-GIF-Image-GIF-gif_sample1.gif',
@@ -138,7 +138,7 @@ describe('DMSDK writeAll-tests', function() {
   // write docs with SJS transforms
   it('writeAll with sjs transform', function(done) {
     this.timeout(10000);
-    var multiDocreadable = new stream.Readable({objectMode: true});
+    const multiDocreadable = new stream.Readable({objectMode: true});
 
     for (let i = 0; i < 10; i++) {
       const temp = {
@@ -183,10 +183,10 @@ describe('DMSDK writeAll-tests', function() {
       categories: ['content', 'metadata']
     }).
       result(function(response) {
-        var res1 = response[0].content['key 5'];
-        var res2 = response[0].content.title;
-        var res3 = response[0].content.myBool;
-        var res4 = response[0].content.myInt;
+        const res1 = response[0].content['key 5'];
+        const res2 = response[0].content.title;
+        const res3 = response[0].content.myBool;
+        const res4 = response[0].content.myInt;
         res1.should.equal('value 5');
         res2.should.equal('new title');
         res3.should.equal('true');
@@ -198,7 +198,7 @@ describe('DMSDK writeAll-tests', function() {
   // Verify batch size during ingestion
   it('writeAll with batch size', function(done) {
     this.timeout(10000);
-    var multiDocreadable = new stream.Readable({objectMode: true});
+    const multiDocreadable = new stream.Readable({objectMode: true});
 
     for (let i = 0; i < 10; i++) {
       const temp = {
@@ -242,7 +242,7 @@ describe('DMSDK writeAll-tests', function() {
       categories: ['content', 'metadata']
     }).
       result(function(response) {
-        var res = response[0].content['key 3'];
+        const res = response[0].content['key 3'];
         res.should.equal('value 3');
 
         done();

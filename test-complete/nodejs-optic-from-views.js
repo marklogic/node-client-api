@@ -243,7 +243,7 @@ describe('Nodejs Optic from views test', function() {
   });
 
   it('TEST 8 - accessor plan - complexValues reference', function(done) {
-    var count = 0;
+    let count = 0;
     const chunks = [];
     const plan1 =
       op.fromView('opticFunctionalTest', 'detail', 'myDetail');
@@ -271,7 +271,7 @@ describe('Nodejs Optic from views test', function() {
   });
 
   it('TEST 9 - accessor plan - stream sequence, structure array, columnTypes header, complexValues inline', function(done) {
-    var str = '';
+    let str = '';
     const plan1 =
       op.fromView('opticFunctionalTest', 'detail', 'myDetail');
 
@@ -296,7 +296,7 @@ describe('Nodejs Optic from views test', function() {
   });
 
   it('TEST 10 - accessor plan - stream chunked, structure array, columnTypes header, complexValues inline', function(done) {
-    var str = '';
+    let str = '';
     const plan1 =
       op.fromView('opticFunctionalTest', 'detail', 'myDetail');
 
@@ -1139,7 +1139,7 @@ describe('Nodejs Optic from views test', function() {
 
   // Skipping due to server bug MLE-24724
   it.skip('TEST 38 - with old timestamp', function(done) {
-    var oldTimestamp = db.createTimestamp('123');
+    const oldTimestamp = db.createTimestamp('123');
     const plan1 = op.fromView('opticFunctionalTest', 'detail', 'myDetail');
     const plan2 = op.fromView('opticFunctionalTest', 'master', 'myMaster');
     const masterIdCol1 = plan1.col({column: 'masterId'});

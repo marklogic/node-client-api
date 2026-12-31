@@ -58,7 +58,7 @@ describe('Nodejs Optic redaction tests', function() {
 
     db.rows.query(qredact)
       .then(function(res) {
-        var output = res.rows;
+        const output = res.rows;
         //console.log(JSON.stringify(output, null, 2));
         expect(output.length).to.equal(7);
         expect(output[0].rowId.value).to.equal(1);
@@ -90,7 +90,7 @@ describe('Nodejs Optic redaction tests', function() {
 
     db.rows.query(qredact)
       .then(function(res) {
-        var output = res.rows;
+        const output = res.rows;
         //console.log(JSON.stringify(output, null, 2));
         expect(output.length).to.equal(2);
         expect(output[0].date.value).to.equal('Month=12 Day=31/xx 23:59:59');
@@ -131,7 +131,7 @@ describe('Nodejs Optic redaction tests', function() {
 
     db.rows.query(qredact)
       .then(function(res) {
-	  var output0 = res.rows[0];
+	  const output0 = res.rows[0];
         //console.log(JSON.stringify(output0, null, 2));
 
         expect(res.rows.length).to.equal(6);
@@ -141,7 +141,7 @@ describe('Nodejs Optic redaction tests', function() {
 	  expect(output0.DetailName.value).to.match(/^[a-z]+$/);
         expect(output0['opticFunctionalTest.detail.amount'].value).to.equal(60.06);
 
-	  var output5 = res.rows[5];
+	  const output5 = res.rows[5];
         //console.log(JSON.stringify(output5, null, 2));
 	  expect(output5.MasterName.value.length).to.equal(33);
         expect(output5.MasterName.value).to.match(/^[A-Za-z0-9]+$/);

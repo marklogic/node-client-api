@@ -1,19 +1,19 @@
 /*
 * Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
-var fs = require('fs');
-var concatStream = require('concat-stream');
-var valcheck = require('core-util-is');
+const should = require('should');
+const fs = require('fs');
+const concatStream = require('concat-stream');
+const valcheck = require('core-util-is');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
+const marklogic = require('../');
+const q = marklogic.queryBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Transform test with javascript', function() {
   before(function(done) {
@@ -33,8 +33,8 @@ describe('Transform test with javascript', function() {
       }, done);
   });
 
-  var transformName = 'timestamp';
-  var transformPath = __dirname + '/data/timestampTransform.js';
+  const transformName = 'timestamp';
+  const transformPath = __dirname + '/data/timestampTransform.js';
 
   it('should write the transform', function(done) {
     this.timeout(10000);
@@ -63,7 +63,7 @@ describe('Transform test with javascript', function() {
       }, done);
   });
 
-  var uri = '/test/transform/jstransform.json';
+  const uri = '/test/transform/jstransform.json';
 
   it('should modify during read', function(done) {
     db.documents.read({

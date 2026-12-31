@@ -1,14 +1,14 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var dbEval = marklogic.createDatabaseClient(testconfig.restEvaluatorConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const dbEval = marklogic.createDatabaseClient(testconfig.restEvaluatorConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Issue 99', function() {
 
@@ -30,7 +30,7 @@ describe('Issue 99', function() {
 
   it('should read the document', function(done) {
     dbEval.documents.read({uris: 'issue99.json', categories: ['content']}).result(function(documents) {
-      var document = documents[0];
+      const document = documents[0];
       document.uri.should.equal('issue99.json');
       document.category.should.containEql('content');
       done();

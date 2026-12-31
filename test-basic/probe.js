@@ -1,15 +1,15 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should'),
+const should = require('should'),
   testconfig = require('../etc/test-config.js'),
   marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('probe', function() {
-  var uri1 = '/doc.json';
-  var uri2 = '/noExist.json';
+  const uri1 = '/doc.json';
+  const uri2 = '/noExist.json';
   before(function(done) {
     db.documents.write({
       uri: uri1,
@@ -68,7 +68,7 @@ describe('probe', function() {
 });
 
 describe('probe in transaction', function() {
-  var uri = '/txdoc.json';
+  const uri = '/txdoc.json';
   before(function(done) {
     db.documents.probe(uri).result(function(document) {
       if (document.exists) {
@@ -85,7 +85,7 @@ describe('probe in transaction', function() {
   });
   describe('using param list', function() {
     it('should find written doc in same transaction', function(done) {
-      var txn = null;
+      let txn = null;
       db.transactions.open(true)
         .result(function(response) {
           txn = response;
@@ -121,7 +121,7 @@ describe('probe in transaction', function() {
   });
   describe('using param object', function() {
     it('should find written doc in same transaction', function(done) {
-      var txn = null;
+      let txn = null;
       db.transactions.open(true)
         .result(function(response) {
           txn = response;

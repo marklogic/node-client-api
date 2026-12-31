@@ -1,13 +1,13 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 
 describe('error generated from a server call', function() {
 

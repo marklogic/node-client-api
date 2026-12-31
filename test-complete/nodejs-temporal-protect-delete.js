@@ -1,21 +1,21 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
 
 testconfig.manageAdminConnection.user     = 'admin';
 testconfig.manageAdminConnection.password = 'admin';
-var db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Temporal protect delete test', function() {
 
-  var docuri = 'temporalDeleteDoc1.json';
+  const docuri = 'temporalDeleteDoc1.json';
 
   before(function(done) {
     this.timeout(10000);

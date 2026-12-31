@@ -1,25 +1,25 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const marklogic = require('../');
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('Transaction with state test', function() {
 
-  var tid = 0;
-  var tid2 = 0;
-  var hostId = 0;
+  let tid = 0;
+  let tid2 = 0;
+  let hostId = 0;
 
   it('should do transaction with state', function(done) {
     db.transactions.open({transactionName: 'stateTransaction', timeLimit: 30, withState: true})
       .result(function(response) {
         //console.log(JSON.stringify(response, null, 2));
         response.should.have.property('cookies');
-        var cookie = response.cookies[0];
+        const cookie = response.cookies[0];
         hostId = cookie.substring(cookie.indexOf('=') + 1);
         tid = response.txid;
         return db.documents.write({
@@ -54,7 +54,7 @@ describe('Transaction with state test', function() {
       .then(function(response) {
         //console.log(JSON.stringify(response, null, 2));
         response.should.have.property('cookies');
-        var cookie = response.cookies[0];
+        const cookie = response.cookies[0];
         hostId = cookie.substring(cookie.indexOf('=') + 1);
         tid2 = response.txid;
         return db.documents.write({

@@ -1,14 +1,14 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 function delay(t, val) {
   return new Promise(resolve => setTimeout(resolve, t, val));
@@ -23,7 +23,7 @@ describe('Document transaction timelimit test', function() {
       });
   });
 
-  var tid = 0;
+  let tid = 0;
   it('Uncommitted transactions should timeout', function(done) {
     this.timeout(20000);
     // Start a transaction

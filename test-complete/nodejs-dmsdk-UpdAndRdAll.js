@@ -143,8 +143,8 @@ describe('Update doc and readAll with Snapshot', function() {
     }).result();
 
     // Updated doc should be in db now.
-    var exptdResult = 'Matched ID:88, Matched Name:David';
-    var mlqawstream = new MLQAWritableStream('before');
+    const exptdResult = 'Matched ID:88, Matched Name:David';
+    const mlqawstream = new MLQAWritableStream('before');
 
     // Use pipeline with await to read and confirm, much cleaner and understandable.
     await pipeline(

@@ -1,23 +1,23 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
-var valcheck = require('core-util-is');
+const fs = require('fs');
+const valcheck = require('core-util-is');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
+const marklogic = require('../');
+const q = marklogic.queryBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('merge graph test', function() {
-  var graphUri   = 'marklogic.com/merge/people';
-  var graphPath1  = __dirname + '/data/people3.ttl';
-  var graphPath2  = __dirname + '/data/people4.ttl';
-  var sparqlPath = __dirname + '/data/people.rq';
+  const graphUri   = 'marklogic.com/merge/people';
+  const graphPath1  = __dirname + '/data/people3.ttl';
+  const graphPath2  = __dirname + '/data/people4.ttl';
+  const sparqlPath = __dirname + '/data/people.rq';
 
   it('should write the first graph', function(done) {
     this.timeout(10000);
@@ -88,7 +88,7 @@ describe('merge graph test', function() {
         response.head.vars[1].should.equal('personName2');
         response.should.have.property('results');
         response.results.should.have.property('bindings');
-        var strResponse = JSON.stringify(response);
+        const strResponse = JSON.stringify(response);
         //console.log(strResponse);
         strResponse.should.containEql('Person 2');
         strResponse.should.containEql('Person 12');
@@ -105,8 +105,8 @@ describe('merge graph test', function() {
 
   it('should run a combined SPARQL query', function(done) {
     this.timeout(20000);
-    var docQuery = q.where(q.term('person1'));
-    var myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
+    const docQuery = q.where(q.term('person1'));
+    const myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
                   'PREFIX ppl:  <http://people.org/>' +
                   'SELECT *' +
                   'WHERE { ppl:person1 foaf:knows ?o }';
@@ -125,8 +125,8 @@ describe('merge graph test', function() {
 
   it('should run a combined SPARQL query with invalid docQuery', function(done) {
     this.timeout(20000);
-    var docQuery = q.where(q.term('foo'));
-    var myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
+    const docQuery = q.where(q.term('foo'));
+    const myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
                   'PREFIX ppl:  <http://people.org/>' +
                   'SELECT *' +
                   'WHERE { ppl:person1 foaf:knows ?o }';

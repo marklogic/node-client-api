@@ -1,27 +1,27 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testlib    = require('../etc/test-lib.js');
-var testconfig = require('../etc/test-config-qa.js');
+const testlib    = require('../etc/test-lib.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
 
-var temporalCollectionName = 'temporalCollectionLsqt';
+const temporalCollectionName = 'temporalCollectionLsqt';
 
 testconfig.manageAdminConnection.user     = 'admin';
 testconfig.manageAdminConnection.password = 'admin';
-var adminClient = marklogic.createDatabaseClient(testconfig.manageAdminConnection);
-var adminManager = testlib.createManager(adminClient);
+const adminClient = marklogic.createDatabaseClient(testconfig.manageAdminConnection);
+const adminManager = testlib.createManager(adminClient);
 //var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Temporal insert lsqt test', function() {
 
-  var docuri = 'temporalDoc.json';
+  const docuri = 'temporalDoc.json';
 
   it('enable lsqt', function(done) {
     this.timeout(10000);
@@ -74,7 +74,7 @@ describe('Temporal insert lsqt test', function() {
 
   it('should read the document content name', function(done) {
     db.documents.read({uris: docuri}).result(function(documents) {
-      var document = documents[0];
+      const document = documents[0];
       document.content.Address.should.equal('999 Skyway Park');
       done();
     }, done);
@@ -82,7 +82,7 @@ describe('Temporal insert lsqt test', function() {
 
   it('should read the document valid dates', function(done) {
     db.documents.read({uris: docuri, categories: ['content']}).result(function(documents) {
-      var document = documents[0];
+      const document = documents[0];
       document.content.System.systemStartTime.should.equal('2010-01-01T00:00:00');
       document.content.Valid.validStartTime.should.equal('2001-01-01T00:00:00');
       document.content.Valid.validEndTime.should.equal('2011-12-31T23:59:59');
@@ -93,7 +93,7 @@ describe('Temporal insert lsqt test', function() {
   it('should read the document quality (metadata) and content', function(done) {
     db.documents.read({uris: docuri, categories: ['metadata', 'content']})
       .result(function(documents) {
-        var document = documents[0];
+        const document = documents[0];
         document.quality.should.equal(10);
         document.properties.prop1.should.equal('foo');
         done();
@@ -102,11 +102,10 @@ describe('Temporal insert lsqt test', function() {
 
   it('should read the document collections', function(done) {
     db.documents.read({uris: docuri, categories: ['metadata']}).result(function(documents) {
-      var document = documents[0];
-      var collCount = document.collections.length;
+      const document = documents[0];
+      const collCount = document.collections.length;
       collCount.should.equal(5);  // Should be coll0, coll1, temporalCollectionLsqt, docUri and latest
-      for (var i = 0; i < collCount; i++) {
-        var coll = document.collections[i];
+      for (let i = 0; i < collCount; i++) {
 
         if (document.collections[i] !== temporalCollectionName && document.collections[i] !== 'coll0' &&
             document.collections[i] !== 'coll1' && document.collections[i] !== 'latest' &&
@@ -121,8 +120,8 @@ describe('Temporal insert lsqt test', function() {
 
   it('should read the document permissions', function(done) {
     db.documents.read({uris: docuri, categories: ['metadata']}).result(function(documents) {
-      var document = documents[0];
-      var permissionsCount = 0;
+      const document = documents[0];
+      let permissionsCount = 0;
       document.permissions.forEach(function(permission) {
         switch (permission['role-name']) {
         case 'app-user':

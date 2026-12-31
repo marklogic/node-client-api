@@ -1,22 +1,22 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
+const marklogic = require('../');
+const q = marklogic.queryBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('Document PITQ Test', function() {
 
-  var docuri1 = '/pitq/test/doc1.json';
-  var docuri2 = '/pitq/test/doc2.json';
-  var oldTimestamp = db.createTimestamp('123');
-  var zeroTimestamp = db.createTimestamp('0');
-  var negativeTimestamp = db.createTimestamp('-1');
+  const docuri1 = '/pitq/test/doc1.json';
+  const docuri2 = '/pitq/test/doc2.json';
+  const oldTimestamp = db.createTimestamp('123');
+  const zeroTimestamp = db.createTimestamp('0');
+  const negativeTimestamp = db.createTimestamp('-1');
 
   before(function(done) {
     this.timeout(10000);
@@ -48,7 +48,7 @@ describe('Document PITQ Test', function() {
   });
 
   it('read document with different timestamp scenarios', function(done) {
-    var timestamp = db.createTimestamp();
+    const timestamp = db.createTimestamp();
     // read with correct timestamp
     db.documents.read({
       uris: docuri1,
@@ -56,7 +56,7 @@ describe('Document PITQ Test', function() {
       timestamp: timestamp
     })
       .result(function(response) {
-        var document = response[0];
+        const document = response[0];
         //console.log(JSON.stringify(document, null, 2));
         document.content.name.should.equal('Jason');
 
@@ -108,13 +108,13 @@ describe('Document PITQ Test', function() {
       .then(function(response) {
         done();
         //console.log(JSON.stringify(document, null, 2));
-        var document = response[0];
+        const document = response[0];
         document.content.name.should.equal('Jason');
       }, done);
   });
 
   it('query document with different timestamp scenarios', function(done) {
-    var timestamp = db.createTimestamp();
+    const timestamp = db.createTimestamp();
     // query with correct timestamp
     db.documents.query(
       q.where(
@@ -123,7 +123,7 @@ describe('Document PITQ Test', function() {
       timestamp
     )
       .result(function(response) {
-        var document = response[0];
+        const document = response[0];
         //console.log(JSON.stringify(document, null, 2));
         document.content.name.should.equal('Jason');
 
@@ -183,7 +183,7 @@ describe('Document PITQ Test', function() {
       .then(function(response) {
         done();
         //console.log(JSON.stringify(document, null, 2));
-        var document = response[0];
+        const document = response[0];
         document.content.name.should.equal('Jason');
       }, done);
   });

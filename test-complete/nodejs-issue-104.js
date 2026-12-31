@@ -1,15 +1,15 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Issue 104', function() {
 
@@ -18,7 +18,7 @@ describe('Issue 104', function() {
   });
 
   it('should add triples to default graph', function(done) {
-    var triples = [
+    const triples = [
       '@prefix foaf: <http://xmlns.com/foaf/0.1/> .',
       '@prefix ppl: <http://people.org/> .',
       'ppl:person1 foaf:knows ppl:person2 .',

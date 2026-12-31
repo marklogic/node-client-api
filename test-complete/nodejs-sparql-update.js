@@ -1,23 +1,23 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
+const fs = require('fs');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('sparql update test', function() {
-  var graphUri   = 'http://marklogic.com/sparqlupdate/people';
-  var mlGraphPath  = __dirname + '/data/mlgraph.ttl';
-  var inferGraphPath  = __dirname + '/data/inferenceData.nt';
+  const graphUri   = 'http://marklogic.com/sparqlupdate/people';
+  const mlGraphPath  = __dirname + '/data/mlgraph.ttl';
+  const inferGraphPath  = __dirname + '/data/inferenceData.nt';
 
   before('should drop all graphs', function(done) {
-    var myData = 'DROP ALL ;';
+    const myData = 'DROP ALL ;';
     db.graphs.sparqlUpdate({
       data: myData
     }).
@@ -28,7 +28,7 @@ describe('sparql update test', function() {
   });
 
   it('should do sparql update on default graph', function(done) {
-    var myData = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
+    const myData = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
                  'PREFIX bn: <http://marklogic.com/baseball/name#>\n' +
                  'PREFIX id: <http://marklogic.com/baseball/id#>\n' +
                  'INSERT DATA\n' +
@@ -62,7 +62,7 @@ describe('sparql update test', function() {
   });
 
   it('should create the graph', function(done) {
-    var myData = 'CREATE GRAPH <http://marklogic.com/sparqlupdate/people> ;';
+    const myData = 'CREATE GRAPH <http://marklogic.com/sparqlupdate/people> ;';
     db.graphs.sparqlUpdate({
       data: myData,
       permissions: [
@@ -88,7 +88,7 @@ describe('sparql update test', function() {
     }).
       result(function(response) {
         //console.log(JSON.stringify(response, null, 2));
-        var permissionsFound = 0;
+        let permissionsFound = 0;
         response.permissions.forEach(function(permission) {
           switch (permission['role-name']) {
           case 'app-user':
@@ -110,7 +110,7 @@ describe('sparql update test', function() {
   });
 
   it('should fail to create existing graph', function(done) {
-    var myData = 'CREATE GRAPH <http://marklogic.com/sparqlupdate/people> ;';
+    const myData = 'CREATE GRAPH <http://marklogic.com/sparqlupdate/people> ;';
     db.graphs.sparqlUpdate({
       data: myData,
       permissions: [
@@ -143,7 +143,7 @@ describe('sparql update test', function() {
   });
 
   it('should run SPARQL query', function(done) {
-    var myQuery = 'PREFIX ad: <http://marklogicsparql.com/addressbook#>\n' +
+    const myQuery = 'PREFIX ad: <http://marklogicsparql.com/addressbook#>\n' +
                   'PREFIX d:  <http://marklogicsparql.com/id#>\n' +
                   'SELECT DISTINCT ?person\n' +
                   'FROM <http://marklogic.com/sparqlupdate/people>\n' +
@@ -166,7 +166,7 @@ describe('sparql update test', function() {
   });
 
   it('should run SPARQL update with bindings', function(done) {
-    var myData = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
+    const myData = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
                  'INSERT\n' +
                  '{\n' +
                  '  GRAPH <http://marklogic.com/sparqlupdate/baseball>\n' +
@@ -199,7 +199,7 @@ describe('sparql update test', function() {
   });
 
   it('should run SPARQL query on bound data', function(done) {
-    var myQuery = 'SELECT *\n' +
+    const myQuery = 'SELECT *\n' +
                   'FROM <http://marklogic.com/sparqlupdate/baseball>\n' +
                   'WHERE {?s ?p ?o}';
     db.graphs.sparql({
@@ -232,7 +232,7 @@ describe('sparql update test', function() {
   });
 
   it('should do sparql update on with optimize', function(done) {
-    var myData = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
+    const myData = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
                  'INSERT DATA\n' +
                  '{\n' +
                  '  GRAPH <http://marklogic.com/sparqlupdate/baseball>' +
@@ -254,7 +254,7 @@ describe('sparql update test', function() {
   });
 
   it('should not do sparql update on with invalid optimize value', function(done) {
-    var myData = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
+    const myData = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
                  'INSERT DATA\n' +
                  '{\n' +
                  '  GRAPH <http://marklogic.com/sparqlupdate/baseball>' +
@@ -302,7 +302,7 @@ describe('sparql update test', function() {
   });*/
 
   it('should do sparql update on with default ruleset graph', function(done) {
-    var myData = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
+    const myData = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
                  'INSERT DATA\n' +
                  '{\n' +
                  '  GRAPH <http://marklogic.com/sparqlupdate/baseball>' +
@@ -324,12 +324,12 @@ describe('sparql update test', function() {
       }, done);
   });
 
-  var tid = 0;
+  let tid = 0;
   it('should do sparql update on with transaction', function(done) {
     db.transactions.open({transactionName: 'sparqlUpdateTransaction', timeLimit: 30})
       .result(function(response) {
         tid = response.txid;
-        var myData = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
+        const myData = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
                    'INSERT DATA\n' +
                    '{\n' +
                    '  GRAPH <http://marklogic.com/sparqlupdate/baseball>' +
@@ -345,7 +345,7 @@ describe('sparql update test', function() {
       })
       .then(function(response) {
         //console.log(JSON.stringify(response, null, 2));
-        var myQuery = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
+        const myQuery = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
                     'SELECT *\n' +
                     'FROM <http://marklogic.com/sparqlupdate/baseball>\n' +
                     'WHERE {?s bb:id 987}';
@@ -368,7 +368,7 @@ describe('sparql update test', function() {
   });
 
   it('should run SPARQL query on committed data', function(done) {
-    var myQuery = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
+    const myQuery = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
                   'SELECT *\n' +
                   'FROM <http://marklogic.com/sparqlupdate/baseball>\n' +
                   'WHERE {?s bb:id 987}';
@@ -384,7 +384,7 @@ describe('sparql update test', function() {
   });
 
   it('should do sparql update with base', function(done) {
-    var myData = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
+    const myData = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
                  'INSERT DATA\n' +
                  '{\n' +
                  '  GRAPH <http://marklogic.com/sparqlupdate/baseball>' +
@@ -403,7 +403,7 @@ describe('sparql update test', function() {
   });
 
   it('should run SPARQL query on inserted data with base', function(done) {
-    var myQuery = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
+    const myQuery = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
                   'SELECT *\n' +
                   'FROM <http://marklogic.com/sparqlupdate/baseball>\n' +
                   'WHERE {?s bb:id 7878}';
@@ -431,7 +431,7 @@ describe('sparql update test', function() {
   });
 
   it('should run SPARQL update with ruleset', function(done) {
-    var myData = 'INSERT DATA\n' +
+    const myData = 'INSERT DATA\n' +
                  '{\n' +
                  '  GRAPH <http://marklogic.com/sparqlupdate/infer>' +
                  '  {\n' +
@@ -465,7 +465,7 @@ describe('sparql update test', function() {
   });
 
   it('should drop all graphs', function(done) {
-    var myData = 'DROP ALL ;';
+    const myData = 'DROP ALL ;';
     db.graphs.sparqlUpdate({
       data: myData
     }).

@@ -1,21 +1,21 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
+const fs = require('fs');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
+const marklogic = require('../');
+const q = marklogic.queryBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('default graph test', function() {
-  var graphPath  = __dirname + '/data/people.ttl';
-  var sparqlPath = __dirname + '/data/people.rq';
-  var defGraphUri = 'http://marklogic.com/semantics#default-graph';
+  const graphPath  = __dirname + '/data/people.ttl';
+  const sparqlPath = __dirname + '/data/people.rq';
+  const defGraphUri = 'http://marklogic.com/semantics#default-graph';
 
   it('should write the default graph', function(done) {
     this.timeout(10000);
@@ -32,7 +32,7 @@ describe('default graph test', function() {
     db.graphs.read('application/json').
       result(function(response) {
         //console.log(JSON.stringify(response, null, 2))
-        var strResponse = JSON.stringify(response);
+        const strResponse = JSON.stringify(response);
         strResponse.should.containEql('http://people.org/person15');
         done();
       }, done);
@@ -73,7 +73,7 @@ describe('default graph test', function() {
         response.head.vars[1].should.equal('personName2');
         response.should.have.property('results');
         response.results.should.have.property('bindings');
-        var strResponse = JSON.stringify(response);
+        const strResponse = JSON.stringify(response);
         //console.log(strResponse);
         strResponse.should.containEql('Person 1');
         strResponse.should.containEql('Person 2');
@@ -83,7 +83,7 @@ describe('default graph test', function() {
 
   it('should run another SPARQL query against the default graph', function(done) {
     this.timeout(10000);
-    var myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
+    const myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
                   'PREFIX ppl:  <http://people.org/>' +
                   'SELECT *' +
                   'WHERE { ?s foaf:knows ppl:person8 }';
@@ -101,11 +101,11 @@ describe('default graph test', function() {
 
   it('should run combined SPARQL query', function(done) {
     this.timeout(10000);
-    var myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
+    const myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
                   'PREFIX ppl:  <http://people.org/>' +
                   'SELECT *' +
                   'WHERE { ppl:person1 foaf:knows ?o }';
-    var docQuery = q.where(q.term('person5'));
+    const docQuery = q.where(q.term('person5'));
     db.graphs.sparql({
       contentType: 'application/sparql-results+json',
       query: myQuery,
@@ -121,11 +121,11 @@ describe('default graph test', function() {
 
   it('should run combined SPARQL query with invalid docQuery', function(done) {
     this.timeout(10000);
-    var myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
+    const myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
                   'PREFIX ppl:  <http://people.org/>' +
                   'SELECT *' +
                   'WHERE { ppl:person1 foaf:knows ?o }';
-    var docQuery = q.where(q.term('foo'));
+    const docQuery = q.where(q.term('foo'));
     db.graphs.sparql({
       contentType: 'application/sparql-results+json',
       query: myQuery,

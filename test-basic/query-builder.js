@@ -1,14 +1,14 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var assert = require('assert');
-var should = require('should');
+const assert = require('assert');
+const should = require('should');
 
-var mlutil       = require('../lib/mlutil.js');
-var queryBuilder = require('../lib/query-builder.js');
+const mlutil       = require('../lib/mlutil.js');
+const queryBuilder = require('../lib/query-builder.js');
 
-var q    = queryBuilder.builder;
-var qlib = queryBuilder.lib;
+const q    = queryBuilder.builder;
+const qlib = queryBuilder.lib;
 
 describe('query-builder', function() {
   it('should create an and-query', function() {
@@ -2088,7 +2088,7 @@ describe('query-builder', function() {
 describe('document query', function() {
   describe('with query builder', function() {
     it('should build a where clause', function() {
-      var built = q.where(
+      const built = q.where(
         q.value('key1', 'value 1')
       );
       built.should.have.property('whereClause');
@@ -2098,7 +2098,7 @@ describe('document query', function() {
       built.whereClause.query.queries[0].should.have.property('value-query');
     });
     it('should build a where clause with fragment scope', function() {
-      var built = q.where(
+      const built = q.where(
         q.value('key1', 'value 1'), q.fragmentScope('properties')
       );
       built.should.have.property('whereClause');
@@ -2110,7 +2110,7 @@ describe('document query', function() {
       built.whereClause['fragment-scope'].should.equal('properties');
     });
     it('should build a where clause with QBE', function() {
-      var built = q.where(
+      const built = q.where(
         q.byExample({
           key1: {$word: 'value 1'}
         })
@@ -2121,7 +2121,7 @@ describe('document query', function() {
       built.whereClause.$query.key1.should.have.property('$word');
     });
     it('should build a where clause with qtext', function() {
-      var built = q.where(
+      const built = q.where(
         q.parsedFrom('constraint1:value1 AND constraint2:word2',
           q.parseBindings(
             q.value('key1', q.bind('constraint1')),
@@ -2137,7 +2137,7 @@ describe('document query', function() {
       built.whereClause.parsedQuery.constraint[1].name.should.equal('constraint2');
     });
     it('should build a where clause with default and empty bindings', function() {
-      var built = q.where(
+      const built = q.where(
         q.parsedFrom('constraint1:word1 word2',
           q.parseBindings(
             q.word('key1', q.bind('constraint1')),
@@ -2161,7 +2161,7 @@ describe('document query', function() {
       built.whereClause.query.queries[0].should.have.property('value-query');
     });
     it('should build a calculate clause', function() {
-      var built = qlib.calculate(
+      const built = qlib.calculate(
         q.facet('key1'),
         q.facet(q.field('field2'))
       );
@@ -2172,7 +2172,7 @@ describe('document query', function() {
       built.calculateClause.constraint[1].name.should.equal('field2');
     });
     it('should build an orderBy clause', function() {
-      var built = qlib.orderBy(
+      const built = qlib.orderBy(
         'key1',
         q.field('field1'),
         q.sort('key2', 'ascending'),
@@ -2192,7 +2192,7 @@ describe('document query', function() {
       built.orderByClause.scoreOption.should.equal('score-logtf');
     });
     it('should build orderBy with a sorted score', function() {
-      var built = qlib.orderBy(
+      const built = qlib.orderBy(
         q.sort(q.score(), 'descending')
       );
       built.should.have.property('orderByClause');
@@ -2203,30 +2203,30 @@ describe('document query', function() {
     });
     it('should build a slice clause with legacy start page and page length', function() {
       mlutil.setSliceMode('legacy');
-      var built = qlib.slice(11, 10);
+      const built = qlib.slice(11, 10);
       built.should.have.property('sliceClause');
       built.sliceClause['page-start'].should.equal(11);
       built.sliceClause['page-length'].should.equal(10);
       mlutil.setSliceMode('array');
     });
     it('should build a slice clause with array begin and end', function() {
-      var built = qlib.slice(10, 20);
+      const built = qlib.slice(10, 20);
       built.should.have.property('sliceClause');
       built.sliceClause['page-start'].should.equal(11);
       built.sliceClause['page-length'].should.equal(10);
     });
     it('should build a slice clause with start page', function() {
-      var built = qlib.slice(10);
+      const built = qlib.slice(10);
       built.should.have.property('sliceClause');
       built.sliceClause['page-start'].should.equal(11);
     });
     it('should build a slice clause without a page', function() {
-      var built = qlib.slice(0, 0);
+      const built = qlib.slice(0, 0);
       built.should.have.property('sliceClause');
       built.sliceClause['page-length'].should.equal(0);
     });
     it('should build a slice clause with a page and a snippet transform', function() {
-      var built = qlib.slice(10, 20,
+      const built = qlib.slice(10, 20,
         q.snippet('foo.xqy', {
           'max-matches': 5,
           'bar': 'baz'
@@ -2242,7 +2242,7 @@ describe('document query', function() {
 
     });
     it('should build a slice clause with a default page and a snippet transform', function() {
-      var built = qlib.slice(
+      const built = qlib.slice(
         q.snippet('foo.xqy', {
           'max-matches': 5,
           'bar': 'baz'
@@ -2256,7 +2256,7 @@ describe('document query', function() {
 
     });
     it('should build with all clauses', function() {
-      var built = q.where(
+      const built = q.where(
         q.value('key1', 'value 1')
       ).calculate(
         q.facet('key2')
@@ -2282,12 +2282,12 @@ describe('document query', function() {
     });
     it('should initialize and modify a query', function() {
       // serialize to JSON so the seed has no functions
-      var seed = q.where(
+      const seed = q.where(
         q.collection('foo')
       );
-      var marshalled = JSON.stringify(seed);
-      var unmarshalled = JSON.parse(marshalled);
-      var built = q.copyFrom(unmarshalled).slice(10, 20);
+      const marshalled = JSON.stringify(seed);
+      const unmarshalled = JSON.parse(marshalled);
+      const built = q.copyFrom(unmarshalled).slice(10, 20);
       built.should.have.property('whereClause');
       built.whereClause.should.have.property('query');
       built.whereClause.query.should.have.property('queries');

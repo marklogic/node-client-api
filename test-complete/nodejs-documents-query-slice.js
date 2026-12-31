@@ -1,17 +1,17 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
-var t = marklogic.valuesBuilder;
-var mlutil = require('../lib/mlutil.js');
-var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const marklogic = require('../');
+const q = marklogic.queryBuilder;
+const t = marklogic.valuesBuilder;
+const mlutil = require('../lib/mlutil.js');
+const db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('document query slice test', function() {
   before(function(done) {
@@ -246,7 +246,7 @@ describe('document query slice test', function() {
         slice(1, 10)
     ).result(function(response) {
       //console.log(JSON.stringify(response, null, 4));
-      var strData = JSON.stringify(response);
+      const strData = JSON.stringify(response);
       strData.should.containEql('"frequency":1,"distinct-value":["92.45"]');
       done();
     }, done);
@@ -264,7 +264,7 @@ describe('document query slice test', function() {
         slice(0, 1)
     ).result(function(response) {
       //console.log(JSON.stringify(response, null, 4));
-      var strData = JSON.stringify(response);
+      const strData = JSON.stringify(response);
       strData.should.containEql('"frequency":1,"distinct-value":["56.7"]');
       done();
     }, done);

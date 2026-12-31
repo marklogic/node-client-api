@@ -1,13 +1,13 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
-var testconfig = require('../etc/test-config.js');
-var marklogic = require('../');
-var db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
+const should = require('should');
+const testconfig = require('../etc/test-config.js');
+const marklogic = require('../');
+const db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
 
 describe('temporal wipe', function() {
-  var content = {
+  const content = {
     property1: 'original',
     systemStartTime: '1111-11-11T11:11:11Z',
     systemEndTime: '9999-12-31T23:59:59Z',

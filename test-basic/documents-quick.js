@@ -1,17 +1,17 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
 
-var valcheck     = require('core-util-is');
+const valcheck     = require('core-util-is');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
+const marklogic = require('../');
+const q = marklogic.queryBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('quick path', function() {
   before(function(done) {
@@ -116,7 +116,7 @@ describe('quick path', function() {
       .catch(done);
   });
   it('should remove a document', function(done) {
-    var docUri = '/test/quick/object1.json';
+    const docUri = '/test/quick/object1.json';
     db.remove(docUri)
       .result(function(response) {
         response.should.be.an.Array;
@@ -138,7 +138,7 @@ describe('quick path', function() {
       .catch(done);
   });
   it('should remove a collection', function(done) {
-    var collectionUri = '/quickdocs';
+    const collectionUri = '/quickdocs';
     this.timeout(3000);
     db.removeCollection(collectionUri)
       .result(function(collection) {
@@ -154,7 +154,7 @@ describe('quick path', function() {
 });
 
 describe('check connection', function() {
-  var assert = require('assert');
+  const assert = require('assert');
   it('should check the connection', function(done) {
     db.checkConnection()
       .result(function(response) {
@@ -163,10 +163,10 @@ describe('check connection', function() {
       }).catch(done);
   });
   it('should give 403 when user is not authorized', function(done) {
-    var config = {host: testconfig.testConnection.host, user: testconfig.testConnection.user, password: testconfig.testConnection.password, port: testconfig.testConnection.port,
+    const config = {host: testconfig.testConnection.host, user: testconfig.testConnection.user, password: testconfig.testConnection.password, port: testconfig.testConnection.port,
       authType: testconfig.testConnection.authType};
-    var db1 = marklogic.createDatabaseClient(config);
-    var assert = require('assert');
+    const db1 = marklogic.createDatabaseClient(config);
+    const assert = require('assert');
     db1.checkConnection()
       .result(function(response) {
         assert(response.connected === false);
@@ -179,10 +179,10 @@ describe('check connection', function() {
   });
 
   it('should give 401 when does not exist', function(done) {
-    var config = {host: testconfig.restReaderConnection.host, user: testconfig.testConnection.user, password: 'invalid', port: testconfig.testConnection.port,
+    const config = {host: testconfig.restReaderConnection.host, user: testconfig.testConnection.user, password: 'invalid', port: testconfig.testConnection.port,
       authType: testconfig.restReaderConnection.authType};
-    var db1 = marklogic.createDatabaseClient(config);
-    var assert = require('assert');
+    const db1 = marklogic.createDatabaseClient(config);
+    const assert = require('assert');
     db1.checkConnection()
       .result(function(response) {
         assert(response.connected === false);

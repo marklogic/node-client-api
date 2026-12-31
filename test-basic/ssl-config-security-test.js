@@ -13,33 +13,33 @@
 
 'use strict';
 
-var fs   = require('fs');
-var path = require('path');
-var should = require('should');
-var marklogic = require('../');
-var testlib = require('../etc/test-lib');
+const fs   = require('fs');
+const path = require('path');
+const should = require('should');
+const marklogic = require('../');
+const testlib = require('../etc/test-lib');
 
 // Path where generateAndInstallSslCertificate writes the CA PEM after mlDeploy
-var CA_PATH    = path.join(__dirname, '../test-app/src/main/ml-config/self-signed-ca.pem');
-var caDeployed = fs.existsSync(CA_PATH);
+const CA_PATH    = path.join(__dirname, '../test-app/src/main/ml-config/self-signed-ca.pem');
+const caDeployed = fs.existsSync(CA_PATH);
 
 // All three test-config files that previously contained rejectUnauthorized: false
-var configs = [
+const configs = [
   {label: 'test-config.js',        module: require('../etc/test-config.js')},
   {label: 'test-config-qa-ssl.js', module: require('../etc/test-config-qa-ssl.js')},
   {label: 'test-config-qa.js',     module: require('../etc/test-config-qa.js')}
 ];
-var mainTestConfig = configs[0].module;
+const mainTestConfig = configs[0].module;
 
 // SSL-enabled connection objects expected in each config
-var sslConnectionKeys = {
+const sslConnectionKeys = {
   'test-config.js': ['restSslConnection', 'restConnectionForTls'],
   'test-config-qa-ssl.js': ['restSslConnection'],
   'test-config-qa.js': ['restSslConnection']
 };
 
 // Non-SSL connections that previously carried the stray property
-var nonSslConnectionKeys = {
+const nonSslConnectionKeys = {
   'test-config.js': ['testConnection', 'tdeConnection']
 };
 
@@ -53,17 +53,17 @@ function looksLikeTlsVerifyError(message) {
 describe('SSL connection config security guard', function() {
 
   configs.forEach(function(cfgEntry) {
-    var label = cfgEntry.label;
-    var cfg   = cfgEntry.module;
+    const label = cfgEntry.label;
+    const cfg   = cfgEntry.module;
 
     describe(label, function() {
 
-      var sslKeys = sslConnectionKeys[label] || [];
+      const sslKeys = sslConnectionKeys[label] || [];
       sslKeys.forEach(function(key) {
 
         // Tier 1: always enforce -- no MarkLogic needed
         it(key + ' must not set rejectUnauthorized: false', function() {
-          var conn = cfg[key];
+          const conn = cfg[key];
           should.exist(conn, key + ' should exist in ' + label);
           should(conn.rejectUnauthorized).not.equal(false,
             key + '.rejectUnauthorized must not be false -- use a ca bundle instead');
@@ -76,7 +76,7 @@ describe('SSL connection config security guard', function() {
               'self-signed-ca.pem not found -- run gradle mlDeploy first to ' +
                             'extract the CA certificate from MarkLogic');
           }
-          var conn = cfg[key];
+          const conn = cfg[key];
           should.exist(conn, key + ' should exist in ' + label);
           should.exist(conn.ca,
             key + '.ca must be set -- self-signed-ca.pem exists but ca is undefined');
@@ -88,10 +88,10 @@ describe('SSL connection config security guard', function() {
       });
 
       // Non-SSL connections must not carry the stray property
-      var nonSslKeys = nonSslConnectionKeys[label] || [];
+      const nonSslKeys = nonSslConnectionKeys[label] || [];
       nonSslKeys.forEach(function(key) {
         it(key + ' (non-SSL) must not set rejectUnauthorized: false', function() {
-          var conn = cfg[key];
+          const conn = cfg[key];
           should.exist(conn, key + ' should exist in ' + label);
           should(conn.rejectUnauthorized).not.equal(false,
             key + '.rejectUnauthorized: false has no effect on non-SSL connections -- remove it');
@@ -114,7 +114,7 @@ describe('SSL connection config security guard', function() {
       if (!caDeployed) {
         return this.skip('Run gradle mlDeploy to generate self-signed-ca.pem');
       }
-      var content = fs.readFileSync(CA_PATH, 'utf8');
+      const content = fs.readFileSync(CA_PATH, 'utf8');
       content.should.containEql('-----BEGIN CERTIFICATE-----');
       content.should.containEql('-----END CERTIFICATE-----');
     });
@@ -124,7 +124,7 @@ describe('SSL connection config security guard', function() {
   describe('SSL certificate enforcement (negative)', function() {
     this.timeout(15000);
 
-    var serverConfiguration = {};
+    const serverConfiguration = {};
 
     before(function(done) {
       testlib.findServerConfiguration(serverConfiguration);
@@ -143,9 +143,9 @@ describe('SSL connection config security guard', function() {
       }
 
       // Clone the known-good TLS connection and intentionally remove CA trust.
-      var insecureConn = Object.assign({}, mainTestConfig.restConnectionForTls);
+      const insecureConn = Object.assign({}, mainTestConfig.restConnectionForTls);
       delete insecureConn.ca;
-      var dbNoCa = marklogic.createDatabaseClient(insecureConn);
+      const dbNoCa = marklogic.createDatabaseClient(insecureConn);
 
       dbNoCa.documents.read({uris: '/does-not-matter-for-tls-check.json'})
         .result(function() {

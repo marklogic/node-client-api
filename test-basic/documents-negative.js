@@ -1,16 +1,16 @@
 /*
 * Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 
 describe('document negative', function() {
   it('should fail to write a document as reader', function(done) {

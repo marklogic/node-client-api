@@ -14,7 +14,7 @@ const testPlan = pbb.testPlan;
 const getResult = pbb.getResult;
 const assert = require('assert');
 const serverConfiguration = {};
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('plan builder tests for cts.point and cts.polygon with String input', function() {
   this.timeout(10000);

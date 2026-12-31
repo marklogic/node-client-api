@@ -1,16 +1,16 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
 
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Optimistic locking stream test', function() {
 
@@ -32,7 +32,7 @@ describe('Optimistic locking stream test', function() {
   });
 
   it('should write document for test', function(done) {
-    var ws = dbWriter.documents.createWriteStream({
+    const ws = dbWriter.documents.createWriteStream({
       uri: '/test/optlock/stream/streamLock1.json',
       contentType: 'application/json'
     });
@@ -47,7 +47,7 @@ describe('Optimistic locking stream test', function() {
   it('should write with version id in stream', function(done) {
     dbWriter.documents.probe('/test/optlock/stream/streamLock1.json').result().
       then(function(response) {
-        var ws = dbWriter.documents.createWriteStream({
+        const ws = dbWriter.documents.createWriteStream({
           uri: '/test/optlock/stream/streamLock1.json',
           contentType: 'application/json',
           versionId: response.versionId
@@ -62,10 +62,10 @@ describe('Optimistic locking stream test', function() {
 
   it('should read with version id in chunk stream', function(done) {
     this.timeout(10000);
-    var uri = '/test/optlock/stream/streamLock1.json';
+    const uri = '/test/optlock/stream/streamLock1.json';
     dbReader.documents.read(uri).stream('chunked').
       on('data', function(data) {
-        var strData = data.toString();
+        const strData = data.toString();
         strData.should.containEql('world');
         //console.log(strData);
       }).

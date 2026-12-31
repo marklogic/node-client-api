@@ -1,24 +1,24 @@
 /*
 * Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
-var valcheck = require('core-util-is');
+const fs = require('fs');
+const valcheck = require('core-util-is');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
+const marklogic = require('../');
+const q = marklogic.queryBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('extension libraries', function() {
-  var dbDir    = '/marklogic/query/custom/';
-  var dbModule = 'directoryConstraint.xqy';
-  var dbPath   = dbDir + dbModule;
-  var fsPath   = './test-basic/data/directoryConstraint.xqy';
+  const dbDir    = '/marklogic/query/custom/';
+  const dbModule = 'directoryConstraint.xqy';
+  const dbPath   = dbDir + dbModule;
+  const fsPath   = './test-basic/data/directoryConstraint.xqy';
   describe('when configuring an extension library', function() {
     it('should write the extension library', function(done) {
       this.timeout(3000);
@@ -189,8 +189,8 @@ describe('extension libraries', function() {
     });
   });
 
-  var replaceModuleXQY = 'objectify.xqy';
-  var replaceFSPathXQY = './test-basic/data/objectify.xqy';
+  const replaceModuleXQY = 'objectify.xqy';
+  const replaceFSPathXQY = './test-basic/data/objectify.xqy';
   describe('when configuring a replacement library', function() {
     it('should write the replacement library', function(done) {
       this.timeout(3000);
@@ -229,7 +229,7 @@ describe('extension libraries', function() {
     });
   });
 
-  var patchDoc = '/test/extlib/patchDoc1.json';
+  const patchDoc = '/test/extlib/patchDoc1.json';
   describe('when using an XQuery replacement library', function() {
     before(function(done) {
       this.timeout(3000);
@@ -256,7 +256,7 @@ describe('extension libraries', function() {
         .catch(done);
     });
     it('should apply', function(done) {
-      var p = marklogic.patchBuilder;
+      const p = marklogic.patchBuilder;
       db.documents.patch(patchDoc,
         p.library(replaceModuleXQY),
         p.replace('/targetKey', p.apply('value', {paramKey: 'parameter value'}))
@@ -266,7 +266,7 @@ describe('extension libraries', function() {
         })
         .then(function(documents) {
           documents.length.should.equal(1);
-          var document = documents[0];
+          const document = documents[0];
           document.should.have.property('content');
           document.content.should.have.property('targetKey');
           document.content.targetKey.should.have.property('value');
@@ -336,7 +336,7 @@ describe('extension libraries', function() {
     });
 
     it('should produce a correctly percent-encoded path when a name contains a space', function(done) {
-      var spacedPath = 'my lib/module.xqy';
+      const spacedPath = 'my lib/module.xqy';
       restAdminDB.config.extlibs.read(spacedPath)
         .result(function() {
           done();
@@ -357,7 +357,7 @@ describe('extension libraries', function() {
       // Calling read() is synchronous up to the point where it sets requestOptions.path;
       // we verify none of the three forms throw and that the operation is initiated.
       // (The network requests will all 404 since the module does not exist.)
-      var promises = [
+      const promises = [
         restAdminDB.config.extlibs.read('my/module.xqy').result(),
         restAdminDB.config.extlibs.read('/my/module.xqy').result(),
         restAdminDB.config.extlibs.read('/ext/my/module.xqy').result()

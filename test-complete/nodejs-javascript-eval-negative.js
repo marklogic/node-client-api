@@ -1,13 +1,13 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var dbEval = marklogic.createDatabaseClient(testconfig.restEvaluatorConnection);
+const dbEval = marklogic.createDatabaseClient(testconfig.restEvaluatorConnection);
 
 describe('Javascript eval negaive test', function() {
 
@@ -19,7 +19,7 @@ describe('Javascript eval negaive test', function() {
     ).
       result(function(values) {
         //values.should.equal('SHOULD HAVE FAILED');
-        var strVal = JSON.stringify(values);
+        const strVal = JSON.stringify(values);
         strVal.should.equal('[{"format":"text","datatype":"double","value":"NaN"}]');
         done();
       }, function(error) {
@@ -35,7 +35,7 @@ describe('Javascript eval negaive test', function() {
     {num1: 2, num2: 3, num3: 10}
     ).
       result(function(values) {
-        var strVal = JSON.stringify(values);
+        const strVal = JSON.stringify(values);
         strVal.should.equal('[{"format":"text","datatype":"integer","value":5}]');
         done();
       }, function(error) {

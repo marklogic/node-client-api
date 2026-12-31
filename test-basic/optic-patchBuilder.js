@@ -5,12 +5,12 @@
 const marklogic = require('../');
 const p = marklogic.planBuilder;
 
-var testconfig = require('../etc/test-config.js');
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const testconfig = require('../etc/test-config.js');
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 const testlib = require('../etc/test-lib');
 const uris = ['/test/patch-builder.xml', '/test/optic/patchBuilder.json'];
 const serverConfiguration = {};
-var assert = require('assert');
+const assert = require('assert');
 describe('optic patchBuilder tests', function() {
   this.timeout(5000);
   before(function(done) {

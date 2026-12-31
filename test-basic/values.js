@@ -1,18 +1,18 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should   = require('should');
+const should   = require('should');
 
-var fs = require('fs');
+const fs = require('fs');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
-var t = marklogic.valuesBuilder;
+const marklogic = require('../');
+const t = marklogic.valuesBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('values query', function() {
   before(function(done) {
@@ -256,8 +256,8 @@ describe('values query', function() {
     });
   });
   describe('with a transform', function() {
-    var transformName = 'flagParam';
-    var transformPath = './test-basic/data/flagTransform.xqy';
+    const transformName = 'flagParam';
+    const transformPath = './test-basic/data/flagTransform.xqy';
     before(function(done) {
       this.timeout(3000);
       dbAdmin.config.transforms.write(transformName, 'xquery', fs.createReadStream(transformPath))

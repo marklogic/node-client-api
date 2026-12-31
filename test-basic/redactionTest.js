@@ -122,8 +122,8 @@ describe('redact test', function() {
   });
 
   it('redactNumber test', function(done) {
-    var a = 1;
-    var b = 1.3;
+    const a = 1;
+    const b = 1.3;
     const lit = p.fromLiterals({cDefault: a,  cDouble: b});
     const redactLit = lit.bind([p.rdt.redactNumber('cDefault'),
       p.rdt.redactNumber('cDouble',  {type: 'double', min: 2, max: 4})]);

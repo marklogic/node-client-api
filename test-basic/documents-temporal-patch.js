@@ -1,14 +1,14 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
-var testconfig = require('../etc/test-config.js');
-var marklogic = require('../');
-var db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
-var p = marklogic.patchBuilder;
+const should = require('should');
+const testconfig = require('../etc/test-config.js');
+const marklogic = require('../');
+const db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
+const p = marklogic.patchBuilder;
 
 describe('temporal patch', function() {
-  var content = {
+  const content = {
     property1: 'original',
     systemStartTime: '1111-11-11T11:11:11Z',
     systemEndTime: '9999-12-31T23:59:59Z',
@@ -74,7 +74,7 @@ describe('temporal patch', function() {
       .then(function(response) {
         response.should.have.property('length');
         response.length.should.equal(1);
-        var content = response[0].content;
+        const content = response[0].content;
         content.should.have.property('property1');
         content.property1.should.equal('replacement');
         done();
@@ -96,7 +96,7 @@ describe('temporal patch', function() {
     }).then(function(response) {
       response.should.have.property('length');
       response.length.should.equal(1);
-      var content = response[0].content;
+      const content = response[0].content;
       content.should.have.property('property1');
       content.property1.should.equal('replacement');
       done();

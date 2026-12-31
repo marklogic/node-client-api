@@ -1,22 +1,22 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
-var valcheck = require('core-util-is');
+const fs = require('fs');
+const valcheck = require('core-util-is');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('when executing resource services', function() {
   describe('using XQuery', function() {
-    var xqyServiceName = 'wrapperService';
-    var xqyServicePath = './test-basic/data/wrapperService.xqy';
+    const xqyServiceName = 'wrapperService';
+    const xqyServicePath = './test-basic/data/wrapperService.xqy';
     before(function(done) {
       this.timeout(3000);
       restAdminDB.config.resources.write(xqyServiceName, 'xquery', fs.createReadStream(xqyServicePath))
@@ -149,8 +149,8 @@ describe('when executing resource services', function() {
     // TODO: formats, multiple, single, or empty response, chunked streams, JavaScript resource services
   });
   describe('using JavaScript', function() {
-    var jsServiceName = 'versionService';
-    var jsServicePath = './test-basic/data/versionService.js';
+    const jsServiceName = 'versionService';
+    const jsServicePath = './test-basic/data/versionService.js';
     before(function(done) {
       this.timeout(3000);
       restAdminDB.config.resources.write(jsServiceName, 'javascript', fs.createReadStream(jsServicePath))

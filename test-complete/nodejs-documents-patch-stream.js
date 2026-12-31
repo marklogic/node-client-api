@@ -2,15 +2,15 @@
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
 
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('document patch stream', function() {
   before(function(done) {
@@ -96,8 +96,8 @@ describe('document patch stream', function() {
 
   it('should appply patch on metadata', function(done) {
     this.timeout(10000);
-    var uri1 = '/test/query/matchList/doc5.json';
-    var p = marklogic.patchBuilder;
+    const uri1 = '/test/query/matchList/doc5.json';
+    const p = marklogic.patchBuilder;
     dbWriter.documents.patch({uri: uri1,
       categories: ['metadata'],
       operations: [
@@ -117,7 +117,7 @@ describe('document patch stream', function() {
 
   it('should read the applied patch on metadata', function(done) {
     this.timeout(10000);
-    var uri1 = '/test/query/matchList/doc5.json';
+    const uri1 = '/test/query/matchList/doc5.json';
     db.documents.read({uris: uri1, categories: ['metadata']}).
       stream().
       on('data', function(data) {

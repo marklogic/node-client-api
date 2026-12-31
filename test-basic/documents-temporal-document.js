@@ -1,13 +1,13 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
-var testconfig = require('../etc/test-config.js');
-var marklogic = require('../');
-var db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
+const should = require('should');
+const testconfig = require('../etc/test-config.js');
+const marklogic = require('../');
+const db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
 
 describe('temporal document', function() {
-  var content = {
+  const content = {
     systemStartTime: '1111-11-11T11:11:11Z',
     systemEndTime: '9999-12-31T23:59:59Z',
     validStartTime: '1111-11-11T11:11:11Z',
@@ -58,7 +58,7 @@ describe('temporal document', function() {
       },
       temporalCollection: 'temporalCollection'
     }).result(function(response) {
-      var documents = response.documents;
+      const documents = response.documents;
       documents.should.have.property('length');
       documents.length.should.equal(1);
       response.should.have.property('systemTime');
@@ -71,7 +71,7 @@ describe('temporal document', function() {
       documents.length.should.equal(1);
       documents[0].should.have.property('metadataValues');
       documents[0].metadataValues.should.have.property('temporalDocURI');
-      var tempDocURI = documents[0].metadataValues.temporalDocURI;
+      const tempDocURI = documents[0].metadataValues.temporalDocURI;
       tempDocURI.should.equal('tempDoc1.json');
       done();
     }).catch(done);
@@ -89,11 +89,11 @@ describe('temporal document', function() {
       }],
       temporalCollection: 'temporalCollection'
     }).result(function(response) {
-      var documents = response.documents;
+      const documents = response.documents;
       documents.should.have.property('length');
       documents.length.should.equal(2);
       response.should.have.property('systemTime');
-      var uris = documents.map(function(document) {
+      const uris = documents.map(function(document) {
         return document.uri;
       });
       return db.documents.read({
@@ -105,11 +105,11 @@ describe('temporal document', function() {
       documents.length.should.equal(2);
       documents[0].should.have.property('metadataValues');
       documents[0].metadataValues.should.have.property('temporalDocURI');
-      var tempDocURI1 = documents[0].metadataValues.temporalDocURI;
+      const tempDocURI1 = documents[0].metadataValues.temporalDocURI;
       tempDocURI1.should.equal('tempDoc2.json');
       documents[1].should.have.property('metadataValues');
       documents[1].metadataValues.should.have.property('temporalDocURI');
-      var tempDocURI2 = documents[1].metadataValues.temporalDocURI;
+      const tempDocURI2 = documents[1].metadataValues.temporalDocURI;
       tempDocURI2.should.equal('tempDoc3.json');
       done();
     }).catch(function(error) {

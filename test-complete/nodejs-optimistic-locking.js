@@ -1,17 +1,17 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var p = marklogic.patchBuilder;
+const p = marklogic.patchBuilder;
 
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Optimistic locking test', function() {
   before(function(done) {
@@ -224,7 +224,7 @@ describe('Optimistic locking test', function() {
   it('should read the patch', function(done) {
     dbReader.documents.read('/test/optlock/doc5.json').
       result(function(response) {
-        var document = response[0];
+        const document = response[0];
         //console.log(JSON.stringify(response, null, 2));
         document.content.newKey.should.equal('newChild');
         document.content.popularity.should.equal(1);
@@ -261,7 +261,7 @@ describe('Optimistic locking test', function() {
   it('should read the patch', function(done) {
     dbReader.documents.read('/test/optlock/doc5.json').
       result(function(response) {
-        var document = response[0];
+        const document = response[0];
         //console.log(JSON.stringify(response, null, 2));
         document.content.popularity.should.equal(17);
         done();

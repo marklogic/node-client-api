@@ -181,8 +181,8 @@ describe('Nodejs Optic from triples test', function() {
   });
 
   it('TEST 5 - group by avg - queryAsStream sequence', function(done) {
-    var count = 0;
-    var str = '';
+    let count = 0;
+    let str = '';
     const bb = op.prefixer('http://marklogic.com/baseball/players/');
     const tm = op.prefixer('http://marklogic.com/mlb/team/');
     const playerAgeCol = op.col('player_age');
@@ -230,8 +230,8 @@ describe('Nodejs Optic from triples test', function() {
   });
 
   it('TEST 6 - group by sum on all - queryAsStream chunked', function(done) {
-    var count = 0;
-    var str = '';
+    let count = 0;
+    let str = '';
     const bb = op.prefixer('http://marklogic.com/baseball/players/');
     const tm = op.prefixer('http://marklogic.com/mlb/team/');
     const playerAgeCol = op.col('player_age');

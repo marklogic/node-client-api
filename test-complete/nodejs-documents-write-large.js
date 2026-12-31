@@ -1,24 +1,24 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs     = require('fs');
-var stream = require('stream');
-var util   = require('util');
+const fs     = require('fs');
+const stream = require('stream');
+const util   = require('util');
 
-var concatStream = require('concat-stream');
-var testconfig = require('../etc/test-config-qa.js');
+const concatStream = require('concat-stream');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Large document write test', function() {
-  var binaryPath = __dirname + '/data/shaks200all.xml';
-  var binaryValue = null;
+  const binaryPath = __dirname + '/data/shaks200all.xml';
+  let binaryValue = null;
   before(function(done) {
     this.timeout(10000);
     fs.createReadStream(binaryPath).
@@ -30,8 +30,8 @@ describe('Large document write test', function() {
 
   it('should write the large document with Readable stream', function(done) {
     this.timeout(30000);
-    var uri = '/test/write/shaks200all.xml';
-    var readableBinary = new ValueStream(binaryValue);
+    const uri = '/test/write/shaks200all.xml';
+    const readableBinary = new ValueStream(binaryValue);
     //readableBinary.pause();
     dbWriter.documents.write({
       uri: uri,
@@ -61,9 +61,9 @@ describe('Large document write test', function() {
 
   it('should read the large document with Readable stream', function(done) {
     this.timeout(30000);
-    var uri = '/test/write/shaks200all.xml';
-    var chunks = 0;
-    var length = 0;
+    const uri = '/test/write/shaks200all.xml';
+    let chunks = 0;
+    let length = 0;
     dbReader.documents.read(uri).stream('chunked').
       on('data', function(chunk) {
         //console.log(chunk);
@@ -81,10 +81,10 @@ describe('Large document write test', function() {
 
   it('should read the large document metadata', function(done) {
     this.timeout(10000);
-    var uri = '/test/write/shaks200all.xml';
+    const uri = '/test/write/shaks200all.xml';
     dbReader.documents.read({uris: uri, categories: ['metadata']})
       .result(function(documents) {
-        var document = documents[0];
+        const document = documents[0];
         document.quality.should.equal(25);
         document.properties.prop1.should.equal('large file');
         done();

@@ -1,17 +1,17 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs       = require('fs');
-var valcheck = require('core-util-is');
+const fs       = require('fs');
+const valcheck = require('core-util-is');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restEvaluatorConnection);
-var restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restEvaluatorConnection);
+const restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('server-side call', function() {
   describe('to eval JavaScript', function() {
@@ -145,7 +145,7 @@ describe('server-side call', function() {
   });
   describe('to eval XQuery', function() {
     it('should generate nodes of different formats', function(done) {
-      var src = '(' +
+      const src = '(' +
         'xdmp:unquote(' + '\'' + '{"k":"v"}' + '\'' + '), ' +
         '<a>element</a>, ' +
         'binary{xdmp:integer-to-hex(255)}, ' +
@@ -186,10 +186,10 @@ describe('server-side call', function() {
         .catch(done);
     });
     it('should generate a list of integer values', function(done) {
-      var max = 10;
+      const max = 10;
       db.xqueryEval('(1 to ' + max + ')').result(function(values) {
         values.length.should.equal(max);
-        for (var i = 0; i < max; i++) {
+        for (let i = 0; i < max; i++) {
           checkValue(values[i], 'text', 'integer');
           values[i].value.should.equal(i + 1);
         }
@@ -245,8 +245,8 @@ describe('server-side call', function() {
     });
   });
   describe('to invoke JavaScript', function() {
-    var fsPath     = './test-basic/data/echoModule.js';
-    var invokePath = '/ext/invokeTest/echoModule.sjs';
+    const fsPath     = './test-basic/data/echoModule.js';
+    const invokePath = '/ext/invokeTest/echoModule.sjs';
     before(function(done) {
       this.timeout(3000);
       restAdminDB.config.extlibs.write({
@@ -369,9 +369,9 @@ describe('server-side call', function() {
     });
   });
   describe('to invoke XQuery', function() {
-    var fsPath     = './test-basic/data/echoModule.xqy';
-    var dbPath     = '/invokeTest/echoModule.xqy';
-    var invokePath = '/ext' + dbPath;
+    const fsPath     = './test-basic/data/echoModule.xqy';
+    const dbPath     = '/invokeTest/echoModule.xqy';
+    const invokePath = '/ext' + dbPath;
     before(function(done) {
       this.timeout(3000);
       restAdminDB.config.extlibs.write({
@@ -426,7 +426,7 @@ describe('server-side call', function() {
     it('should return a list of integer values', function(done) {
       db.invoke(invokePath, {test: [10]}).result(function(values) {
         values.length.should.equal(10);
-        for (var i = 0; i < 10; i++) {
+        for (let i = 0; i < 10; i++) {
           checkValue(values[i], 'text', 'integer');
           values[i].value.should.equal(i + 1);
         }

@@ -1,26 +1,26 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
-var valcheck = require('core-util-is');
+const fs = require('fs');
+const valcheck = require('core-util-is');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('stream overwrite graph test', function() {
-  var graphUri   = 'marklogic.com/stream/overwrite/people';
-  var graphPath1  = __dirname + '/data/people3.ttl';
-  var graphPath2  = __dirname + '/data/people4.ttl';
-  var sparqlPath = __dirname + '/data/people.rq';
+  const graphUri   = 'marklogic.com/stream/overwrite/people';
+  const graphPath1  = __dirname + '/data/people3.ttl';
+  const graphPath2  = __dirname + '/data/people4.ttl';
+  const sparqlPath = __dirname + '/data/people.rq';
 
   it('should write a new graph with stream', function(done) {
     this.timeout(10000);
-    var ws = db.graphs.createWriteStream(graphUri, 'text/turtle');
+    const ws = db.graphs.createWriteStream(graphUri, 'text/turtle');
     ws.result(function(response) {
       //console.log(JSON.stringify(response, null, 4));
       response.should.have.property('graph');
@@ -35,7 +35,7 @@ describe('stream overwrite graph test', function() {
     db.graphs.read({uri: graphUri, contentType: 'application/n-triples'}).stream('chunked').
       on('data', function(data) {
         (!valcheck.isNullOrUndefined(data)).should.equal(true);
-        var strData = data.toString();
+        const strData = data.toString();
         //console.log(strData);
         strData.should.containEql('<http://people.org/person1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://people.org/Person> .');
         strData.should.containEql('<http://people.org/person1> <http://xmlns.com/foaf/0.1/knows> <http://people.org/person2> .');
@@ -48,7 +48,7 @@ describe('stream overwrite graph test', function() {
 
   it('should overwrite the existing graph with stream', function(done) {
     this.timeout(10000);
-    var ws = db.graphs.createWriteStream(graphUri, 'text/turtle');
+    const ws = db.graphs.createWriteStream(graphUri, 'text/turtle');
     ws.result(function(response) {
       //console.log(JSON.stringify(response, null, 4));
       response.should.have.property('graph');
@@ -63,7 +63,7 @@ describe('stream overwrite graph test', function() {
     db.graphs.read(graphUri, 'application/rdf+json').stream('chunked').
       on('data', function(data) {
         (!valcheck.isNullOrUndefined(data)).should.equal(true);
-        var strData = data.toString();
+        const strData = data.toString();
         //console.log(strData);
         strData.should.containEql('"http://people.org/person9":{"http://xmlns.com/foaf/0.1/knows":[{"value":"http://people.org/person12", "type":"uri"}]');
         strData.should.not.containEql('http://people.org/person2');
@@ -108,7 +108,7 @@ describe('stream overwrite graph test', function() {
         response.head.vars[1].should.equal('personName2');
         response.should.have.property('results');
         response.results.should.have.property('bindings');
-        var strResponse = JSON.stringify(response);
+        const strResponse = JSON.stringify(response);
         //console.log(strResponse);
         strResponse.should.containEql('Person 9');
         strResponse.should.containEql('Person 12');

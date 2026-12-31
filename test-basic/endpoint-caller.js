@@ -2,11 +2,11 @@
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
 
-var marklogic = require('../');
-var fs = require('fs');
-var testconfig = require('../etc/test-config.js');
-var expect = require('chai').expect;
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const marklogic = require('../');
+const fs = require('fs');
+const testconfig = require('../etc/test-config.js');
+const expect = require('chai').expect;
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 const gulpConfig = require('../gulpfile.js');
 
 describe('Endpoint caller', function() {

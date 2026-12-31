@@ -1,19 +1,19 @@
 /*
 * Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs     = require('fs');
+const fs     = require('fs');
 
-var concatStream = require('concat-stream');
-var valcheck     = require('core-util-is');
+const concatStream = require('concat-stream');
+const valcheck     = require('core-util-is');
 
-var testconfig = require('../etc/test-config.js');
-var testutil   = require('./test-util.js');
+const testconfig = require('../etc/test-config.js');
+const testutil   = require('./test-util.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 
 describe('document content', function() {
@@ -36,7 +36,7 @@ describe('document content', function() {
           .result(function(documents) {
             valcheck.isUndefined(documents).should.equal(false);
             documents.length.should.equal(1);
-            var document = documents[0];
+            const document = documents[0];
             valcheck.isUndefined(document).should.equal(false);
             document.should.have.property('content');
             document.content.should.have.property('key1');
@@ -94,7 +94,7 @@ describe('document content', function() {
           .result(function(documents) {
             valcheck.isUndefined(documents).should.equal(false);
             documents.length.should.equal(1);
-            var document = documents[0];
+            const document = documents[0];
             valcheck.isUndefined(document).should.equal(false);
             document.should.have.property('content');
             document.content.should.have.property('key1');
@@ -131,7 +131,7 @@ describe('document content', function() {
     });
     describe('a JSON descriptor with a readable stream', function() {
       before(function(done) {
-        var readableString = new testutil.ValueStream('{"key1":"value 1"}');
+        const readableString = new testutil.ValueStream('{"key1":"value 1"}');
         db.documents.write({
           uri: '/test/write/stream1.json',
           contentType: 'application/json',
@@ -172,7 +172,7 @@ describe('document content', function() {
           .result(function(documents) {
             valcheck.isUndefined(documents).should.equal(false);
             documents.length.should.equal(1);
-            var document = documents[0];
+            const document = documents[0];
             valcheck.isUndefined(document).should.equal(false);
             document.should.have.property('content');
             document.content.should.containEql('<doc>content 1</doc>');
@@ -182,7 +182,7 @@ describe('document content', function() {
       });
     });
     describe('a repaired XML string', function() {
-      var uri = '/test/write/repaired1.xml';
+      const uri = '/test/write/repaired1.xml';
       before(function(done) {
         db.documents.write({
           uri: uri,
@@ -200,7 +200,7 @@ describe('document content', function() {
           .result(function(documents) {
             valcheck.isArray(documents).should.equal(true);
             documents.length.should.equal(1);
-            var document = documents[0];
+            const document = documents[0];
             valcheck.isUndefined(document).should.equal(false);
             document.should.have.property('content');
             document.content.should.containEql('<doc><child>content 1</child></doc>');
@@ -226,7 +226,7 @@ describe('document content', function() {
           .result(function(documents) {
             valcheck.isUndefined(documents).should.equal(false);
             documents.length.should.equal(1);
-            var document = documents[0];
+            const document = documents[0];
             valcheck.isUndefined(document).should.equal(false);
             document.should.have.property('content');
             document.content.should.equal('text 1');
@@ -243,10 +243,10 @@ describe('document content', function() {
         })
           .result(function(response) {
             valcheck.isUndefined(response).should.equal(false);
-            var documents = response.documents;
+            const documents = response.documents;
             valcheck.isArray(documents).should.equal(true);
             documents.length.should.equal(1);
-            var document = documents[0];
+            const document = documents[0];
             valcheck.isUndefined(document).should.equal(false);
             document.should.have.property('uri');
             return db.documents.read(document.uri).result();
@@ -254,7 +254,7 @@ describe('document content', function() {
           .then(function(documents) {
             valcheck.isArray(documents).should.equal(true);
             documents.length.should.equal(1);
-            var document = documents[0];
+            const document = documents[0];
             valcheck.isUndefined(document).should.equal(false);
             document.should.have.property('content');
             document.content.should.equal('text with assigned extension');
@@ -267,9 +267,9 @@ describe('document content', function() {
       });
     });
     describe('a binary', function() {
-      var binaryPath = './test-basic/data/mlfavicon.png';
-      var uri = '/test/binary/test1.png';
-      var binaryValue = null;
+      const binaryPath = './test-basic/data/mlfavicon.png';
+      const uri = '/test/binary/test1.png';
+      let binaryValue = null;
       before(function(done) {
         this.timeout(3000);
         fs.createReadStream(binaryPath).
@@ -280,8 +280,8 @@ describe('document content', function() {
       });
       it('should write a binary descriptor with a Readable stream', function(done) {
         this.timeout(3000);
-        var uri = '/test/write/stream1.png';
-        var readableBinary = new testutil.ValueStream(binaryValue);
+        const uri = '/test/write/stream1.png';
+        const readableBinary = new testutil.ValueStream(binaryValue);
         db.documents.write({
           uri: uri,
           contentType: 'image/png',
@@ -310,7 +310,7 @@ describe('document content', function() {
       });
       it('should write as a piped stream', function(done) {
         this.timeout(3000);
-        var ws = db.documents.createWriteStream({
+        const ws = db.documents.createWriteStream({
           uri: uri,
           contentType: 'image/png'
         });
@@ -318,7 +318,7 @@ describe('document content', function() {
           valcheck.isUndefined(response).should.equal(false);
           response.should.have.property('documents');
           response.documents.length.should.equal(1);
-          var document = response.documents[0];
+          const document = response.documents[0];
           document.should.have.property('uri');
           document.uri.should.equal(uri);
           done();
@@ -337,7 +337,7 @@ describe('document content', function() {
             valcheck.isUndefined(response).should.equal(false);
             response.should.have.property('documents');
             response.documents.length.should.equal(1);
-            var document = response.documents[0];
+            const document = response.documents[0];
             document.should.have.property('uri');
             document.uri.should.equal(uri);
             done();
@@ -365,7 +365,7 @@ describe('document content', function() {
         db.documents.read({uris: uri, range: [10, 15]}).result(function(documents) {
           valcheck.isArray(documents).should.equal(true);
           documents.length.should.equal(1);
-          var document = documents[0];
+          const document = documents[0];
           valcheck.isUndefined(document).should.equal(false);
           document.should.have.property('content');
           document.content.should.eql(binaryValue.slice(10, 15));
@@ -380,9 +380,9 @@ describe('document content', function() {
     describe('mixed plain and stream content', function() {
       it('should write and read both documents and their metadata', function() {
         this.timeout(10000);
-        var binaryPath = './test-basic/data/mlfavicon.png';
-        var jsonUri = '/test/mixed.json';
-        var binaryUri = '/test/mixed.png';
+        const binaryPath = './test-basic/data/mlfavicon.png';
+        const jsonUri = '/test/mixed.json';
+        const binaryUri = '/test/mixed.png';
 
         return db.documents.write([{
           uri: jsonUri,
@@ -446,8 +446,8 @@ describe('document content', function() {
             try {
               valcheck.isUndefined(documents).should.equal(false);
               documents.length.should.equal(2);
-              for (var i = 0; i < 2; i++) {
-                var document = documents[i];
+              for (let i = 0; i < 2; i++) {
+                const document = documents[i];
                 valcheck.isUndefined(document).should.equal(false);
                 document.should.have.property('content');
                 document.content.should.have.property('key1');
@@ -460,7 +460,7 @@ describe('document content', function() {
           });
       });
       it('should read as an object stream with content and metadata', function(done) {
-        var count = 0;
+        let count = 0;
         db.documents.read({
           uris: ['/test/write/arrayString1.json', '/test/write/arrayObject2.json'],
           categories: ['content', 'quality']
@@ -486,7 +486,7 @@ describe('document content', function() {
           });
       });
       it('should read as an object stream with content only', function(done) {
-        var count = 0;
+        let count = 0;
         db.documents.read({
           uris: ['/test/write/arrayString1.json', '/test/write/arrayObject2.json'],
           categories: ['content']
@@ -512,7 +512,7 @@ describe('document content', function() {
           });
       });
       it('should read as an object stream with metadata only', function(done) {
-        var count = 0;
+        let count = 0;
         db.documents.read({
           uris: ['/test/write/arrayString1.json', '/test/write/arrayObject2.json'],
           categories: ['quality']
@@ -540,7 +540,7 @@ describe('document content', function() {
     });
     describe('a JSON document in two chunks', function() {
       before(function(done) {
-        var writeStream = db.documents.createWriteStream({
+        const writeStream = db.documents.createWriteStream({
           uri: '/test/write/writable1.json',
           contentType: 'application/json'
         });
@@ -557,7 +557,7 @@ describe('document content', function() {
           on('data', function(chunk) {
             try {
               valcheck.isUndefined(chunk).should.equal(false);
-              var content = JSON.parse(chunk.toString());
+              const content = JSON.parse(chunk.toString());
               valcheck.isUndefined(content).should.equal(false);
               content.should.have.property('key1');
               content.key1.should.equal('value 1');
@@ -638,7 +638,7 @@ describe('document content', function() {
 describe('document metadata', function() {
   describe('write', function() {
     describe('all except properties with one document', function() {
-      var uri = '/test/write/metaDocument1.json';
+      const uri = '/test/write/metaDocument1.json';
       it('should read back the metadata and content', function(done) {
         db.documents.write({
           uri: uri,
@@ -661,13 +661,13 @@ describe('document metadata', function() {
           .then(function(documents) {
             valcheck.isUndefined(documents).should.equal(false);
             documents.length.should.equal(1);
-            var document = documents[0];
+            const document = documents[0];
             document.should.have.property('collections');
             document.collections.length.should.equal(2);
-            for (var i = 0; i < 2; i++) {
+            for (let i = 0; i < 2; i++) {
               document.collections[i].should.equal('collection1/' + i);
             }
-            var permissionsFound = 0;
+            let permissionsFound = 0;
             document.permissions.forEach(function(permission) {
               switch (permission['role-name']) {
               case 'app-user':
@@ -745,13 +745,13 @@ describe('document metadata', function() {
           .result(function(documents) {
             valcheck.isUndefined(documents).should.equal(false);
             documents.length.should.equal(1);
-            var document = documents[0];
+            const document = documents[0];
             document.should.have.property('collections');
             document.collections.length.should.equal(2);
-            for (var i = 0; i < 2; i++) {
+            for (let i = 0; i < 2; i++) {
               document.collections[i].should.equal('collection1/' + i);
             }
-            var permissionsFound = 0;
+            let permissionsFound = 0;
             document.permissions.forEach(function(permission) {
               switch (permission['role-name']) {
               case 'app-user':
@@ -787,13 +787,13 @@ describe('document metadata', function() {
           result(function(documents) {
             valcheck.isUndefined(documents).should.equal(false);
             documents.length.should.equal(1);
-            var document = documents[0];
+            const document = documents[0];
             document.should.have.property('collections');
             document.collections.length.should.equal(2);
-            for (var i = 0; i < 2; i++) {
+            for (let i = 0; i < 2; i++) {
               document.collections[i].should.equal('collectionDefault/' + i);
             }
-            var permissionsFound = 0;
+            let permissionsFound = 0;
             document.permissions.forEach(function(permission) {
               switch (permission['role-name']) {
               case 'app-user':
@@ -853,14 +853,14 @@ describe('document metadata', function() {
           .result(function(documents) {
             valcheck.isUndefined(documents).should.equal(false);
             documents.length.should.equal(1);
-            var document = documents[0];
+            const document = documents[0];
             document.should.have.property('collections');
             document.collections.length.should.equal(2);
-            for (var i = 0; i < 2; i++) {
+            for (let i = 0; i < 2; i++) {
               document.collections[i].should.equal('collection2/' + i);
             }
             document.should.have.property('permissions');
-            var permissionsFound = 0;
+            let permissionsFound = 0;
             document.permissions.forEach(function(permission) {
               switch (permission['role-name']) {
               case 'app-user':
@@ -897,10 +897,10 @@ describe('document metadata', function() {
           .result(function(documents) {
             valcheck.isUndefined(documents).should.equal(false);
             documents.length.should.equal(1);
-            var document = documents[0];
+            const document = documents[0];
             document.should.have.property('collections');
             document.collections.length.should.equal(2);
-            for (var i = 0; i < 2; i++) {
+            for (let i = 0; i < 2; i++) {
               document.collections[i].should.equal('collection2/' + i);
             }
             document.should.not.have.property('content');
@@ -913,9 +913,9 @@ describe('document metadata', function() {
           .result(function(documents) {
             valcheck.isUndefined(documents).should.equal(false);
             documents.length.should.equal(1);
-            var document = documents[0];
+            const document = documents[0];
             document.should.have.property('permissions');
-            var permissionsFound = 0;
+            let permissionsFound = 0;
             document.permissions.forEach(function(permission) {
               switch (permission['role-name']) {
               case 'app-user':
@@ -942,7 +942,7 @@ describe('document metadata', function() {
           .result(function(documents) {
             valcheck.isUndefined(documents).should.equal(false);
             documents.length.should.equal(1);
-            var document = documents[0];
+            const document = documents[0];
             document.should.have.property('properties');
             document.properties.should.have.property('property1');
             document.properties.property1.should.equal('property value 1');
@@ -958,7 +958,7 @@ describe('document metadata', function() {
           .result(function(documents) {
             valcheck.isUndefined(documents).should.equal(false);
             documents.length.should.equal(1);
-            var document = documents[0];
+            const document = documents[0];
             document.should.have.property('quality');
             document.quality.should.equal(2);
             document.should.not.have.property('content');
@@ -971,7 +971,7 @@ describe('document metadata', function() {
           .result(function(documents) {
             valcheck.isUndefined(documents).should.equal(false);
             documents.length.should.equal(1);
-            var document = documents[0];
+            const document = documents[0];
             document.should.have.property('metadataValues');
             document.metadataValues.metadataKey5.should.equal('metadataValue 5');
             document.metadataValues.metadataKey6.should.equal('metadataValue 6');

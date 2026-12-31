@@ -1,21 +1,21 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
-var valcheck = require('core-util-is');
+const fs = require('fs');
+const valcheck = require('core-util-is');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('when configuring resource services', function() {
-  var serviceName = 'timeService';
-  var servicePath = './test-basic/data/timeService.xqy';
+  const serviceName = 'timeService';
+  const servicePath = './test-basic/data/timeService.xqy';
   it('should write the resource service with positional parameters', function(done) {
     this.timeout(3000);
     restAdminDB.config.resources.write(serviceName, 'xquery', fs.createReadStream(servicePath))

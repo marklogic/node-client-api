@@ -1,23 +1,23 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
+const fs = require('fs');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
+const marklogic = require('../');
+const q = marklogic.queryBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('sparql query tests', function() {
 
-  var graphPath = __dirname + '/data/people.ttl';
-  var graphPath1 = __dirname + '/data/inferenceData.nt';
-  var ttlfile = __dirname + '/data/tigers.ttl';
+  const graphPath = __dirname + '/data/people.ttl';
+  const graphPath1 = __dirname + '/data/inferenceData.nt';
+  const ttlfile = __dirname + '/data/tigers.ttl';
 
   it('should write the default graph', function(done) {
     this.timeout(10000);
@@ -42,7 +42,7 @@ describe('sparql query tests', function() {
   it('should run SPARQL select query ', function(done) {
     this.timeout(10000);
 
-    var myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
+    const myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
             'PREFIX ppl:  <http://people.org/>' +
             'SELECT ?o ' +
             'WHERE { ?s foaf:knows ?o }';
@@ -60,7 +60,7 @@ describe('sparql query tests', function() {
   it('should run SPARQL select query with begin and end', function(done) {
     this.timeout(10000);
 
-    var myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
+    const myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
             'PREFIX ppl:  <http://people.org/>' +
             'SELECT ?o ' +
             'WHERE { ?s foaf:knows ?o }';
@@ -72,7 +72,7 @@ describe('sparql query tests', function() {
       limit: 5
     }).
       result(function(response) {
-        var document = response;
+        const document = response;
         document.should.containEql('http://people.org/person5');
         done();
       }, done);
@@ -81,7 +81,7 @@ describe('sparql query tests', function() {
   it('should run SPARQL select query without begin and only end ', function(done) {
     this.timeout(10000);
 
-    var myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
+    const myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
             'PREFIX ppl:  <http://people.org/>' +
             'SELECT ?o ' +
             'WHERE { ?s foaf:knows ?o }';
@@ -102,7 +102,7 @@ describe('sparql query tests', function() {
   it('should run SPARQL select query with begin and end -ve scenario', function(done) {
     this.timeout(50000);
 
-    var myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
+    const myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
             'PREFIX ppl:  <http://people.org/>' +
             'SELECT ?o ' +
             'WHERE { ?s foaf:knows ?o }';
@@ -124,7 +124,7 @@ describe('sparql query tests', function() {
 
   it('should run SPARQL ASK query', function(done) {
     this.timeout(10000);
-    var myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
+    const myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
             'PREFIX ppl:  <http://people.org/>' +
             'ASK WHERE { ?s foaf:knows ppl:person3 }';
     db.graphs.sparql({
@@ -141,7 +141,7 @@ describe('sparql query tests', function() {
 
   it('should run SPARQL ASK query return false', function(done) {
     this.timeout(10000);
-    var myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
+    const myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
             'PREFIX ppl:  <http://people.org/>' +
             'ASK WHERE { ?s foaf:knows ppl:person30010 }';
     db.graphs.sparql({
@@ -157,7 +157,7 @@ describe('sparql query tests', function() {
 
   it('should run SPARQL DESCRIBE query  ', function(done) {
     this.timeout(10000);
-    var myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
+    const myQuery = 'PREFIX foaf: <http://xmlns.com/foaf/0.1/>' +
             'PREFIX ppl:  <http://people.org/>' +
             'describe <http://people.org/person11>';
     db.graphs.sparql({
@@ -176,7 +176,7 @@ describe('sparql query tests', function() {
 
   it('should run SPARQL DESCRIBE query return empty', function(done) {
     this.timeout(10000);
-    var myQuery = 'describe <http://people.org/person1133423>';
+    const myQuery = 'describe <http://people.org/person1133423>';
     db.graphs.sparql({
       contentType: 'application/json',
       query: myQuery
@@ -204,7 +204,7 @@ describe('sparql query tests', function() {
 
   it('should run SPARQL CONSTRUCT query  ', function(done) {
     this.timeout(10000);
-    var myQuery = 'PREFIX  bb: <http://marklogic.com/baseball/players#> CONSTRUCT { ?ID ?p "coach" .}' +
+    const myQuery = 'PREFIX  bb: <http://marklogic.com/baseball/players#> CONSTRUCT { ?ID ?p "coach" .}' +
             ' WHERE { ?ID ?p "coach" . ?ID bb:firstname ?firstname . Values ?firstname {"Gene"}}';
     db.graphs.sparql({
       contentType: 'application/rdf+json',
@@ -224,7 +224,7 @@ describe('sparql query tests', function() {
 
   it('should run SPARQL CONSTRUCT query with binding ', function(done) {
     this.timeout(10000);
-    var myQuery = 'PREFIX  bb: <http://marklogic.com/baseball/players#> CONSTRUCT{ ?ID bb:position ?o .}  ' +
+    const myQuery = 'PREFIX  bb: <http://marklogic.com/baseball/players#> CONSTRUCT{ ?ID bb:position ?o .}  ' +
             ' WHERE {GRAPH ?g { ?ID bb:position ?o .?ID bb:firstname ?firstname .}} order by $ID  ?o';
     db.graphs.sparql({
       namedGraphs: 'http://marklogic.com/Graph1',
@@ -247,7 +247,7 @@ describe('sparql query tests', function() {
 
   it('should run SPARQL SELECT Query With BASE URI and OptimizeLevel ', function(done) {
     this.timeout(10000);
-    var myQuery = ' SELECT ?o WHERE  { <#107> <#lastname> ?o }';
+    const myQuery = ' SELECT ?o WHERE  { <#107> <#lastname> ?o }';
     db.graphs.sparql({
       base: 'http://marklogic.com/baseball/players',
       contentType: 'application/rdf+json',
@@ -302,7 +302,7 @@ describe('sparql query tests', function() {
 
   it('should write the graph', function(done) {
     this.timeout(10000);
-    var graphURI = 'http://marklogic.com/dirgraph1';
+    const graphURI = 'http://marklogic.com/dirgraph1';
     db.graphs.write({
       uri: graphURI,
       repair: false,
@@ -319,7 +319,7 @@ describe('sparql query tests', function() {
 
   it('should run SPARQL SELECT Query With Ruleset equivalentClass.rules ', function(done) {
     this.timeout(10000);
-    var myQuery = ' SELECT  (count (?s)  as ?totalcount) WHERE {GRAPH ?g { ?s ?p ?o .}}';
+    const myQuery = ' SELECT  (count (?s)  as ?totalcount) WHERE {GRAPH ?g { ?s ?p ?o .}}';
     db.graphs.sparql({
       contentType: 'application/json',
       rulesets: 'equivalentClass.rules',
@@ -337,7 +337,7 @@ describe('sparql query tests', function() {
 
   it('should run SPARQL SELECT Query With Ruleset equivalentProperty.rules ', function(done) {
     this.timeout(10000);
-    var myQuery = ' SELECT  (count (?s)  as ?totalcount) WHERE {GRAPH ?g { ?s ?p ?o .}}';
+    const myQuery = ' SELECT  (count (?s)  as ?totalcount) WHERE {GRAPH ?g { ?s ?p ?o .}}';
     db.graphs.sparql({
       contentType: 'application/json',
       rulesets: 'equivalentProperty.rules',
@@ -377,7 +377,7 @@ describe('sparql query tests', function() {
      */
   it('should run SPARQL SELECT Query With DefaultRuleset include and null', function(done) {
     this.timeout(10000);
-    var myQuery = ' SELECT  (count (?s)  as ?totalcount) WHERE {GRAPH ?g { ?s ?p ?o .}}';
+    const myQuery = ' SELECT  (count (?s)  as ?totalcount) WHERE {GRAPH ?g { ?s ?p ?o .}}';
     db.graphs.sparql({
       contentType: 'application/json',
       rulesets: null,
@@ -395,7 +395,7 @@ describe('sparql query tests', function() {
 
   it('should run SPARQL SELECT Query With multiple rulesets', function(done) {
     this.timeout(10000);
-    var myQuery = ' SELECT  (count (?s)  as ?totalcount) WHERE {GRAPH ?g { ?s ?p ?o .}}';
+    const myQuery = ' SELECT  (count (?s)  as ?totalcount) WHERE {GRAPH ?g { ?s ?p ?o .}}';
     db.graphs.sparql({
       contentType: 'application/json',
       rulesets: ['equivalentClass.rules', 'equivalentProperty.rules'],
@@ -414,7 +414,7 @@ describe('sparql query tests', function() {
 
   it('should run SPARQL SELECT Query With defaultrulesets set to null', function(done) {
     this.timeout(10000);
-    var myQuery = ' SELECT  (count (?s)  as ?totalcount) WHERE {GRAPH ?g { ?s ?p ?o .}}';
+    const myQuery = ' SELECT  (count (?s)  as ?totalcount) WHERE {GRAPH ?g { ?s ?p ?o .}}';
     db.graphs.sparql({
       contentType: 'application/json',
       rulesets: ['equivalentClass.rules', 'equivalentProperty.rules'],
@@ -436,7 +436,7 @@ describe('sparql query tests', function() {
 describe('write document with embedded triple and run docQuery', function() {
   before(function(done) {
     this.timeout(10000);
-    var writeStream = db.documents.createWriteStream({
+    const writeStream = db.documents.createWriteStream({
       uri: '/test/docquery/query.xml',
       contentType: 'application/xml'
     });
@@ -468,8 +468,8 @@ describe('write document with embedded triple and run docQuery', function() {
 
   it('should run SPARQL query with docQuery', function(done) {
     this.timeout(10000);
-    var myQuery = 'SELECT ?o WHERE {?s ?p ?o .}';
-    var docQuery = q.where(q.term('testValue'));
+    const myQuery = 'SELECT ?o WHERE {?s ?p ?o .}';
+    const docQuery = q.where(q.term('testValue'));
     db.graphs.sparql({
       contentType: 'application/json',
       query: myQuery,
@@ -485,8 +485,8 @@ describe('write document with embedded triple and run docQuery', function() {
 
   it('should run SPARQL query with docQuery', function(done) {
     this.timeout(10000);
-    var myQuery = 'ASK WHERE {?s ?p ?o .}';
-    var docQuery = q.where(q.term('testValue'));
+    const myQuery = 'ASK WHERE {?s ?p ?o .}';
+    const docQuery = q.where(q.term('testValue'));
     db.graphs.sparql({
       contentType: 'application/json',
       query: myQuery,
@@ -509,7 +509,7 @@ describe('write document with embedded triple and run docQuery', function() {
   });
 
   it('should drop all graphs', function(done) {
-    var myData = 'DROP ALL ;';
+    const myData = 'DROP ALL ;';
     db.graphs.sparqlUpdate({
       data: myData
     }).

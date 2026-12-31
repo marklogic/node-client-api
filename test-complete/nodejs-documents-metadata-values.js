@@ -1,15 +1,15 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
-var p = marklogic.patchBuilder;
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const marklogic = require('../');
+const p = marklogic.patchBuilder;
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Document Metadata values test', function() {
 
@@ -202,7 +202,7 @@ describe('Document Metadata values test', function() {
       done();
     } catch (error) {
       //console.log(error.toString());
-      var strErr = error.toString();
+      const strErr = error.toString();
       strErr.should.equal('Error: metadataValues.add() takes a string name and string value');
       done();
     }
@@ -229,7 +229,7 @@ describe('Document Metadata values test', function() {
 
   it('TEST 15 - write document content and metadata as write stream', function(done) {
     this.timeout(3000);
-    var ws = db.documents.createWriteStream({
+    const ws = db.documents.createWriteStream({
       uri: '/test/metadata/values/doc2.json',
       collections: ['metadataValuesColl'],
       contentType: 'application/json',
@@ -271,7 +271,7 @@ describe('Document Metadata values test', function() {
   });
 
   it('TEST 17 - write and read xml formatted properties in json', function(done) {
-	  var docuri = '/test/query/matchList/propertyInxmlOne.json';
+	  const docuri = '/test/query/matchList/propertyInxmlOne.json';
 	  this.timeout(10000);
     db.documents.write({
       uri: docuri,
@@ -292,7 +292,7 @@ describe('Document Metadata values test', function() {
     }).result(function(response) {
       dbReader.documents.read({uris: docuri, categories: ['metadata']}).
         result(function(documents) {
-	  var prop = JSON.stringify(documents[0].properties);
+	  const prop = JSON.stringify(documents[0].properties);
           //console.log(prop, null, 4);
           prop.should.containEql('<myProps>Property 1</myProps>');
 	  done();
@@ -302,8 +302,8 @@ describe('Document Metadata values test', function() {
 
   it('TEST 18 - appply xml formatted properties patch on metadata properties', function(done) {
     this.timeout(10000);
-    var docuri = '/test/query/matchList/propertyInxmlOne.json';
-    var p = marklogic.patchBuilder;
+    const docuri = '/test/query/matchList/propertyInxmlOne.json';
+    const p = marklogic.patchBuilder;
     db.documents.patch({uri: docuri,
       categories: ['metadata'],
       operations: [
@@ -314,7 +314,7 @@ describe('Document Metadata values test', function() {
     }).result(function(response) {
       dbReader.documents.read({uris: docuri, categories: ['metadata']}).
         result(function(documents) {
-	  var prop = JSON.stringify(documents[0].properties);
+	  const prop = JSON.stringify(documents[0].properties);
           //console.log(prop, null, 4);
 	  // Note we expect two properties, but in special case of $ml.xml, the patch just replaces an existing $ml.xml
           prop.should.containEql('<myProps>Property 2</myProps>');

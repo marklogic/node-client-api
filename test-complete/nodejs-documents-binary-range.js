@@ -1,24 +1,24 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs     = require('fs');
-var stream = require('stream');
-var util   = require('util');
+const fs     = require('fs');
+const stream = require('stream');
+const util   = require('util');
 
-var concatStream = require('concat-stream');
-var testconfig = require('../etc/test-config-qa.js');
+const concatStream = require('concat-stream');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Binary documents test', function() {
-  var binaryPath = __dirname + '/data/mediaCQ.mp3';
-  var binaryValue = null;
+  const binaryPath = __dirname + '/data/mediaCQ.mp3';
+  let binaryValue = null;
   before(function(done) {
     this.timeout(10000);
     fs.createReadStream(binaryPath).
@@ -30,8 +30,8 @@ describe('Binary documents test', function() {
 
   it('should write the binary with Readable stream', function(done) {
     this.timeout(10000);
-    var uri = '/test/write/range/someMp3File.mp3';
-    var readableBinary = new ValueStream(binaryValue);
+    const uri = '/test/write/range/someMp3File.mp3';
+    const readableBinary = new ValueStream(binaryValue);
     //readableBinary.pause();
     dbWriter.documents.write({
       uri: uri,
@@ -46,7 +46,7 @@ describe('Binary documents test', function() {
 
   it('should read the binary with range', function(done) {
     this.timeout(10000);
-    var uri = '/test/write/range/someMp3File.mp3';
+    const uri = '/test/write/range/someMp3File.mp3';
     dbReader.documents.read({uris: uri, range: [10, 15]}).
       result(function(documents) {
         //console.log(JSON.stringify(documents[0], null, 2));
@@ -57,7 +57,7 @@ describe('Binary documents test', function() {
 
   it('should read the binary with invalid range', function(done) {
     this.timeout(10000);
-    var uri = '/test/write/range/someMp3File.mp3';
+    const uri = '/test/write/range/someMp3File.mp3';
     dbReader.documents.read({uris: uri, range: [-10, 15]}).
       result(function(documents) {
         documents.should.equal('SHOULD HAVE FAILED');
@@ -71,7 +71,7 @@ describe('Binary documents test', function() {
 
   it('should read the binary with invalid float range', function(done) {
     this.timeout(10000);
-    var uri = '/test/write/range/someMp3File.mp3';
+    const uri = '/test/write/range/someMp3File.mp3';
     dbReader.documents.read({uris: uri, range: [10.6, 15]}).
       result(function(documents) {
         documents.should.equal('SHOULD HAVE FAILED');
@@ -85,13 +85,13 @@ describe('Binary documents test', function() {
 
   it('should read the binary with reversed range', function(done) {
     this.timeout(10000);
-    var uri = '/test/write/range/someMp3File.mp3';
+    const uri = '/test/write/range/someMp3File.mp3';
     try {
       dbReader.documents.read({uris: uri, range: [15, 10]}).
         should.equal('SHOULD HAVE FAILED');
       done();
     } catch (error) {
-      var strError = error.toString();
+      const strError = error.toString();
       //console.log(error.toString());
       strError.should.equal('Error: start length greater than or equal to end length for byte range: 15,10');
       done();
@@ -100,13 +100,13 @@ describe('Binary documents test', function() {
 
   it('should read the binary without start range', function(done) {
     this.timeout(10000);
-    var uri = '/test/write/range/someMp3File.mp3';
+    const uri = '/test/write/range/someMp3File.mp3';
     try {
       dbReader.documents.read({uris: uri, range: [, 10]}).
         should.equal('SHOULD HAVE FAILED');
       done();
     } catch (error) {
-      var strError = error.toString();
+      const strError = error.toString();
       //console.log(error.toString());
       strError.should.equal('Error: start length for byte range parameter is not integer: undefined');
       done();

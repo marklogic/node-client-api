@@ -1,18 +1,18 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var assert = require('assert');
-var should = require('should');
+const assert = require('assert');
+const should = require('should');
 
-var http = require('http');
+const http = require('http');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
 // 'rest-evaluator' user can evaluate against an alternate db:
 // http://docs.marklogic.com/guide/rest-dev/intro#id_72318
-var connection = {
+const connection = {
   user: testconfig.restEvaluatorConnection.user,
   password: testconfig.restEvaluatorConnection.password
 };
@@ -21,9 +21,9 @@ Object.keys(testconfig.restWriterConnection).forEach(function(key) {
     connection[key] = testconfig.restWriterConnection[key];
   }
 });
-var db = marklogic.createDatabaseClient(connection);
+const db = marklogic.createDatabaseClient(connection);
 
-var otherConnection = {
+const otherConnection = {
   database: 'unittest-nodeapi',
   port: '8000'
 };
@@ -32,9 +32,9 @@ Object.keys(connection).forEach(function(key) {
     otherConnection[key] = connection[key];
   }
 });
-var otherDb = marklogic.createDatabaseClient(otherConnection);
+const otherDb = marklogic.createDatabaseClient(otherConnection);
 
-var agentConnection = {
+const agentConnection = {
   agent: new http.Agent({keepAlive: true, keepAliveTimeoutMsecs: 1000})
 };
 Object.keys(otherConnection).forEach(function(key) {
@@ -42,7 +42,7 @@ Object.keys(otherConnection).forEach(function(key) {
     agentConnection[key] = otherConnection[key];
   }
 });
-var agentDb = marklogic.createDatabaseClient(agentConnection);
+const agentDb = marklogic.createDatabaseClient(agentConnection);
 
 describe('database clients', function() {
   it('should write in a default db and read in a specified db', function(done) {

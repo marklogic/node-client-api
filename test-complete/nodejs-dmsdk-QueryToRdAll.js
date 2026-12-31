@@ -1,8 +1,8 @@
 /*
 * Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var marklogic = require('../');
-var testconfig = require('../etc/test-config-qa.js');
+const marklogic = require('../');
+const testconfig = require('../etc/test-config-qa.js');
 const q = marklogic.queryBuilder;
 const ctsqb = marklogic.ctsQueryBuilder;
 
@@ -14,11 +14,11 @@ const path = require('path');
 const {Readable} = require('stream');
 const {expect} = require('chai');
 
-var memStore = {};
+const memStore = {};
 
-var uriStream = new stream.Readable();
-var dbWriter = marklogic.createDatabaseClient(testconfig.dmsdkrestWriterConnection);
-var dbWriterUpd = marklogic.createDatabaseClient(testconfig.dmsdkrestWriterConnection);
+let uriStream = new stream.Readable();
+const dbWriter = marklogic.createDatabaseClient(testconfig.dmsdkrestWriterConnection);
+const dbWriterUpd = marklogic.createDatabaseClient(testconfig.dmsdkrestWriterConnection);
 const inputJsonUris = [];
 const inputContents = [];
 
@@ -61,9 +61,9 @@ class MLQASnapshotTransform extends stream.Transform {
     // Filter what we need and push. We will verify only 300.json piped from ReadAll
     if (chunk.uri === this.docId) {
       // Access the value (which should be the same as when Snapshot was set and ReadAll started
-      var currValue = requireDocumentContent(chunk).key300;
+      const currValue = requireDocumentContent(chunk).key300;
       // Change the key values here in transform stream so that we can be sure that snaphot ON and ReadAll works as expected
-      var retStr = 'Modified Key In Transform:' + '300' + ', Modified Value In Transform:' + currValue;
+      const retStr = 'Modified Key In Transform:' + '300' + ', Modified Value In Transform:' + currValue;
       this.push(retStr);
     }
     return setImmediate(callback);
@@ -87,7 +87,7 @@ class MLQAWritableStream extends stream.Writable {
   }
 
   _write(chunk, encoding, callback) {
-    var buffer = (Buffer.isBuffer(chunk)) ?
+    const buffer = (Buffer.isBuffer(chunk)) ?
       chunk :  // already is Buffer use it
       new Buffer(chunk, encoding);
     memStore[this.key] = Buffer.concat([memStore[this.key], buffer]);
@@ -101,7 +101,7 @@ describe('ReadAll with Snapshot and Update doc during read', function() {
 
   before(function(done) {
     this.timeout(50000);
-    var jsonDocreadable = new stream.Readable({objectMode: true});
+    const jsonDocreadable = new stream.Readable({objectMode: true});
 
     for (let i = 0; i < uriCount; i++) {
       const tempJson = {
@@ -118,9 +118,7 @@ describe('ReadAll with Snapshot and Update doc during read', function() {
     jsonDocreadable.push(null);
     dbWriter.documents.writeAll(jsonDocreadable, {
       onCompletion: ((summary) => {
-        setTimeout(() => {
-          var i = 0; i++;
-        }, 1000);
+        setTimeout(() => {}, 1000);
         summary.docsWrittenSuccessfully.should.be.greaterThanOrEqual(100);
       })
     }); // End of pipe to writeAll
@@ -160,24 +158,22 @@ describe('ReadAll with Snapshot and Update doc during read', function() {
      */
   it('Update a doc during ReadAll', function(done) {
     this.timeout(30000);
-    var isUpdateDone = false;
+    let isUpdateDone = false;
 
     // Used in test that does readAll and updates doc during
     const UpdAfterReadAllUriName = '/data/dmsdk/upd-readall/300.json';
 
     const filteredSnapshot = new MLQASnapshotTransform(UpdAfterReadAllUriName, {objectMode: true});
     // Expected result
-    var exptdResult = 'Modified Key In Transform:300, Modified Value In Transform:value 300';
-    var mlqawstreamAft = new MLQAWritableStream('after');
+    const exptdResult = 'Modified Key In Transform:300, Modified Value In Transform:value 300';
+    const mlqawstreamAft = new MLQAWritableStream('after');
     // Time to initalize results writestream
-    setTimeout(() => {
-      var i = 0; i++;
-    }, 3000);
+    setTimeout(() => {}, 3000);
     // Have listeners before calling pipe.
     mlqawstreamAft.on('finish', function() {
       expect(memStore.after.toString()).to.equal(exptdResult);
     });
-    var readFn = dbWriter.documents.readAll(uriStream, {
+    const readFn = dbWriter.documents.readAll(uriStream, {
       inputkind: 'Array',
       consistentSnapshot: true,
       batch: 10
@@ -185,7 +181,7 @@ describe('ReadAll with Snapshot and Update doc during read', function() {
     readFn.on('data', (data) => {
       if (!isUpdateDone) {
         // Initiate a document change on doc id 800 in this "data" event after readAll is called.
-        var tid = null;
+        let tid = null;
         dbWriterUpd.transactions.open().result().then(function(response) {
           tid = response.txid;
           return dbWriterUpd.documents.write({
@@ -198,10 +194,7 @@ describe('ReadAll with Snapshot and Update doc during read', function() {
             content: {id: 88, name: 'David'}
           }).result();
         }).then(function(response) {
-          return dbWriterUpd.transactions.commit(tid).result(function(response) {
-            var i = 0;
-            i++;
-          });
+          return dbWriterUpd.transactions.commit(tid).result(function(response) {});
         });
         isUpdateDone = true;
       }
@@ -285,10 +278,7 @@ describe('ReadAll with Snapshot and Update doc during read', function() {
     //it('verify queryToReadAll documents with word query', function(done) {
     this.timeout(20000);
     const query = q.where(ctsqb.cts.wordQuery('value 1'));
-    setTimeout(() => {
-      var i = 0;
-      i++;
-    }, 5000);
+    setTimeout(() => {}, 5000);
     // Use case where we wrap a Readable.
     const readable = Readable.from(
       dbWriter.documents.queryToReadAll(query, {
@@ -308,10 +298,7 @@ describe('ReadAll with Snapshot and Update doc during read', function() {
       expect(chunk.category[0]).to.equal('content');
     });
 
-    setTimeout(() => {
-      var i = 0;
-      i++;
-    }, 5000);
+    setTimeout(() => {}, 5000);
     done();
   });
 
@@ -319,7 +306,7 @@ describe('ReadAll with Snapshot and Update doc during read', function() {
     //it('verify queryToReadAll documents with word query', function(done) {
     this.timeout(20000);
     const query = q.where(ctsqb.cts.wordQuery('value 1'));
-    var writable = fs.createWriteStream(targetFilePath, {flag: 'a'});
+    const writable = fs.createWriteStream(targetFilePath, {flag: 'a'});
 
     const queryToReadAllStream = dbWriter.documents.queryToReadAll(query, {
       onCompletion: ((summary) => {

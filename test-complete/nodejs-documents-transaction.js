@@ -1,20 +1,20 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Document transaction test', function() {
 
   it('should commit the write document', function(done) {
     this.timeout(10000);
-    var tid = null;
+    let tid = null;
     db.transactions.open().result().
       then(function(response) {
         tid = response.txid;
@@ -41,7 +41,7 @@ describe('Document transaction test', function() {
         return db.documents.read({uris: '/test/transaction/doc1.json'}).result();
       }).
       then(function(documents) {
-        var document = documents[0];
+        const document = documents[0];
         document.uri.should.equal('/test/transaction/doc1.json');
         //console.log(document.content.txKey);
         done();
@@ -73,7 +73,7 @@ describe('Document transaction test', function() {
 
   it('should rollback the write document', function(done) {
     this.timeout(10000);
-    var tid = null;
+    let tid = null;
     db.transactions.open().result().
       then(function(response) {
         tid = response.txid;
@@ -108,7 +108,7 @@ describe('Document transaction test', function() {
 
   it('should rollback the overwritten document', function(done) {
     this.timeout(10000);
-    var tid = null;
+    let tid = null;
     db.transactions.open().result().
       then(function(response) {
         tid = response.txid;

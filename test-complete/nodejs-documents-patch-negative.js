@@ -1,15 +1,15 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
-var p = marklogic.patchBuilder;
+const marklogic = require('../');
+const p = marklogic.patchBuilder;
 
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('document patch negative test', function() {
   before(function(done) {
@@ -111,7 +111,7 @@ describe('document patch negative test', function() {
   });*/
 
   it('should fail to appply patch without categories', function(done) {
-    var uri1 = '/test/query/matchList/doc5.json';
+    const uri1 = '/test/query/matchList/doc5.json';
     dbWriter.documents.patch({
       uri: uri1,
       operations: [
@@ -128,7 +128,7 @@ describe('document patch negative test', function() {
   });
 
   it('should fail to appply patch without pathLanguange', function(done) {
-    var uri1 = '/test/query/matchList/doc5.json';
+    const uri1 = '/test/query/matchList/doc5.json';
     dbWriter.documents.patch({
       uri: uri1,
       categories: ['content'],
@@ -147,7 +147,7 @@ describe('document patch negative test', function() {
   });
 
   it('should write document for test', function(done) {
-    var uri2 = '/test/patch/replaceInsert.json';
+    const uri2 = '/test/patch/replaceInsert.json';
     dbWriter.documents.write({
       uri: uri2,
       contentType: 'application/json',
@@ -169,7 +169,7 @@ describe('document patch negative test', function() {
   });
 
   it('should fail to patch with invalid xpath', function(done) {
-    var uri2 = '/test/patch/replaceInsert.json';
+    const uri2 = '/test/patch/replaceInsert.json';
     dbWriter.documents.patch(
       uri2,
       p.replaceInsert('node()/[. = "c4bv2"]',

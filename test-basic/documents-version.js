@@ -1,17 +1,17 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
 
-var valcheck = require('core-util-is');
+const valcheck = require('core-util-is');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('document versions', function() {
   before(function(done) {
@@ -29,7 +29,7 @@ describe('document versions', function() {
       .catch(done);
   });
   describe('probe', function() {
-    var uri = '/test/version/probe1.json';
+    const uri = '/test/version/probe1.json';
     before(function(done) {
       db.documents.probe(uri)
         .result(function(response) {
@@ -60,8 +60,8 @@ describe('document versions', function() {
     });
   });
   describe('delete', function() {
-    var uri       = '/test/version/del1.json';
-    var versionId = null;
+    const uri       = '/test/version/del1.json';
+    let versionId = null;
     before(function(done) {
       db.documents.probe(uri).result(function(response) {
         if (response.exists === true) {
@@ -123,8 +123,8 @@ describe('document versions', function() {
     });
   });
   describe('overwrite', function() {
-    var overwriteUri = '/test/version/write1.json';
-    var versionId    = null;
+    const overwriteUri = '/test/version/write1.json';
+    let versionId    = null;
     before(function(done) {
       db.documents.probe(overwriteUri).result(function(response) {
         if (response.exists === true) {
@@ -201,7 +201,7 @@ describe('document versions', function() {
     });
   });
   describe('create', function() {
-    var createUri = '/test/version/create1.json';
+    const createUri = '/test/version/create1.json';
     before(function(done) {
       db.documents.probe(createUri).result(function(response) {
         if (response.exists === true) {
@@ -241,7 +241,7 @@ describe('document versions', function() {
     });
   });
   describe('read', function() {
-    var uri = '/test/version/read1.json';
+    const uri = '/test/version/read1.json';
     before(function(done) {
       db.documents.probe(uri)
         .result(function(response) {
@@ -266,7 +266,7 @@ describe('document versions', function() {
         .result(function(documents) {
           valcheck.isArray(documents).should.equal(true);
           documents.length.should.equal(1);
-          var document = documents[0];
+          const document = documents[0];
           document.should.have.property('versionId');
           done();
         })

@@ -37,7 +37,7 @@ module.exports = [
 
       // ES6+ modernization - GO TIME! 🚀
       "prefer-const": "error", // Use const for variables never reassigned
-      "no-var": "warn", // TODO: Fix remaining var declarations in follow-up PR
+      "no-var": "error",
 
       // Spacing rules
       "arrow-spacing": "error",

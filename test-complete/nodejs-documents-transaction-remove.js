@@ -1,17 +1,17 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config-qa.js');
+const testconfig = require('../etc/test-config-qa.js');
 
-var marklogic = require('../');
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const marklogic = require('../');
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('Transaction remove multiple documents test', function() {
 
-  var tid = 0;
-  var tid2 = 0;
+  let tid = 0;
+  let tid2 = 0;
 
   it('should do transaction remove multiple', function(done) {
     db.transactions.open({transactionName: 'removeTransaction', timeLimit: 30})

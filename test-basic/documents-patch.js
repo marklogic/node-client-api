@@ -1,17 +1,17 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
+const marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('document patch', function() {
-  var uri1 = '/test/patch/doc1.json';
-  var uri2 = '/test/patch/doc2.json';
+  const uri1 = '/test/patch/doc1.json';
+  const uri2 = '/test/patch/doc2.json';
   describe('with JSONPath', function() {
     before(function(done) {
       db.documents.write({
@@ -31,7 +31,7 @@ describe('document patch', function() {
         .catch(done);
     });
     it('should insert, replace, and delete', function(done) {
-      var p = marklogic.patchBuilder;
+      const p = marklogic.patchBuilder;
       db.documents.patch(uri1,
         p.pathLanguage('jsonpath'),
         p.insert('$["arrayParentKey"]', 'last-child', 'appended value'),
@@ -43,7 +43,7 @@ describe('document patch', function() {
         })
         .then(function(documents) {
           documents.length.should.equal(1);
-          var document = documents[0];
+          const document = documents[0];
           document.should.have.property('content');
           document.content.should.have.property('arrayParentKey');
           document.content.arrayParentKey.length.should.equal(2);
@@ -76,7 +76,7 @@ describe('document patch', function() {
         .catch(done);
     });
     it('should insert, replace, and delete', function(done) {
-      var p = marklogic.patchBuilder;
+      const p = marklogic.patchBuilder;
       db.documents.patch(uri1,
         p.insert('/node("arrayParentKey")', 'last-child', 'appended value'),
         p.replace('/objectParentKey/replacementKey',
@@ -88,7 +88,7 @@ describe('document patch', function() {
         })
         .then(function(documents) {
           documents.length.should.equal(1);
-          var document = documents[0];
+          const document = documents[0];
           document.should.have.property('content');
           document.content.should.have.property('arrayParentKey');
           document.content.arrayParentKey.length.should.equal(2);
@@ -153,7 +153,7 @@ describe('document patch', function() {
         .catch(done);
     });
     it('should insert, replace, and delete with raw operations', function(done) {
-      var p = marklogic.patchBuilder;
+      const p = marklogic.patchBuilder;
       db.documents.patch({uri: uri1, categories: ['metadata'], operations: [
         p.insert('/collections[. eq "collection1/1"]', 'before',
           'collection1/INSERTED_BEFORE'),
@@ -186,17 +186,17 @@ describe('document patch', function() {
         })
         .then(function(documents) {
           documents.length.should.equal(1);
-          var document = documents[0];
+          const document = documents[0];
           document.collections.length.should.equal(3);
           document.collections[0].should.equal('collection1/INSERTED_BEFORE');
           document.collections[1].should.equal('collection1/1');
           document.collections[2].should.equal('collection1/INSERTED_LAST');
           document.collections[document.collections.length - 1].should.equal('collection1/INSERTED_LAST');
           document.should.have.property('permissions');
-          var foundAppUser     = false;
-          var foundAppBuilder  = false;
-          var foundManageUser  = false;
-          var foundManageAdmin = false;
+          let foundAppUser     = false;
+          let foundAppBuilder  = false;
+          let foundManageUser  = false;
+          let foundManageAdmin = false;
           document.permissions.forEach(function(permission) {
             switch (permission['role-name']) {
             case 'app-user':
@@ -249,7 +249,7 @@ describe('document patch', function() {
         .catch(done);
     });
     it('should insert, replace, and delete with built operations', function(done) {
-      var p = marklogic.patchBuilder;
+      const p = marklogic.patchBuilder;
       db.documents.patch({uri: uri2, categories: ['metadata'], operations: [
         p.collections.add('collection2/ADDED'),
         p.collections.remove('collection2/0'),
@@ -269,16 +269,16 @@ describe('document patch', function() {
         })
         .then(function(documents) {
           documents.length.should.equal(1);
-          var document = documents[0];
+          const document = documents[0];
           document.collections.length.should.equal(2);
           document.collections[0].should.equal('collection2/1');
           document.collections[1].should.equal('collection2/ADDED');
           document.collections[document.collections.length - 1].should.equal('collection2/ADDED');
           document.should.have.property('permissions');
-          var foundAppUser     = false;
-          var foundAppBuilder  = false;
-          var foundManageAdmin = false;
-          var foundManageUser  = false;
+          let foundAppUser     = false;
+          let foundAppBuilder  = false;
+          let foundManageAdmin = false;
+          let foundManageUser  = false;
           document.permissions.forEach(function(permission) {
             switch (permission['role-name']) {
             case 'app-user':
@@ -324,8 +324,8 @@ describe('document patch', function() {
     });
   });
   describe('as raw positional params', function() {
-    var jsonUri = '/test/patch/raw1.json';
-    var xmlUri  = '/test/patch/raw1.xml';
+    const jsonUri = '/test/patch/raw1.json';
+    const xmlUri  = '/test/patch/raw1.xml';
     before(function(done) {
       db.documents.write({
         uri: jsonUri,
@@ -369,7 +369,7 @@ describe('document patch', function() {
         })
         .then(function(documents) {
           documents.length.should.equal(1);
-          var document = documents[0];
+          const document = documents[0];
           document.should.have.property('content');
           document.content.should.have.property('arrayParentKey');
           document.content.arrayParentKey.length.should.equal(2);
@@ -395,10 +395,10 @@ describe('document patch', function() {
         })
         .then(function(documents) {
           documents.length.should.equal(1);
-          var document = documents[0];
+          const document = documents[0];
           document.should.have.property('content');
-          var content = document.content.trim();
-          var startPos = content.indexOf('<doc>');
+          const content = document.content.trim();
+          const startPos = content.indexOf('<doc>');
           startPos.should.not.equal(-1);
           content.substring(startPos).should.equal(
             '<doc><appendable><appended/></appendable><replaced/></doc>'
@@ -409,8 +409,8 @@ describe('document patch', function() {
     });
   });
   describe('as raw named params', function() {
-    var jsonUri = '/test/patch/raw2.json';
-    var xmlUri  = '/test/patch/raw2.xml';
+    const jsonUri = '/test/patch/raw2.json';
+    const xmlUri  = '/test/patch/raw2.xml';
     before(function(done) {
       db.documents.write({
         uri: jsonUri,
@@ -455,7 +455,7 @@ describe('document patch', function() {
         })
         .then(function(documents) {
           documents.length.should.equal(1);
-          var document = documents[0];
+          const document = documents[0];
           document.should.have.property('content');
           document.content.should.have.property('arrayParentKey');
           document.content.arrayParentKey.length.should.equal(2);
@@ -483,10 +483,10 @@ describe('document patch', function() {
         })
         .then(function(documents) {
           documents.length.should.equal(1);
-          var document = documents[0];
+          const document = documents[0];
           document.should.have.property('content');
-          var content = document.content.trim();
-          var startPos = content.indexOf('<doc>');
+          const content = document.content.trim();
+          const startPos = content.indexOf('<doc>');
           startPos.should.not.equal(-1);
           content.substring(startPos).should.equal(
             '<doc><appendable><appended/></appendable><replaced/></doc>'

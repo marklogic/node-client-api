@@ -14,7 +14,7 @@ const explainPlan = pbb.explainPlan;
 const getResults = pbb.getResults;
 const  generateView = pbb.generateViewPlan;
 
-var assert = require('assert');
+const assert = require('assert');
 
 describe('processor', function() {
   describe('prepare', function() {

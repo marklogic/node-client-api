@@ -1,27 +1,27 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
+const should = require('should');
 
-var fs = require('fs');
+const fs = require('fs');
 
-var concatStream = require('concat-stream');
-var valcheck     = require('core-util-is');
+const concatStream = require('concat-stream');
+const valcheck     = require('core-util-is');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
+const marklogic = require('../');
+const q = marklogic.queryBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('graph operations', function() {
-  var graphUri   = 'marklogic.com/people';
-  var graph2Uri  = 'marklogic.com/graph2';
-  var graph3Uri  = 'marklogic.com/graph3';
-  var graphPath  = './test-basic/data/people.ttl';
-  var sparqlPath = './test-basic/data/people.rq';
+  const graphUri   = 'marklogic.com/people';
+  const graph2Uri  = 'marklogic.com/graph2';
+  const graph3Uri  = 'marklogic.com/graph3';
+  const graphPath  = './test-basic/data/people.ttl';
+  const sparqlPath = './test-basic/data/people.rq';
   it('should write the default graph', function(done) {
     this.timeout(3000);
     db.graphs.write('text/turtle', fs.createReadStream(graphPath))
@@ -36,7 +36,7 @@ describe('graph operations', function() {
     db.graphs.read('application/rdf+json')
       .result(function(data) {
         (!valcheck.isNullOrUndefined(data)).should.equal(true);
-        var personIds = Object.keys(data);
+        const personIds = Object.keys(data);
         personIds.length.should.equal(20);
         done();
       })
@@ -72,7 +72,7 @@ describe('graph operations', function() {
  */
   it('should write a named graph as a stream', function(done) {
     this.timeout(3000);
-    var writer = db.graphs.createWriteStream({
+    const writer = db.graphs.createWriteStream({
       uri: graphUri,
       contentType: 'text/turtle',
       permissions: [
@@ -89,7 +89,7 @@ describe('graph operations', function() {
       }).result();
     })
       .then(function(response) {
-        var permissionsFound = 0;
+        let permissionsFound = 0;
         response.permissions.forEach(function(permission) {
           switch (permission['role-name']) {
           case 'app-user':
@@ -112,8 +112,8 @@ describe('graph operations', function() {
     fs.createReadStream(graphPath).pipe(writer);
   });
   it('should read the named graph as a stream', function(done) {
-    var graphReadStream  = db.graphs.read(graphUri, 'text/n3').stream('chunked');
-    var graphAccumulator = concatStream({encoding: 'string'}, function(data) {
+    const graphReadStream  = db.graphs.read(graphUri, 'text/n3').stream('chunked');
+    const graphAccumulator = concatStream({encoding: 'string'}, function(data) {
       (!valcheck.isNullOrUndefined(data)).should.equal(true);
       done();
     });
@@ -186,7 +186,7 @@ describe('graph operations', function() {
         }).result();
       })
       .then(function(response) {
-        var permissionsFound = 0;
+        let permissionsFound = 0;
         response.permissions.forEach(function(permission) {
           switch (permission['role-name']) {
           case 'app-user':
@@ -256,7 +256,7 @@ describe('graph operations', function() {
   describe('write document with embedded triple and docQuery', function() {
     before(function(done) {
       this.timeout(10000);
-      var writeStream = db.documents.createWriteStream({
+      const writeStream = db.documents.createWriteStream({
         uri: '/test/docquery/query.xml',
         contentType: 'application/xml'
       });
@@ -278,8 +278,8 @@ describe('graph operations', function() {
     });
     it('should run SPARQL query with docQuery', function(done) {
       this.timeout(10000);
-      var myQuery = 'SELECT ?o WHERE {?s ?p ?o .}';
-      var docQuery = q.where(q.term('testValue'));
+      const myQuery = 'SELECT ?o WHERE {?s ?p ?o .}';
+      const docQuery = q.where(q.term('testValue'));
       db.graphs.sparql({
         contentType: 'application/json',
         query: myQuery,
@@ -295,7 +295,7 @@ describe('graph operations', function() {
     it('should run SPARQL query with array', function(done) {
       this.timeout(10000);
 
-      var myQuery = `PREFIX dc: <http://purl.org/dc/terms/>
+      const myQuery = `PREFIX dc: <http://purl.org/dc/terms/>
        SELECT ?o WHERE { ?s dc:description ?o ;
         dc:identifier  ?identifiers .
         FILTER (?identifiers = ?ids)
@@ -313,8 +313,8 @@ describe('graph operations', function() {
 
     it('should run SPARQL query with docQuery in combined query form', function(done) {
       this.timeout(10000);
-      var myQuery = 'SELECT ?o WHERE {?s ?p ?o .}';
-      var combinedQuery = {
+      const myQuery = 'SELECT ?o WHERE {?s ?p ?o .}';
+      const combinedQuery = {
         search: {
           options: {
             'search-option': [
@@ -349,7 +349,7 @@ describe('graph operations', function() {
         }, done);
     });
     it('should drop all graphs', function(done) {
-      var myData = 'DROP ALL ;';
+      const myData = 'DROP ALL ;';
       db.graphs.sparqlUpdate({
         data: myData
       }).

@@ -1,18 +1,18 @@
 /*
 * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
 */
-var should = require('should');
-var valcheck = require('core-util-is');
-var fs = require('fs');
+const should = require('should');
+const valcheck = require('core-util-is');
+const fs = require('fs');
 
-var testconfig = require('../etc/test-config.js');
+const testconfig = require('../etc/test-config.js');
 
-var marklogic = require('../');
-var q = marklogic.queryBuilder;
-var t = marklogic.valuesBuilder;
-var p = marklogic.planBuilder;
+const marklogic = require('../');
+const q = marklogic.queryBuilder;
+const t = marklogic.valuesBuilder;
+const p = marklogic.planBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
+const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 //db.setLogger('debug');
 describe('point-in-time with timestamp', function() {
   let beforestamp = null;
@@ -143,9 +143,9 @@ describe('point-in-time with timestamp', function() {
   });
 
   describe('graphs', function() {
-    var graphUri   = 'marklogic.com/point-in-time';
-    var graphPath  = './test-basic/data/people.ttl';
-    var sparqlPath = './test-basic/data/people.rq';
+    const graphUri   = 'marklogic.com/point-in-time';
+    const graphPath  = './test-basic/data/people.ttl';
+    const sparqlPath = './test-basic/data/people.rq';
     before(function(done) {
       this.timeout(5000);
       // Write default graph
@@ -174,7 +174,7 @@ describe('point-in-time with timestamp', function() {
     });
     describe('read default graph', function() {
       it('should set and use timestamp', function(done) {
-        var timestamp = db.createTimestamp();
+        const timestamp = db.createTimestamp();
         valcheck.isNull(timestamp.value).should.equal(true);
         // Query with timestamp set to null
         db.graphs.read({
@@ -210,7 +210,7 @@ describe('point-in-time with timestamp', function() {
     });
     describe('list named graph', function() {
       it('should set and use timestamp', function(done) {
-        var timestamp = db.createTimestamp();
+        const timestamp = db.createTimestamp();
         valcheck.isNull(timestamp.value).should.equal(true);
         // Query with timestamp set to null
         db.graphs.list(timestamp)
@@ -243,7 +243,7 @@ describe('point-in-time with timestamp', function() {
     });
     describe('sparql query', function() {
       it('should set and use timestamp', function(done) {
-        var timestamp = db.createTimestamp();
+        const timestamp = db.createTimestamp();
         valcheck.isNull(timestamp.value).should.equal(true);
         // Query with timestamp set to null
         db.graphs.sparql({
@@ -346,7 +346,7 @@ describe('point-in-time with timestamp', function() {
     });
     describe('values query', function() {
       it('should set and use timestamp', function(done) {
-        var timestamp = db.createTimestamp();
+        const timestamp = db.createTimestamp();
         valcheck.isNull(timestamp.value).should.equal(true);
         db.values.read(t.fromIndexes(t.range('rangeKey5')), timestamp)
           .result(function(values) {
@@ -382,7 +382,7 @@ describe('point-in-time with timestamp', function() {
       .where(p.gt(p.col('id'), 1));
     describe('rows query', function() {
       it('should set and use timestamp', function() {
-        var timestamp = db.createTimestamp();
+        const timestamp = db.createTimestamp();
         valcheck.isNull(timestamp.value).should.equal(true);
         return db.rows.query(planFromBuilder, {timestamp: timestamp})
           .then(function(response) {
