@@ -12,7 +12,6 @@ var ctsQueryBldr = marklogic.ctsQueryBuilder;
 var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
-var dbConfigAdmin = marklogic.createDatabaseClient(testconfig.configAdminConnection);
 
 describe('Document query test', function() {
   before(function(done) {
@@ -241,7 +240,6 @@ describe('Document query test', function() {
         )
       )
     ).result(function(response) {
-      var document = response[0];
       response.length.should.equal(1);
       response[0].content.id.should.equal('0011');
       done();
@@ -258,7 +256,6 @@ describe('Document query test', function() {
           q.weight(1)
         )
       )).result(function(response) {
-      var document = response[0];
       response.length.should.equal(1);
       response[0].content.id.should.equal('0011');
       done();
@@ -273,7 +270,6 @@ describe('Document query test', function() {
           q.term('Bush')
         )
       )).result(function(response) {
-      var document = response[0];
       response.length.should.equal(2);
       response[0].content.id.should.equal('0011');
       response[1].content.id.should.equal('0012');
@@ -290,7 +286,6 @@ describe('Document query test', function() {
         )
       ).withOptions({search: ['filtered']}, {categories: ['content']})
     ).result(function(response) {
-      var document = response[0];
       response.length.should.equal(1);
       response[0].content.id.should.equal('0012');
       done();
@@ -304,7 +299,6 @@ describe('Document query test', function() {
           '/test/query/matchList/doc5.json'
         )
       )).result(function(response) {
-      var document = response[0];
       response.length.should.equal(1);
       response[0].content.id.should.equal('0026');
       done();
@@ -353,7 +347,6 @@ describe('Document query test', function() {
         '/test/query/matchList/doc5.json'
       )
     ).result(function(response) {
-      var document = response[0];
       response.length.should.equal(5);
       done();
     }, done);

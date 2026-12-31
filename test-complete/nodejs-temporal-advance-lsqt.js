@@ -13,7 +13,6 @@ testconfig.manageAdminConnection.password = 'admin';
 var adminClient = marklogic.createDatabaseClient(testconfig.manageAdminConnection);
 var adminManager = testlib.createManager(adminClient);
 var db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 var q = marklogic.queryBuilder;
 var temporalCollectionName = 'temporalCollectionLsqt';

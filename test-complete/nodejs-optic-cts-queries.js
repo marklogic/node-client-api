@@ -4,7 +4,6 @@
 'use strict';
 
 const expect = require('chai').expect;
-const fs     = require('fs');
 
 const marklogic = require('../');
 
@@ -12,7 +11,6 @@ const connectdef = require('../config-optic/connectdef.js');
 
 const db = marklogic.createDatabaseClient(connectdef.plan);
 const op = marklogic.planBuilder;
-const q = marklogic.queryBuilder;
 
 describe('Nodejs Optic cts queries test', function() {
 

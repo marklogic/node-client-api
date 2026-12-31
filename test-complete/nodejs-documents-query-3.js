@@ -11,7 +11,6 @@ var q = marklogic.queryBuilder;
 var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
-var dbConfigAdmin = marklogic.createDatabaseClient(testconfig.configAdminConnection);
 
 describe('Document query test', function() {
   before(function(done) {
@@ -112,7 +111,6 @@ describe('Document query test', function() {
         )
       ).withOptions({search: ['filtered']})
     ).result(function(response) {
-      var document = response[0];
       response.length.should.equal(1);
       response[0].content.id.should.equal('0012');
       done();
@@ -132,7 +130,6 @@ describe('Document query test', function() {
         )
       ).withOptions({search: ['filtered']})
     ).result(function(response) {
-      var document = response[0];
       response.length.should.equal(1);
       response[0].content.id.should.equal('0013');
       done();

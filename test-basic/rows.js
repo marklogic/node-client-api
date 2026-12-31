@@ -3,8 +3,7 @@
 */
 const should   = require('should'),
   fs       = require('fs'),
-  valcheck = require('core-util-is'),
-  eol      = require('os').EOL;
+  valcheck = require('core-util-is');
 
 const testconfig = require('../etc/test-config.js');
 
@@ -118,7 +117,7 @@ describe('rows', function() {
           .then(function(response) {
             should.fail('expected error not thrown');
           });
-      } catch (error) {
+      } catch {
         // Error thrown, test succeeded
         done();
       }
@@ -301,8 +300,7 @@ describe('rows', function() {
   describe('read as a stream', function() {
 
     it('of chunked JSON', function(done) {
-      let chunks = 0,
-        length = 0;
+      let chunks = 0;
       db.rows.queryAsStream(planFromJSON, 'chunked', {format: 'json'})
         .on('data', function(chunk) {
         // console.log(chunk);
@@ -310,7 +308,6 @@ describe('rows', function() {
         // console.log(chunk.length);
           valcheck.isBuffer(chunk).should.equal(true);
           chunks++;
-          length += chunk.length;
         })
         .on('end', function() {
         //console.log('read '+ chunks + ' chunks of ' + length + ' length');
@@ -409,15 +406,13 @@ describe('rows', function() {
     });
 
     it('of chunked XML', function(done) {
-      let chunks = 0,
-        length = 0;
+      let chunks = 0;
       db.rows.queryAsStream(planFromJSON, 'chunked', {format: 'xml'})
         .on('data', function(chunk) {
         // console.log(chunk.toString());
         // console.log(chunk.length);
           valcheck.isBuffer(chunk).should.equal(true);
           chunks++;
-          length += chunk.length;
         })
         .on('end', function() {
         // console.log('read '+ chunks + ' chunks of ' + length + ' length');
@@ -427,15 +422,13 @@ describe('rows', function() {
     });
 
     it('of chunked CSV', function(done) {
-      let chunks = 0,
-        length = 0;
+      let chunks = 0;
       db.rows.queryAsStream(planFromJSON, 'chunked', {format: 'csv'})
         .on('data', function(chunk) {
         // console.log(chunk.toString());
         // console.log(chunk.length);
           valcheck.isBuffer(chunk).should.equal(true);
           chunks++;
-          length += chunk.length;
         })
         .on('end', function() {
         // console.log('read '+ chunks + ' chunks of ' + length + ' length');

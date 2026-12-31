@@ -6,7 +6,6 @@ var should = require('should');
 var testconfig = require('../etc/test-config-qa.js');
 
 var marklogic = require('../');
-var q = marklogic.queryBuilder;
 
 var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
@@ -181,7 +180,6 @@ describe('document patch metadata test', function() {
           result(function(documents) {
             //console.log(JSON.stringify(documents, null, 4));
             documents.length.should.equal(1);
-            var document = documents[0];
             documents[0].collections.length.should.equal(1);
             documents[0].collections[0].should.equal('collection2/ADDED');
             documents[0].should.have.property('permissions');

@@ -7,7 +7,6 @@ const testconfig = require('../etc/test-config.js');
 const marklogic = require('../');
 const db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 const Stream = require('stream');
-const {first} = require('../lib/mlutil');
 const testlib = require('../etc/test-lib');
 const op = marklogic.planBuilder;
 let removeStream = new Stream.PassThrough({objectMode: true});

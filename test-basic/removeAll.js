@@ -8,7 +8,6 @@ var testconfig = require('../etc/test-config.js');
 var marklogic = require('../');
 
 var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var restAdminDB = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 // NOTE: clears the forest
 describe('document remove all', function() {

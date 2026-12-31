@@ -152,8 +152,6 @@ describe('Document query stream test', function() {
 
   it('should do collections query', function(done) {
     var count = 0;
-    var str = '';
-    var chunks = [];
     db.documents.query(
       q.where(
         q.collection('matchCollection1')

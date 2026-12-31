@@ -5,7 +5,6 @@
 
 const expect = require('chai').expect;
 
-const fs     = require('fs');
 
 const marklogic = require('../');
 
@@ -27,12 +26,6 @@ const db = marklogic.createDatabaseClient(
 
 const op = marklogic.planBuilder;
 
-function waitForViewCreate(wTime) {
-  return it('View creation delay', done => {
-    setTimeout(() => done(), wTime);
-
-  }).timeout(wTime + 120);
-}
 
 describe('Nodejs Optic redaction tests', function() {
   it('TEST 1 - join left outer with array of on', function(done) {

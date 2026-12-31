@@ -9,7 +9,6 @@ var http = require('http');
 var testconfig = require('../etc/test-config.js');
 
 var marklogic = require('../');
-var q = marklogic.queryBuilder;
 
 // 'rest-evaluator' user can evaluate against an alternate db:
 // http://docs.marklogic.com/guide/rest-dev/intro#id_72318

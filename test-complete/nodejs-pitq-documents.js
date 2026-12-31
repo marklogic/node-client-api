@@ -9,7 +9,6 @@ var marklogic = require('../');
 var q = marklogic.queryBuilder;
 
 var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 
 describe('Document PITQ Test', function() {
 

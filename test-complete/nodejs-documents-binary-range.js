@@ -8,11 +8,9 @@ var stream = require('stream');
 var util   = require('util');
 
 var concatStream = require('concat-stream');
-var valcheck     = require('core-util-is');
 var testconfig = require('../etc/test-config-qa.js');
 
 var marklogic = require('../');
-var q = marklogic.queryBuilder;
 
 var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
@@ -20,7 +18,6 @@ var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Binary documents test', function() {
   var binaryPath = __dirname + '/data/mediaCQ.mp3';
-  var uri = '/test/binary/range/someMp3File.mp3';
   var binaryValue = null;
   before(function(done) {
     this.timeout(10000);

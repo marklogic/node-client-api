@@ -4,7 +4,6 @@
 'use strict';
 
 const expect = require('chai').expect;
-const fs     = require('fs');
 
 const marklogic = require('../');
 
@@ -245,7 +244,6 @@ describe('Nodejs Optic from views test', function() {
 
   it('TEST 8 - accessor plan - complexValues reference', function(done) {
     var count = 0;
-    var str = '';
     const chunks = [];
     const plan1 =
       op.fromView('opticFunctionalTest', 'detail', 'myDetail');
@@ -273,9 +271,7 @@ describe('Nodejs Optic from views test', function() {
   });
 
   it('TEST 9 - accessor plan - stream sequence, structure array, columnTypes header, complexValues inline', function(done) {
-    var count = 0;
     var str = '';
-    const chunks = [];
     const plan1 =
       op.fromView('opticFunctionalTest', 'detail', 'myDetail');
 
@@ -291,7 +287,6 @@ describe('Nodejs Optic from views test', function() {
       .on('data', function(chunk) {
         //console.log(chunk.toString());
         str = str + chunk.toString().trim().replace(/[\n\r]/g, ' ');
-        count++;
       }).
       on('end', function() {
         //console.log(str);
@@ -301,9 +296,7 @@ describe('Nodejs Optic from views test', function() {
   });
 
   it('TEST 10 - accessor plan - stream chunked, structure array, columnTypes header, complexValues inline', function(done) {
-    var count = 0;
     var str = '';
-    const chunks = [];
     const plan1 =
       op.fromView('opticFunctionalTest', 'detail', 'myDetail');
 
@@ -319,7 +312,6 @@ describe('Nodejs Optic from views test', function() {
       .on('data', function(chunk) {
         //console.log(chunk.toString());
         str = str + chunk.toString().trim().replace(/[\n\r]/g, ' ');
-        count++;
       }).
       on('end', function() {
         //console.log(str);
@@ -476,7 +468,6 @@ describe('Nodejs Optic from views test', function() {
       op.fromView('opticFunctionalTest', 'detail');
     const plan2 =
       op.fromView('opticFunctionalTest', 'master');
-    const amountCol = plan1.col('amount');
     const output =
       plan1.joinInner(plan2)
         .where(
@@ -1027,8 +1018,6 @@ describe('Nodejs Optic from views test', function() {
   });
 
   it('TEST 34 - negative case', function(done) {
-    var count = 0;
-    var str = '';
     const chunks = [];
     const plan1 =
       op.fromView('opticFunctionalTest', 'detail', 'myDetail');
@@ -1044,7 +1033,6 @@ describe('Nodejs Optic from views test', function() {
     db.rows.queryAsStream(output, 'object', {format: 'json', structure: 'object', columnTypes: 'header', complexValues: 'reference'})
       .on('data', function(chunk) {
         chunks.push(chunk.kind.toString());
-        count++;
       }).
       on('error', function(error) {
         expect(error.body.errorResponse.message).to.contain('Unknown table: Table \'opticFunctionalTest.invalidFoo\' not found');
@@ -1100,7 +1088,6 @@ describe('Nodejs Optic from views test', function() {
     const idCol1 = plan2.col('id');
     const idCol2 = plan1.col({column: 'id'});
     const detailNameCol = plan1.col({column: 'name'});
-    const masterNameCol = plan2.col('name');
     const output =
       plan1.joinInner({
         right: plan2,
@@ -1131,7 +1118,6 @@ describe('Nodejs Optic from views test', function() {
     const idCol1 = plan2.col('id');
     const idCol2 = plan1.col({column: 'id'});
     const detailNameCol = plan1.col({column: 'name'});
-    const masterNameCol = plan2.col('name');
     const output =
       plan1.joinInner({
         right: plan2,

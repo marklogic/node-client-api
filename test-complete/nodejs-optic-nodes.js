@@ -6,7 +6,6 @@
 const expect = require('chai').expect;
 
 
-const fs     = require('fs');
 
 const marklogic = require('../');
 
@@ -366,7 +365,6 @@ describe('Nodejs Optic nodes json constructor test', function() {
   it('TEST 7 - queryAsStream chunked', function(done) {
     var count = 0;
     var str = '';
-    const chunks = [];
     const plan1 =
       op.fromView('opticFunctionalTest', 'detail');
     const plan2 =
@@ -424,7 +422,6 @@ describe('Nodejs Optic nodes json constructor test', function() {
 
   it('TEST 8 - construct complex node with queryAsStream and complexValues reference', function(done) {
     var count = 0;
-    var str = '';
     const chunks = [];
     const bb = op.prefixer('http://marklogic.com/baseball/players/');
     const ageCol = op.col('age');
@@ -487,7 +484,6 @@ describe('Nodejs Optic nodes json constructor test', function() {
 
   it('TEST 9 - construct complex JSON and xml node with queryAsStream and complexValues reference', function(done) {
     var count = 0;
-    var str = '';
     const chunks = [];
     const plan1 =
       op.fromLiterals([

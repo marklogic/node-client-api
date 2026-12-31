@@ -3,8 +3,6 @@
 */
 var should = require('should');
 var fs = require('fs');
-var concatStream = require('concat-stream');
-var valcheck = require('core-util-is');
 
 var testconfig = require('../etc/test-config-qa.js');
 
@@ -17,10 +15,7 @@ var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Config query negative test', function() {
 
-  var dbDir = '/marklogic/query/invalid/custom/';
   var dbModule = 'directoryConstraintInvalid.xqy';
-  var dbPath = dbDir + dbModule;
-  var fsPath = __dirname + '/data/directoryConstraintInvalid.xqy';
 
   it('should fail to write the custom query with reader user', function(done) {
     this.timeout(10000);

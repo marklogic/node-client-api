@@ -15,7 +15,6 @@ var adminManager = testlib.createManager(adminClient);
 
 var db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
 var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 var q = marklogic.queryBuilder;
 
 var temporalCollectionName = 'temporalCollectionLsqt';
@@ -39,7 +38,6 @@ function validateData(response) {
     //console.log("validEndTime = " + validEndTime);
 
 
-    var quality = response[i].quality;
     //console.log("Quality: " + quality);
 
     var permissions = response[i].permissions;
@@ -226,7 +224,6 @@ function validateData(response) {
 describe('Temporal update lsqt test', function() {
 
   var docuri = 'temporalDoc.json';
-  var docuri2 = 'nonTemporalDoc.json';
 
   before(function(done) {
     adminManager.put({

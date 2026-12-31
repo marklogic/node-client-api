@@ -3,11 +3,7 @@
 */
 var should = require('should');
 
-var fs     = require('fs');
-var stream = require('stream');
-var util   = require('util');
 
-var concatStream = require('concat-stream');
 var valcheck     = require('core-util-is');
 
 var testconfig = require('../etc/test-config-qa.js');

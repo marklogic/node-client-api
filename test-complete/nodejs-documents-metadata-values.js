@@ -7,7 +7,6 @@ var testconfig = require('../etc/test-config-qa.js');
 
 var marklogic = require('../');
 var p = marklogic.patchBuilder;
-var fs = require('fs');
 var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);

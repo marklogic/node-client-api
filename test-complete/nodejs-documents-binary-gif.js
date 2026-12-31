@@ -4,15 +4,10 @@
 var should = require('should');
 
 var fs     = require('fs');
-var stream = require('stream');
-var util   = require('util');
 
-var concatStream = require('concat-stream');
-var valcheck     = require('core-util-is');
 var testconfig = require('../etc/test-config-qa.js');
 
 var marklogic = require('../');
-var q = marklogic.queryBuilder;
 
 var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
@@ -20,7 +15,6 @@ var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 describe('Binary documents test', function() {
   var fsPath = __dirname + '/data/121-GIF-Image-GIF-gif_sample1.gif';
   var uri = '/test/binary/stream/121-GIF-Image-GIF-gif_sample1.gif';
-  var binaryValue = null;
 
   it('should write the binary with Readable stream', function(done) {
     this.timeout(10000);

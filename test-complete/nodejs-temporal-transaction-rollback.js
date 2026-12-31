@@ -3,18 +3,14 @@
 */
 var should = require('should');
 
-var testlib    = require('../etc/test-lib.js');
 var testconfig = require('../etc/test-config-qa.js');
 
 var marklogic = require('../');
 
 testconfig.manageAdminConnection.user     = 'admin';
 testconfig.manageAdminConnection.password = 'admin';
-var adminClient = marklogic.createDatabaseClient(testconfig.manageAdminConnection);
-var adminManager = testlib.createManager(adminClient);
 var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 var q = marklogic.queryBuilder;
 
 var docuri = '/test/transaction/doc1.json';

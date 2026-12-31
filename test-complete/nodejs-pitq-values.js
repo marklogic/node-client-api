@@ -6,11 +6,9 @@ var should = require('should');
 var testconfig = require('../etc/test-config-qa.js');
 
 var marklogic = require('../');
-var q = marklogic.queryBuilder;
 var t = marklogic.valuesBuilder;
 
 var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Values PITQ Test', function() {

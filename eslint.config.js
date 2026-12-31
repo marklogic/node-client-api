@@ -32,7 +32,7 @@ module.exports = [
       // Modern best practices
       "eqeqeq": "warn", // TODO: Fix == vs === issues in follow-up PR
       "curly": ["error", "all"], // Require braces for all control structures
-      "no-unused-vars": "warn", // TODO: Fix unused variables in follow-up PR
+      "no-unused-vars": "error",
       "no-undef": "error",
 
       // ES6+ modernization - GO TIME! 🚀

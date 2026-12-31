@@ -6,7 +6,6 @@ var should = require('should');
 var testconfig = require('../etc/test-config-qa.js');
 
 var marklogic = require('../');
-var q = marklogic.queryBuilder;
 var p = marklogic.patchBuilder;
 
 var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
@@ -112,7 +111,6 @@ describe('document patch test null - Bug 37787', function() {
   it('should read the patch', function(done) {
     db.documents.read('/test/query/matchList/doc5.json').
       result(function(response) {
-        var document = response[0];
         //console.log(JSON.stringify(response, null, 4));
  	 //Commenting Out the check as Should library dosent check for null value, need to use a different assertion library
 	  //document.content.relativeReplaceInsert.should.equal(null);

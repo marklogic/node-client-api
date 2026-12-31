@@ -105,7 +105,6 @@ describe('document query slice test', function() {
       ).
         slice(0, 10)
     ).result(function(response) {
-      var document = response[0];
       response.length.should.equal(4);
       //console.log(JSON.stringify(response, null, 4));
       done();
@@ -119,7 +118,6 @@ describe('document query slice test', function() {
       ).
         slice(2, 10)
     ).result(function(response) {
-      var document = response[0];
       response.length.should.equal(2);
       //console.log(JSON.stringify(response, null, 4));
       done();
@@ -133,7 +131,6 @@ describe('document query slice test', function() {
       ).
         slice(4, 10)
     ).result(function(response) {
-      var document = response[0];
       response.length.should.equal(0);
       //console.log(JSON.stringify(response, null, 4));
       done();
@@ -165,7 +162,6 @@ describe('document query slice test', function() {
       ).
         slice(1, 1)
     ).result(function(response) {
-      var document = response[0];
       response.length.should.equal(1);
       //console.log(JSON.stringify(response, null, 4));
       done();
@@ -214,7 +210,6 @@ describe('document query slice test', function() {
       ).
         slice(3, 10)
     ).result(function(response) {
-      var document = response[0];
       response.length.should.equal(1);
       //console.log(JSON.stringify(response, null, 4));
       done();

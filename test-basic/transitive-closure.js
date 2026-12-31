@@ -9,9 +9,7 @@ const marklogic = require('../');
 const p = marklogic.planBuilder;
 
 const pbb = require('./plan-builder-base');
-const assert = require('assert');
 const testlib = require('../etc/test-lib');
-const {restWriterConnection} = require('../etc/test-config');
 const serverConfiguration = {};
 const tcGraph       = p.graphCol('http://test.optic.tc#');
 const tcLabel       = p.sem.iri('http://test.optic.tc#label');

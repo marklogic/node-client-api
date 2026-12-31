@@ -4,18 +4,15 @@
 var should = require('should');
 
 var fs = require('fs');
-var valcheck = require('core-util-is');
 
 var testconfig = require('../etc/test-config-qa.js');
 
 var marklogic = require('../');
-var q = marklogic.queryBuilder;
 
 var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('sparql update test', function() {
   var graphUri   = 'http://marklogic.com/sparqlupdate/people';
-  var mlGraphUri   = 'http://marklogic.com/sparqlupdate/mladd';
   var mlGraphPath  = __dirname + '/data/mlgraph.ttl';
   var inferGraphPath  = __dirname + '/data/inferenceData.nt';
 
@@ -217,17 +214,6 @@ describe('sparql update test', function() {
   });
 
   it('should not run SPARQL update without data', function(done) {
-    var myData = 'PREFIX bb: <http://marklogic.com/baseball/players#>\n' +
-                 'PREFIX bn: <http://marklogic.com/baseball/name#>\n' +
-                 'PREFIX id: <http://marklogic.com/baseball/id#>\n' +
-                 'INSERT DATA\n' +
-                 '{\n' +
-                 '  GRAPH <http://marklogic.com/sparqlupdate/baseball>\n' +
-                 '  {\n' +
-                 '    id:5 bb:playerid ?playerid .\n' +
-                 '    ?playerid bn:playername ?playername .\n' +
-                 '  }\n' +
-                 '}';
     db.graphs.sparqlUpdate({
       bindings: {
         'playerid': '5',
@@ -465,7 +451,6 @@ describe('sparql update test', function() {
   });
 
   it('should create the graph-Bug38274', function(done) {
-    var myData = 'CREATE GRAPH <http://marklogic.com/sparqlupdate/people> ;';
     db.graphs.sparqlUpdate('CREATE GRAPH <http://marklogic.com/sparqlupdate/peoplqe> ;').
       result(function(response) {
         //console.log(JSON.stringify(response, null, 2));

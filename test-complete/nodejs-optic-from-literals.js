@@ -5,7 +5,6 @@
 
 const expect = require('chai').expect;
 
-const fs     = require('fs');
 
 const marklogic = require('../');
 
@@ -113,7 +112,6 @@ describe('Nodejs Optic from literals test', function() {
   it('TEST 4 - join inner doc with xpath accessing attribute on xml', function(done) {
     let count = 0;
     let str = '';
-    const chunks = [];
     const output =
       op.fromLiterals([
         {id: 1, val: 2, uri: '/optic/lexicon/test/doc1.json'},
@@ -143,7 +141,6 @@ describe('Nodejs Optic from literals test', function() {
   it('TEST 5 - multple inner joins', function(done) {
     let count = 0;
     let str = '';
-    const chunks = [];
     const plan1 =
       op.fromLiterals([
         {rowId: 1, colorId: 1, desc: 'ball'},
@@ -195,7 +192,6 @@ describe('Nodejs Optic from literals test', function() {
   it('TEST 6 - sql condition with in and AND', function(done) {
     let count = 0;
     let str = '';
-    const chunks = [];
     const plan1 =
       op.fromLiterals([
         {rowId: 1, colorId: 1, desc: 'ball'},

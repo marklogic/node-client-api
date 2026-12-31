@@ -248,8 +248,6 @@ describe('transaction', function() {
         .then(function(document) {
           var status = document['transaction-status'];
           var transactionId = status['transaction-id'];
-          var host = status.host;
-          var hostId = 'HostId=' + host['host-id'];
 
           tid.should.equal(transactionId);
           return db.transactions.rollback(txn).result();

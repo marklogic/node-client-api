@@ -8,16 +8,11 @@ var fs = require('fs');
 var testconfig = require('../etc/test-config-qa.js');
 
 var marklogic = require('../');
-var q = marklogic.queryBuilder;
-var t = marklogic.valuesBuilder;
 
 var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Graphs PITQ Test', function() {
 
-  var graphUri   = 'marklogic.com/stream/people';
   var graphPath  = __dirname + '/data/people.ttl';
   var sparqlPath = __dirname + '/data/people.rq';
   var defGraphUri = 'http://marklogic.com/semantics#default-graph';

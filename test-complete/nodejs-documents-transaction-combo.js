@@ -6,7 +6,6 @@ var should = require('should');
 var testconfig = require('../etc/test-config-qa.js');
 
 var marklogic = require('../');
-var q = marklogic.queryBuilder;
 var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('Transaction combo test', function() {

@@ -4,19 +4,16 @@
 var should = require('should');
 
 var fs = require('fs');
-var valcheck = require('core-util-is');
 
 var testconfig = require('../etc/test-config-qa.js');
 
 var marklogic = require('../');
-var q = marklogic.queryBuilder;
 
 var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('graph negative test', function() {
   var graphUri   = 'marklogic.com/negative/people';
   var graphPath  = __dirname + '/data/people.ttl';
-  var sparqlPath = __dirname + '/data/people.rq';
 
   it('should write the graph', function(done) {
     this.timeout(10000);

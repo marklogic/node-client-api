@@ -3,23 +3,18 @@
 */
 var should = require('should');
 var fs = require('fs');
-var concatStream = require('concat-stream');
-var valcheck = require('core-util-is');
 
 var testconfig = require('../etc/test-config-qa.js');
 
 var marklogic = require('../');
 var q = marklogic.queryBuilder;
 
-var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Config query test', function() {
 
-  var dbDir = '/marklogic/query/custom/';
   var dbModule = 'directoryConstraint.xqy';
-  var dbPath = dbDir + dbModule;
   var fsPath = __dirname + '/data/directoryConstraint.xqy';
 
   it('should write the custom query', function(done) {

@@ -7,8 +7,6 @@ var testconfig = require('../etc/test-config-qa-ssl.js');
 
 var marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 var dbSsl = marklogic.createDatabaseClient(testconfig.restSslConnection);
 
 describe('SSL Test', function() {

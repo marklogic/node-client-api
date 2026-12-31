@@ -13,7 +13,6 @@ const execPlan = pbb.execPlan;
 const getResults = pbb.getResults;
 
 describe('documents', function() {
-  const runnerMod = '/ext/optic/querytester.sjs';
   describe('join uri', function() {
     it('with fragment id', function(done) {
       execPlan(

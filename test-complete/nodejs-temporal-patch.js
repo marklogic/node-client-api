@@ -4,20 +4,14 @@
 var should = require('should');
 
 var testconfig = require('../etc/test-config-qa.js');
-var testlib    = require('../etc/test-lib.js');
 
 var marklogic = require('../');
 
 testconfig.manageAdminConnection.user     = 'admin';
 testconfig.manageAdminConnection.password = 'admin';
-var adminClient = marklogic.createDatabaseClient(testconfig.manageAdminConnection);
-var adminManager = testlib.createManager(adminClient);
 
-var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var q = marklogic.queryBuilder;
 var p = marklogic.patchBuilder;
 
 describe('Temporal patch test', function() {

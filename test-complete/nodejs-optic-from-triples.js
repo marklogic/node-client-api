@@ -5,7 +5,6 @@
 
 const expect = require('chai').expect;
 
-const fs     = require('fs');
 
 const marklogic = require('../');
 
@@ -184,7 +183,6 @@ describe('Nodejs Optic from triples test', function() {
   it('TEST 5 - group by avg - queryAsStream sequence', function(done) {
     var count = 0;
     var str = '';
-    const chunks = [];
     const bb = op.prefixer('http://marklogic.com/baseball/players/');
     const tm = op.prefixer('http://marklogic.com/mlb/team/');
     const playerAgeCol = op.col('player_age');
@@ -234,7 +232,6 @@ describe('Nodejs Optic from triples test', function() {
   it('TEST 6 - group by sum on all - queryAsStream chunked', function(done) {
     var count = 0;
     var str = '';
-    const chunks = [];
     const bb = op.prefixer('http://marklogic.com/baseball/players/');
     const tm = op.prefixer('http://marklogic.com/mlb/team/');
     const playerAgeCol = op.col('player_age');
@@ -336,7 +333,6 @@ describe('Nodejs Optic from triples test', function() {
     const playerIdCol = op.col('player_id');
     const playerNameCol = op.col('player_name');
     const playerTeamCol = op.col('player_team');
-    const graphCol = op.col('graphUri');
     const teamIdCol = op.col('player_team');
     const teamNameCol = op.col('team_name');
     const teamCityCol = op.col('team_city');
@@ -424,9 +420,6 @@ describe('Nodejs Optic from triples test', function() {
   it('TEST 10 - access with qualifier and no subject', function(done) {
     const bb = op.prefixer('http://marklogic.com/baseball/players/');
     const ageCol = op.col('age');
-    const idCol = op.col('id');
-    const nameCol = op.col('name');
-    const teamCol = op.col('team');
     const output =
       op.fromTriples([
         op.pattern(null, bb('age'), ageCol)
@@ -444,11 +437,8 @@ describe('Nodejs Optic from triples test', function() {
   });
 
   it('TEST 11 - access with iri predicate', function(done) {
-    const bb = op.prefixer('http://marklogic.com/baseball/players/');
     const ageCol = op.col('age');
     const idCol = op.col('id');
-    const nameCol = op.col('name');
-    const teamCol = op.col('team');
     const output =
       op.fromTriples([
         op.pattern(idCol, op.sem.iri('http://marklogic.com/baseball/players/age'), ageCol)

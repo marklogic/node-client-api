@@ -14,9 +14,6 @@ let transformStream = new Stream.PassThrough({objectMode: true});
 const uris = [];
 const transformName = 'WriteBatcherTest_transformTxt';
 const transformPath = './test-basic/data/transformAll_transformTxt.js';
-const ctsQb = marklogic.ctsQueryBuilder;
-const q = marklogic.queryBuilder;
-const query = q.where(ctsQb.cts.directoryQuery('/test/dataMovement/requests/transformAll/'));
 
 describe('data movement transformAll (nodejs-dmsdk-txtFiles-transformAll)', function() {
 

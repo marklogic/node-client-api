@@ -8,11 +8,9 @@ const stream = require('stream');
 const util   = require('util');
 
 const concatStream = require('concat-stream');
-const valcheck     = require('core-util-is');
 const testconfig = require('../etc/test-config-qa.js');
 
 const marklogic = require('../');
-const q = marklogic.queryBuilder;
 
 const dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 const dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);

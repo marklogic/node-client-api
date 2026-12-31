@@ -8,7 +8,6 @@ var testconfig = require('../etc/test-config-qa.js');
 var marklogic = require('../');
 
 var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Document transaction test', function() {
@@ -38,9 +37,7 @@ describe('Document transaction test', function() {
     this.timeout(10000);
     db.documents.read({uris: '/test/transaction/doc1.json'}).result().
       then(function(documents) {
-        var document = documents[0];
         //console.log(document.content.txKey);
-        var tid = document.content.txKey;
         return db.documents.read({uris: '/test/transaction/doc1.json'}).result();
       }).
       then(function(documents) {
@@ -144,7 +141,6 @@ describe('Document transaction test', function() {
     db.documents.read({uris: '/test/transaction/doc3.json'}).
       result(function(response) {
         //console.log(response);
-        var document = response[0];
         //document.content.firstname.should.equal('Bob');
         done();
       }

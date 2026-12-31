@@ -4,7 +4,6 @@
 var should = require('should');
 
 var fs = require('fs');
-var valcheck = require('core-util-is');
 
 var testconfig = require('../etc/test-config-qa.js');
 
@@ -19,7 +18,6 @@ describe('sparql query tests', function() {
   var graphPath = __dirname + '/data/people.ttl';
   var graphPath1 = __dirname + '/data/inferenceData.nt';
   var ttlfile = __dirname + '/data/tigers.ttl';
-  var defGraphUri = 'http://marklogic.com/semantics#default-graph';
 
   it('should write the default graph', function(done) {
     this.timeout(10000);

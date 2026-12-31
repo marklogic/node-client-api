@@ -4,13 +4,9 @@
 var should = require('should');
 
 var testconfig = require('../etc/test-config-qa.js');
-var fs = require('fs');
 
 var marklogic = require('../');
 
-var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbEval = marklogic.createDatabaseClient(testconfig.restEvaluatorConnection);
 var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Server props test', function() {

@@ -8,7 +8,6 @@ var testconfig = require('../etc/test-config-qa.js');
 var marklogic = require('../');
 
 var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 
 describe('Write Document Test', function() {
 

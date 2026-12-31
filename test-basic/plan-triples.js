@@ -15,14 +15,11 @@ const getResults = pbb.getResults;
 
 describe('triples', function() {
   const datastore     = p.col('datastore');
-  const master        = p.col('master');
-  const masterId      = p.col('masterId');
   const titleCol      = p.col('title');
   const datastoreType = p.sem.iri('http://purl.org/dc/dcmitype/Dataset');
   const dc            = p.prefixer('http://purl.org/dc/terms/');
   const typeProp      = dc('type');
   const titleProp     = dc('title');
-  const sourceProp    = dc('source');
   const idProp        = dc('identifier');
   const descProp      = dc('description');
   const altProp       = dc('alternative');

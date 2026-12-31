@@ -3,7 +3,6 @@
 */
 var should = require('should');
 
-var fs = require('fs');
 
 var valcheck = require('core-util-is');
 

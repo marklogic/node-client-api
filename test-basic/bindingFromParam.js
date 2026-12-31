@@ -278,7 +278,7 @@ describe('optic-update fromParam tests', function() {
             e.toString().includes('Error: binding arguments /v1/rows: cannot process response with 500 status');
             done();
           });
-      } catch (e) {
+      } catch {
         done();
       }
 

@@ -8,15 +8,11 @@ var testconfig = require('../etc/test-config-qa.js');
 
 var marklogic = require('../');
 
-var concatStream = require('concat-stream');
 var fs = require('fs');
 
 testconfig.manageAdminConnection.user     = 'admin';
 testconfig.manageAdminConnection.password = 'admin';
-var adminClient = marklogic.createDatabaseClient(testconfig.manageAdminConnection);
-var adminManager = testlib.createManager(adminClient);
 var db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 /*

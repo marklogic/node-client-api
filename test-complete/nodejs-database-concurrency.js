@@ -9,7 +9,6 @@ var marklogic = require('../');
 
 var db1 = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 var db2 = marklogic.createDatabaseClient(testconfig.restWriterConnection);
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Database Concurrency Test', function() {

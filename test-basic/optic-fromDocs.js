@@ -15,7 +15,6 @@ const getResults = pbb.getResults;
 var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 const Stream = require('stream');
 const testlib = require('../etc/test-lib');
-const result = new Set();
 const uris = [];
 const serverConfiguration = {};
 

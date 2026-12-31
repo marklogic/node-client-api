@@ -97,7 +97,6 @@ describe('internal tests', function() {
 
   it('requestOptions and clientObject should not be cached.', function(done) {
     testconfig.restWriterConnection.port = 5678;
-    const dbWriter2 = marklogic.createDatabaseClient(testconfig.restWriterConnection);
     try {
       dbWriter.internal.sendRequest(
         '/v1/search',

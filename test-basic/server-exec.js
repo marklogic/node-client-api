@@ -7,7 +7,6 @@ var fs       = require('fs');
 var valcheck = require('core-util-is');
 
 var testconfig = require('../etc/test-config.js');
-var testutil   = require('./test-util.js');
 
 var marklogic = require('../');
 

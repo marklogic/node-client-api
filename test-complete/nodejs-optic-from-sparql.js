@@ -4,7 +4,6 @@
 'use strict';
 
 const expect = require('chai').expect;
-const fs     = require('fs');
 
 const marklogic = require('../');
 
@@ -134,7 +133,6 @@ describe('Nodejs Optic from sparql test', function() {
 
   it('TEST 6 - sparql aggregate on count distinct - queryAsStream object', function(done) {
     let count = 0;
-    const str = '';
     const chunks = [];
     const output =
       op.fromSPARQL('PREFIX demov: <http://demo/verb#> \
@@ -161,7 +159,6 @@ describe('Nodejs Optic from sparql test', function() {
   it('TEST 7 - sparql aggregate on sum - queryAsStream sequence, structure array, columnTypes rows', function(done) {
     let count = 0;
     let str = '';
-    const chunks = [];
     const output =
       op.fromSPARQL('PREFIX demov: <http://demo/verb#> \
         PREFIX vcard: <http://www.w3.org/2006/vcard/ns#> \
@@ -189,7 +186,6 @@ describe('Nodejs Optic from sparql test', function() {
   it('TEST 8 - sparql aggregate on sum with bind - queryAsStream chunked, format xml', function(done) {
     let count = 0;
     let str = '';
-    const chunks = [];
     const output =
       op.fromSPARQL('PREFIX demov: <http://demo/verb#> \
         PREFIX vcard: <http://www.w3.org/2006/vcard/ns#> \

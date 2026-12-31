@@ -5,7 +5,6 @@
 
 const expect = require('chai').expect;
 
-const fs     = require('fs');
 
 const marklogic = require('../');
 
@@ -137,7 +136,6 @@ describe('Nodejs Optic from sql test', function() {
 
   it('TEST 6 - union with select - queryAsStream object', function(done) {
     let count = 0;
-    const str = '';
     const chunks = [];
     const output =
       op.fromSQL('SELECT opticFunctionalTest.detail.id, opticFunctionalTest.detail.name FROM opticFunctionalTest.detail ORDER BY opticFunctionalTest.detail.name \
@@ -161,7 +159,6 @@ describe('Nodejs Optic from sql test', function() {
   it('TEST 7 - join cross product - queryAsStream sequence', function(done) {
     var count = 0;
     var str = '';
-    const chunks = [];
     const output =
       op.fromSQL('SELECT opticFunctionalTest.master.name, opticFunctionalTest.master.date, opticFunctionalTest.detail.name, opticFunctionalTest.detail.amount, opticFunctionalTest.detail.color FROM opticFunctionalTest.detail \
         CROSS JOIN opticFunctionalTest.master \
@@ -191,7 +188,6 @@ describe('Nodejs Optic from sql test', function() {
   it('TEST 8 - select with empty string qualifier and as - with queryAsStream chunked', function(done) {
     var count = 0;
     var str = '';
-    const chunks = [];
     const output =
       op.fromSQL('SELECT * FROM opticFunctionalTest.detail INNER JOIN opticFunctionalTest.master WHERE opticFunctionalTest.detail.masterId = opticFunctionalTest.master.id')
         .select([op.schemaCol('opticFunctionalTest', 'detail', 'id'),

@@ -9,8 +9,6 @@ const marklogic = require('../');
 const op = marklogic.planBuilder;
 
 const pbb = require('./plan-builder-base');
-const execPlan = pbb.execPlan;
-const getResults = pbb.getResults;
 const assert = require('assert');
 const testlib = require('../etc/test-lib');
 const serverConfiguration = {};
@@ -129,8 +127,6 @@ describe('tests for new vector functions.', function() {
   });
 
   it('vec.euclideanDistance', function(done) {
-    const vec1 = op.vec.vector([1, 2, 3]);
-    const vec2 = op.vec.vector([4, 5, 6, 7]);
 
     // Euclidean distance between subvectors [1,2] and [5,6] is
     // sqrt((1-5)^2 + (2-6)^2) = sqrt(16 + 16) = sqrt(32)

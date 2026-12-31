@@ -4,7 +4,6 @@
 'use strict';
 
 const expect = require('chai').expect;
-const fs = require('fs');
 
 const marklogic = require('../');
 
@@ -29,7 +28,6 @@ describe('Nodejs Optic from lexicons test', function() {
   });
   it('TEST 1 - access with where orderby select - columnTypes header and data types', function(done) {
     const popCol = op.col('popularity');
-    const dateCol = op.col('date');
     const plan1 =
       op.fromLexicons(
         {
@@ -182,7 +180,6 @@ describe('Nodejs Optic from lexicons test', function() {
 
   it('TEST 5 - access without uri reference - with format xml', function(done) {
     const popCol = op.col('popularity');
-    const dateCol = op.col('date');
     const plan1 =
       op.fromLexicons(
         {
@@ -255,7 +252,6 @@ describe('Nodejs Optic from lexicons test', function() {
 
   it('TEST 7 - use result on prepared plan and multiple order by', function(done) {
     const popCol = op.col('popularity');
-    const dateCol = op.col('date');
     const plan1 =
       op.fromLexicons(
         {
@@ -356,7 +352,6 @@ describe('Nodejs Optic from lexicons test', function() {
 
   it('TEST 10 - join inner with joinInnerDoc - with queryAsStream', function(done) {
     let count = 0;
-    const str = '';
     const chunks = [];
     const plan1 =
       op.fromLexicons(
@@ -395,9 +390,7 @@ describe('Nodejs Optic from lexicons test', function() {
   });
 
   it('TEST 11 - join inner with joinInnerDoc and xpath - with queryAsStream sequence', function(done) {
-    var count = 0;
     var str = '';
-    const chunks = [];
     const plan1 =
       op.fromLexicons(
         {
@@ -433,7 +426,6 @@ describe('Nodejs Optic from lexicons test', function() {
         } else {
           str = str + chunk.toString().trim().replace(/[\n\r]/g, ' ');
         }
-        count++;
       }).
       on('end', function() {
         // Struggling to convert this to a JSON object for some reason
@@ -454,9 +446,7 @@ describe('Nodejs Optic from lexicons test', function() {
   });
 
   it('TEST 12 - join inner with joinInnerDoc and xpath - with queryAsStream chunked', function(done) {
-    var count = 0;
     var str = '';
-    const chunks = [];
     const plan1 =
       op.fromLexicons(
         {
@@ -487,7 +477,6 @@ describe('Nodejs Optic from lexicons test', function() {
     db.rows.queryAsStream(output, 'chunked', {format: 'json', structure: 'array', columnTypes: 'rows'})
       .on('data', function(chunk) {
         str = str + chunk.toString().trim().replace(/[\n\r]/g, ' ');
-        count++;
       }).
       on('end', function() {
         // Struggling to convert this to a JSON object for some reason

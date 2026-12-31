@@ -541,7 +541,7 @@ describe('optic-update write tests', function() {
             }
           });
         }, 2000);
-      } catch (e) {
+      } catch {
 
       }
     });
@@ -602,7 +602,7 @@ describe('optic-update write tests', function() {
             }
           });
         }, 2000);
-      } catch (e) {
+      } catch {
 
       }
     });
@@ -651,7 +651,7 @@ describe('optic-update write tests', function() {
             }
           });
         }, 2000);
-      } catch (e) {
+      } catch {
 
       }
     });

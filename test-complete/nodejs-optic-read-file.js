@@ -11,7 +11,6 @@ const marklogic = require('../');
 const connectdef = require('../config-optic/connectdef.js');
 
 const db = marklogic.createDatabaseClient(connectdef.plan);
-const op = marklogic.planBuilder;
 
 const planViewsPath = __dirname + '/../config-optic/qa-data/planViews.json';
 const planLexiconsPath = __dirname + '/../config-optic/qa-data/planLexicons.json';
@@ -42,14 +41,11 @@ describe('Nodejs Optic read from file test', function() {
   });
 
   it('TEST 2 - read plan views from file with queryAsStream', function(done) {
-    let count = 0;
     let str = '';
-    const chunks = [];
     db.rows.queryAsStream(planFromViews, 'chunked', {format: 'json', structure: 'object', columnTypes: 'rows', complexValues: 'inline'})
       .on('data', function(chunk) {
         //console.log(chunk.toString());
         str = str + chunk.toString().trim().replace(/[\n\r]/g, ' ');
-        count++;
       }).
       on('end', function() {
         //console.log(str);
@@ -93,7 +89,6 @@ describe('Nodejs Optic read from file test', function() {
   it('TEST 5 - read plan sql from file with queryAsStream', function(done) {
     let count = 0;
     let str = '';
-    const chunks = [];
     db.rows.queryAsStream(planFromSQL, 'chunked', {format: 'csv', structure: 'object', columnTypes: 'rows', complexValues: 'inline'})
       .on('data', function(chunk) {
         //console.log(chunk.toString());

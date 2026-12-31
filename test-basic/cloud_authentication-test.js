@@ -78,7 +78,7 @@ describe('cloud-authentication tests', function() {
 
     try {
       requester.getAccessToken(operation);
-    } catch (e) {
+    } catch {
       // ignore stubbed error
     } finally {
       https.request = originalRequest;

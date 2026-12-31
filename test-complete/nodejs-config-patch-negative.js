@@ -3,13 +3,10 @@
 */
 var should = require('should');
 var fs = require('fs');
-var concatStream = require('concat-stream');
-var valcheck = require('core-util-is');
 
 var testconfig = require('../etc/test-config-qa.js');
 
 var marklogic = require('../');
-var q = marklogic.queryBuilder;
 var p = marklogic.patchBuilder;
 
 var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
@@ -21,7 +18,6 @@ describe('Config patch negative test', function() {
   var replaceModule = 'objectify.xqy';
   var replacePath = __dirname + '/data/objectify.xqy';
   var replaceModuleInvalid = 'objectifyInvalid.xqy';
-  var replacePathInvalid = __dirname + '/data/objectifyInvalid.xqy';
 
   it('should fail to write replacement library with reader user', function(done) {
     this.timeout(10000);

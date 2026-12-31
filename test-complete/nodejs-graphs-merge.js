@@ -15,7 +15,6 @@ var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('merge graph test', function() {
   var graphUri   = 'marklogic.com/merge/people';
-  var graphUriInv   = 'marklogic.com/invalid';
   var graphPath1  = __dirname + '/data/people3.ttl';
   var graphPath2  = __dirname + '/data/people4.ttl';
   var sparqlPath = __dirname + '/data/people.rq';

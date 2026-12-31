@@ -9,13 +9,11 @@ var fs = require('fs');
 var marklogic = require('../');
 
 var db = marklogic.createDatabaseClient(testconfig.restReaderConnection);
-var dbWriter = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
 
 describe('Extlib negative test', function() {
   var fsPath = __dirname + '/data/sourceParams.js';
   var invokePath = '/ext/invokeTest/sourceParams.sjs';
-  var invalidFsPath = __dirname + '/data/someInvalidFile.js';
 
   before(function(done) {
     this.timeout(10000);

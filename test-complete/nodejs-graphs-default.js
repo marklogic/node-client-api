@@ -4,7 +4,6 @@
 var should = require('should');
 
 var fs = require('fs');
-var valcheck = require('core-util-is');
 
 var testconfig = require('../etc/test-config-qa.js');
 
@@ -14,10 +13,8 @@ var q = marklogic.queryBuilder;
 var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 
 describe('default graph test', function() {
-  var graphUri   = 'marklogic.com/defafult/people';
   var graphPath  = __dirname + '/data/people.ttl';
   var sparqlPath = __dirname + '/data/people.rq';
-  var sparqlPath2 = __dirname + '/data/people2.rq';
   var defGraphUri = 'http://marklogic.com/semantics#default-graph';
 
   it('should write the default graph', function(done) {

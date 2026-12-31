@@ -8,8 +8,6 @@ var testconfig = require('../etc/test-config-qa.js');
 
 var marklogic = require('../');
 
-var concatStream = require('concat-stream');
-var fs = require('fs');
 
 var temporalCollectionName = 'temporalCollectionLsqt';
 
@@ -20,7 +18,6 @@ var adminManager = testlib.createManager(adminClient);
 //var db = marklogic.createDatabaseClient(testconfig.restWriterConnection);
 var db = marklogic.createDatabaseClient(testconfig.restTemporalConnection);
 var dbAdmin = marklogic.createDatabaseClient(testconfig.restAdminConnection);
-var dbReader = marklogic.createDatabaseClient(testconfig.restReaderConnection);
 
 describe('Temporal insert lsqt test', function() {
 

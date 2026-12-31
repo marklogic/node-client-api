@@ -5,7 +5,6 @@
 
 const expect = require('chai').expect;
 
-const fs     = require('fs');
 
 const marklogic = require('../');
 
@@ -165,7 +164,6 @@ describe('Nodejs Optic generate views test', function() {
   //Refer to TEST 6 of optic-query-by-views.js
   it('TEST 3 - sparql group by with min', function(done) {
     const popCol = pb.col('popularity');
-    const dateCol = pb.col('date');
     const plan1 =
         pb.fromLexicons(
           {

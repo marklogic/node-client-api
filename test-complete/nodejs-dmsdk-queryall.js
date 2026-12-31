@@ -6,8 +6,6 @@ var should = require('should');
 var fs     = require('fs');
 const readline = require('readline');
 const path = require('path');
-const os = require('os');
-const fsPromises = require('fs').promise;
 
 var marklogic = require('../');
 const q = marklogic.queryBuilder;
@@ -19,7 +17,6 @@ const stream = require('stream');
 const {expect} = require('chai');
 
 var dbWriter = marklogic.createDatabaseClient(testconfig.dmsdkrestWriterConnection);
-var dbAdmin = marklogic.createDatabaseClient(testconfig.dmsdkrestAdminConnection);
 describe('queryAll-tests-1', function() {
   before(function(done) {
     this.timeout(10000);
@@ -73,7 +70,7 @@ describe('queryAll-tests-1', function() {
     try {
       fs.unlink(fileName1, function(err) {});
       fs.unlink(fileName2, function(err) {});
-    } catch (err) {}
+    } catch {}
     done();
   });
 
@@ -88,7 +85,6 @@ describe('queryAll-tests-1', function() {
         onCompletion: ((summary) => {
           var soFar =  summary.urisReadSoFar;
           var failedToRead = summary.urisFailedToBeRead;
-          var timeElapsed = summary.timeElapsed;
           var snapshot = summary.consistentSnapshotTimestamp;
 
           resqueryAllCollFile.write('soFar : ');
@@ -231,7 +227,7 @@ describe('queryAll-tests-2', function() {
     const fileNameMB = path.join(__dirname, '/data/dmsdk/queryAllMBResult.txt');
     try {
       fs.unlinkSync(fileNameMB);
-    } catch (err) {}
+    } catch {}
     done();
   });
 
@@ -250,7 +246,6 @@ describe('queryAll-tests-2', function() {
         })
       }).pipe(resFile);
       setTimeout(() => {
-        const i = 0;
         done();
       }, 5000);
     } catch (err) {

@@ -120,7 +120,6 @@ describe('data movement rows-queryAll', function() {
   });
 
   it('should throw error with no query ', function(done) {
-    const planFromBuilderTemplateInvalid = p.fromView('invalid', 'matches', '');
 
     streamToArray(
       dbWriter.rows.queryAll(),

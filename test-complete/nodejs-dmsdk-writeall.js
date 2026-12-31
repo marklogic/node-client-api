@@ -4,14 +4,9 @@
 var should = require('should');
 
 var fs     = require('fs');
-const readline = require('readline');
 const path = require('path');
-const os = require('os');
-const fsPromises = require('fs').promise;
 
 var marklogic = require('../');
-const q = marklogic.queryBuilder;
-const ctsqb = marklogic.ctsQueryBuilder;
 
 var testconfig = require('../etc/test-config-qa.js');
 
@@ -106,7 +101,6 @@ describe('DMSDK writeAll-tests', function() {
     this.timeout(10000);
     var multiDocreadable = new stream.Readable({objectMode: true});
     var filename = __dirname + '/data/121-GIF-Image-GIF-gif_sample1.gif';
-    var fileContents = '';
 
     var data = fs.readFileSync(filename);
 

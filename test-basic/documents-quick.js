@@ -3,15 +3,10 @@
 */
 var should = require('should');
 
-var fs     = require('fs');
-var stream = require('stream');
-var util   = require('util');
 
-var concatStream = require('concat-stream');
 var valcheck     = require('core-util-is');
 
 var testconfig = require('../etc/test-config.js');
-var testutil   = require('./test-util.js');
 
 var marklogic = require('../');
 var q = marklogic.queryBuilder;
@@ -161,7 +156,6 @@ describe('quick path', function() {
 describe('check connection', function() {
   var assert = require('assert');
   it('should check the connection', function(done) {
-     	var flag = false;
     db.checkConnection()
       .result(function(response) {
         assert(response.connected === true);

@@ -103,7 +103,7 @@ describe('Update doc and readAll with Snapshot', function() {
     // The following pattern uses Promise.all to coordinate the completion of the writeAll operation and its onCompletion callback.
     // The first promise initiates the writeAll process, while the second promise is resolved by the onCompletion callback with the summary object.
     // This ensures that both the write operation and its completion summary are available before proceeding.
-    const [result, summary] = await Promise.all([
+    const [, summary] = await Promise.all([
       dbWriter.documents.writeAll(jsonDocreadable, {
         onCompletion: (summary) => {
           summaryPromiseResolve(summary);
@@ -133,7 +133,7 @@ describe('Update doc and readAll with Snapshot', function() {
     const filteredSnapshot = new MLQASnapshotTransform(UpdBeforeReadAllUriName, {objectMode: true});
 
     // Initiate a document change on doc id 900.
-    const writeResponse = await dbWriter.documents.write({
+    await dbWriter.documents.write({
       uri: UpdBeforeReadAllUriName,
       collections: ['coll5', 'coll6'],
       contentType: 'application/json',

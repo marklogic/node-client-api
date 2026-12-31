@@ -3,7 +3,6 @@
 */
 var should = require('should');
 
-var valcheck = require('core-util-is');
 
 var testconfig = require('../etc/test-config.js');
 

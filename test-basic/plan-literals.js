@@ -13,7 +13,6 @@ const execPlan = pbb.execPlan;
 const getResults = pbb.getResults;
 
 describe('literals', function() {
-  const runnerMod = '/ext/optic/querytester.sjs';
   describe('accessor', function() {
     it('as objects', function(done) {
       execPlan(
